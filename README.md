@@ -12095,3 +12095,9 @@ included; older build order stands above.
 - v719 Reliability (Joshua Dec 29 2026, Meta six, Job 4 of 6): update road from oldest installed copy named — install over the top, check journal and place, never uninstall if anything looks missing. APK 1.0.23/v721. Cache v719.
 - v720 Evidence (Joshua Dec 29 2026, Meta six, Job 5 of 6): Root picture heading says background, not the meaning; Plain sense review status at point of use. APK 1.0.23/v721. Cache v720.
 - v721 Panel (Joshua Dec 29 2026, Meta six, Job 6 of 6): Open all word tools — always free, no account; sitting asks Guided readers what it means before tapping. APK 1.0.23/v721. Cache v721.
+- v722 Panel (Joshua Dec 29 2026, panel six, Job 1 of 6): word path opens enclosing Root/Branch/Fruit door before inner target; path exposed, not in More fold. APK 1.0.24/v727. Cache v722.
+- v723 Panel (Joshua Dec 29 2026, panel six, Job 2 of 6): Guided More evidence recounted after doors move sections; empty fold removed, count/announcement true. APK 1.0.24/v727. Cache v723.
+- v724 Panel (Joshua Dec 29 2026, panel six, Job 3 of 6): Open all word tools rerender preserves open doors, inner drawers, scroll. APK 1.0.24/v727. Cache v724.
+- v725 Panel (Joshua Dec 29 2026, panel six, Job 4 of 6): Root/Branch door opens inner drawer same tap, one tap to content. APK 1.0.24/v727. Cache v725.
+- v726 Panel (Joshua Dec 29 2026, panel six, Job 5 of 6): Plain sense first; tutorial/learn-the-tools after glance. APK 1.0.24/v727. Cache v726.
+- v727 Panel (Joshua Dec 29 2026, panel six, Job 6 of 6): Reference jump path exposed sticky after Plain sense. APK 1.0.24/v727. Cache v727.

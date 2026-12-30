@@ -1,3 +1,9 @@
+/* Panel v727 (Joshua Dec 29 2026, panel six, Job 6 of 6): Reference jump path stands exposed after Plain sense, sticky, never behind More fold. APK 1.0.24/v727. Cache v727. */
+/* Panel v726 (Joshua Dec 29 2026, panel six, Job 5 of 6): Plain sense first substantive content - tutorial and learn-the-tools stand after the glance, never before the answer. APK 1.0.24/v727. Cache v726. */
+/* Panel v725 (Joshua Dec 29 2026, panel six, Job 4 of 6): opening Root or Branch door opens its inner drawer in the same tap - one tap to first useful content, still collapsible. APK 1.0.24/v727. Cache v725. */
+/* Panel v724 (Joshua Dec 29 2026, panel six, Job 3 of 6): Open all word tools rerender preserves open doors, inner drawers, and scroll - reader returns to same visible context. APK 1.0.24/v727. Cache v724. */
+/* Panel v723 (Joshua Dec 29 2026, panel six, Job 2 of 6): Guided More evidence fold recounted after doors move sections - empty fold removed, count and announcement describe what actually opens. APK 1.0.24/v727. Cache v723. */
+/* Panel v722 (Joshua Dec 29 2026, panel six, Job 1 of 6): word path opens its enclosing Root Branch Fruit door before inner target, path stands exposed not in More fold. APK 1.0.24/v727. Cache v722. */
 /* Panel v721 (Joshua Dec 29 2026, Meta six, Job 6 of 6): Open all word tools says always free, no account, and the sitting asks Guided readers what it means before tapping; trial or temporary-offer reading fails the wording. APK 1.0.23/v721. Cache v721. */
 /* Evidence v720 (Joshua Dec 29 2026, Meta six, Job 5 of 6): Root picture heading itself says background, not the meaning, inline and drawer; Plain sense review status stands at point of use. APK 1.0.23/v721. Cache v720. */
 /* Reliability v719 (Joshua Dec 29 2026, Meta six, Job 4 of 6): update road named from oldest installed copy - install over the top, check journal and place, never uninstall if anything looks missing. APK 1.0.23/v721. Cache v719. */
@@ -5119,9 +5125,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 721;
-const ANDROID_RELEASE = "1.0.23"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 721;
+const RADAR_BUILD = 727;
+const ANDROID_RELEASE = "1.0.24"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 727;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -11050,7 +11056,30 @@ function classroomRerenderPanel() {
   if (!studyStack.length ||
       els.panel.classList.contains("hidden")) return;
   const y = els.panelBody.scrollTop;
+  /* Panel v724: preserve open doors and inner
+     drawers across the rerender (Open all word
+     tools) so the reader keeps their place. */
+  const openDoors = [...els.panelBody.querySelectorAll(
+    ".simple-door-head[aria-expanded='true']")]
+    .map(h => h.getAttribute("aria-controls"));
+  const openDrawers = [...els.panelBody.querySelectorAll(
+    ".drawer-head[aria-expanded='true']")]
+    .map(h => h.getAttribute("aria-controls"));
   renderPanel();
+  openDoors.forEach(id => {
+    const head = els.panelBody.querySelector(
+      ".simple-door-head[aria-controls='" + id + "']");
+    if (head && head.getAttribute("aria-expanded") !== "true") {
+      head.click();
+    }
+  });
+  openDrawers.forEach(id => {
+    const head = els.panelBody.querySelector(
+      ".drawer-head[aria-controls='" + id + "']");
+    if (head && head.getAttribute("aria-expanded") !== "true") {
+      head.click();
+    }
+  });
   els.panelBody.scrollTop = y;
 }
 function buildClassroomUnlockNote() {
@@ -29495,7 +29524,9 @@ function applyQuietPanel(node) {
     if (more) more.after(card);
     else els.panelBody.appendChild(card);
     if (glance && glance.parentNode) {
-      glance.parentNode.insertBefore(tutBox, glance);
+      /* Panel v726: Plain sense first - tutorial
+         and learn-the-tools stand after the glance. */
+      glance.after(tutBox);
       tutBox.after(learnPill);
     } else card.prepend(tutBox, learnPill);
   }
@@ -29585,6 +29616,13 @@ function applySimplePanel(node) {
         });
       }
       setDoor(open);
+      if (open && (key === "root" || key === "branch")) {
+        /* Panel v725: one tap to first useful
+           content - inner drawer opens with door. */
+        const inner = doorBody.querySelector(
+          ".drawer-head[aria-expanded='false']");
+        if (inner) inner.click();
+      }
       if (open && key === "fruit") {
         /* Note focus v514: opening Fruit lands
            in the note box even when its inner
@@ -29709,7 +29747,7 @@ function applySimplePanel(node) {
      path, seed line, met-before, classroom
      banner/offer/whisper — rests in one More
      fold below the doors, reachable whole. */
-  const moreBits = [".jump-bar", ".seed-line", ".met-before",
+  const moreBits = [".seed-line", ".met-before",
     ".classroom-banner", ".classroom-hide-row",
     ".classroom-heavy-offer", ".dive-whisper"]
     .map(sel => body.querySelector(":scope > " + sel))
@@ -29781,6 +29819,53 @@ function applySimplePanel(node) {
   }
   if (teacherLine) glance.after(teacherLine);
   if (moreFold) doors.after(moreFold);
+  /* Panel v722/v727: word path stands exposed
+     after Plain sense (sticky), and each path
+     step opens its enclosing door first. */
+  const jumpBarEl = body.querySelector(":scope > .jump-bar");
+  if (jumpBarEl) {
+    glance.after(jumpBarEl);
+    if (teacherLine) jumpBarEl.after(teacherLine);
+    jumpBarEl.addEventListener("click", ev => {
+      const btn = ev.target.closest(".flow-node");
+      if (!btn) return;
+      const key = btn.dataset.jump === "ask"
+        ? "fruit" : btn.dataset.jump;
+      const door = doorRegistry.find(d => d.key === key);
+      if (door && door.body.classList.contains("hidden")) {
+        if (diveMode === "light") {
+          doorRegistry.forEach(d => {
+            if (d.key !== key) d.setDoor(false);
+          });
+        }
+        door.setDoor(true);
+      }
+    }, true);
+  }
+  /* Panel v723: recount Guided More evidence
+     after doors moved sections out of it. */
+  const evFold = body.querySelector(".more-evidence-fold");
+  if (evFold) {
+    const remaining = [...evFold.children].filter(el =>
+      el.tagName !== "SUMMARY" &&
+      !el.classList.contains("more-evidence-order"));
+    if (!remaining.length) {
+      evFold.remove();
+    } else {
+      const sum = evFold.querySelector("summary");
+      if (sum) sum.textContent =
+        "Show the rest of this panel (" +
+        remaining.length + " sections)";
+      const fresh = evFold.cloneNode(true);
+      evFold.replaceWith(fresh);
+      fresh.addEventListener("toggle", () => {
+        announceSr(fresh.open
+          ? "Rest of panel open (" + remaining.length +
+            " sections)."
+          : "Rest of panel closed.");
+      });
+    }
+  }
   /* Empty shells left behind rest. */
   [...body.querySelectorAll(":scope > .panel-bridges, " +
       ":scope > div")].forEach(el => {
@@ -49087,7 +49172,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v721";
+const OFFLINE_CACHE = "radar-reference-completion-v727";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
