@@ -1,3 +1,9 @@
+/* Navigation v797 (Joshua Dec 29 2026, navigation concern): Study duplicate jump row removed - doors are the one entrance. APK 1.0.36/v802. Cache v797. */
+/* Navigation v798 (Joshua Dec 29 2026, navigation concern): Guide duplicate Mission door removed - one Mission entrance. APK 1.0.36/v802. Cache v798. */
+/* Navigation v799 (Joshua Dec 29 2026, navigation concern): one road back - Back to everywhere, Return retired. APK 1.0.36/v802. Cache v799. */
+/* Navigation v800 (Joshua Dec 29 2026, navigation concern): same words - Save to Journal everywhere, Save and note retired. APK 1.0.36/v802. Cache v800. */
+/* Navigation v801 (Joshua Dec 29 2026, navigation concern): place roads use tab words - Tap a word in Read, Write in Journal. APK 1.0.36/v802. Cache v801. */
+/* Navigation v802 (Joshua Dec 29 2026, navigation concern): navigation audit pinned in verify - doors, back words, save words counted. APK 1.0.36/v802. Cache v802. */
 /* Panel v788 (Joshua Dec 29 2026, fresh three, ChatGPT top 3 job 1): panel budget counts every visible control instance, duplicates included - what the reader sees is what counts. APK 1.0.35/v796. Cache v788. */
 /* Panel v789 (Joshua Dec 29 2026, fresh three, ChatGPT top 3 job 2): door destinations plain action first - see the original word, see related verses, live it and save a note; metaphor second. APK 1.0.35/v796. Cache v789. */
 /* Settings v790 (Joshua Dec 29 2026, fresh three, ChatGPT top 3 job 3): group headings name what changing them does. APK 1.0.35/v796. Cache v790. */
@@ -584,7 +590,7 @@
    (shape, reduced-motion rests); prev+next
    chapter pre-cache already stood v510;
    Search query/filter/accordion state lives
-   in the DOM, Return to Search results
+   in the DOM, Back to Search results
    restores exact scroll; Esc peels one
    layer — inline peek/drawer, then panel/
    picker, then Return pill dismiss; verse
@@ -613,7 +619,7 @@
    at 3 saved notes and Never backed up,
    Export (.json) pill beside it, dismissed
    or exported retires it for good, no nag
-   timers; Save & note focuses in the word
+   timers;Save to Journal focuses in the word
    dive and Journal check-in; quiet \u270e by
    the verse number peeks your own note
    inline, locked journal never leaks text.
@@ -1554,7 +1560,7 @@
 /* Settings density v356 (Joshua Dec 26, 2026 7:56 PM): Settings groups aggressively and progressively \u2014 text size is one A\u2212 / percent / A+ control, theme one Dark toggle, deep dive one selector; Word Panel classroom and the quick switches (study marks, ? marks, journal prompts) wait in an Advanced section that starts collapsed. Listen, Backup, Offline, Sources, Guide, and Make a request keep their summary rows. BSB untouched. Cache v356. */
 /* Unify header v355 (Joshua Dec 26, 2026 7:55 PM): one chrome, not two competing modes \u2014 while a word dive stands open the top Guide / place / Settings row and the bottom tabs step back completely (fade out, inert, hidden from assistive tech) and the dive panel takes over the screen; Close brings the chrome back in the same motion the panel leaves, focus returning exact. The dive header itself stays the one quiet row from v348. BSB untouched. Cache v355. */
 /* Soften banners v354 (Joshua Dec 26, 2026 7:54 PM): the install note shows once per device \u2014 seen, dismissed, or popup closed, it and the Read Install pill retire for good and Install stands in Settings \u2192 Offline and the Guide; no seven-day rest-and-return. Dismissing the Shared passage chip (tap or Esc) is permanent on this device, early paint included; Trail-visit notes keep their own wording and never retire that way. The app feels settled, not still introducing itself. BSB untouched. Cache v354. */
-/* Quiet panel v353 (Joshua Dec 26, 2026 7:41 PM): a Guided word dive opens quiet by default — the word, its Strong's line, Plain sense, and one clear next action (Original word — Root; untraced, its first dig road) — with the pinned verse resting above. The stepper, ? lesson marks, classroom banner, context and explanatory lines, Listen/First pills, Related verses, Save & note, and Prev/Next wait behind one More ways to dig disclosure; expanding brings every road back, nothing deleted. The choice holds while stepping/branching in the sitting and resets on the next fresh dive. Reference keeps everything open, Kid keeps its shape, walks keep exact steps. BSB untouched. Cache v353. */
+/* Quiet panel v353 (Joshua Dec 26, 2026 7:41 PM): a Guided word dive opens quiet by default — the word, its Strong's line, Plain sense, and one clear next action (Original word — Root; untraced, its first dig road) — with the pinned verse resting above. The stepper, ? lesson marks, classroom banner, context and explanatory lines, Listen/First pills, Related verses,Save to Journal, and Prev/Next wait behind one More ways to dig disclosure; expanding brings every road back, nothing deleted. The choice holds while stepping/branching in the sitting and resets on the next fresh dive. Reference keeps everything open, Kid keeps its shape, walks keep exact steps. BSB untouched. Cache v353. */
 /* Disclaimer once v352 (Joshua Dec 26, 2026 7:38 PM): the Scripture-vs-Radar distinction is said once, clearly — Guide Pills and Points and a one-time quiet line on the first word dive — then tiny \u25d0 labels carry it at point of use, so the full \"not Scripture\" sentence stops repeating on every card and drawer note. Full wording stands where a reader opens on purpose (Guide, Sources, About this view, ? explainers), in copied/exported text that leaves the app, and in Kid teaching lines; the Kid retelling label and trust bar keep full size and words. BSB untouched. Cache v352. */
 /* Save/search/audio v351 (Joshua Dec 26, 2026 7:34 PM): Save to Journal confirms in the button itself — Saved \u2713 with one subtle settle, no extra UI — across the word panel, Fruit mirror, bridge rows, Journal, Guided Trail note, and Foundations reflect; storage failure never flashes. Search gains a quiet Ctrl/\u2318 K road beside the existing / shortcut, named in Guide and on the Search tab tooltip/aria-keyshortcuts, no permanent chrome. A compact Listen/Pause pill stands beside the chapter title and mirrors the chapter bar and mini-player state. BSB untouched. Cache v351. */
 /* Typography polish v350 (Joshua Dec 26, 2026 7:32 PM): reading line-height tightens 1.75 to 1.68 (Kid 1.9 to 1.85, Easy reading keeps 1.95), verse paragraphs and BSB blocks share one 16px rhythm, editorial/day headings take consistent top/bottom air, and the gold active-verse highlight softens in both themes so long verses keep text contrast (dark 8.65 to 9.85, light 13.14 to 14.04) with accent bar and underlined number unchanged. BSB untouched. Cache v350. */
@@ -1634,7 +1640,7 @@
 /* Guide popup process v311 (Joshua screenshot Dec 26, 2026 ~2:54 AM: Guide here doesn't give popup): every Guide pill — Read, Settings, Study, Search, Journal — opens a centered popup in place, process points best first, choice pills in natural order, one nested level, Open full Guide last; Close returns exact to the pill. Cache v311. */
 /* Overview Culture pill v310 (Joshua Dec 26, 2026 ~2:45-2:46 AM): Setting, Author, Culture, Watch, Keywords pills in process order, one points panel; Culture opens review popup, points with sources labeled by scope. Culture audit: 62 hand chapter notes, 1,127 chapters book-level background labeled, all 66 books carry a culture line. Cache v310. */
 /* Natural-process popup standard v309 (Joshua Dec 26, 2026: reorder as a natural process, like steps — R1-R12 audit): Branch See it, Thread forward, Echoes & related, OT-NT, Treasury, Commentary, credit/CLEAR, See every verse; verse pill Listen, Word-by-word, Bookmark, Note, Copy, Copy roots, Copy Link, Share; Root/Lemma senses, Strong's, lexicon, Easton, Smith, ISBE, ancient, Root picture; Fruit tags after note/actions; untraced and Doctrine check-in last roads; Garden Seed to Fruiting; Guide seeds/chips/headings/keyboard/Reading; Search scope; chapter Save before Export; trail finish; Journal chips. Scripture/source text untouched. Cache v309. */
-/* Quick reference steps v308 (Joshua screenshot Dec 26, 2026 ~2:22 AM: reorder as a natural process, like steps): 1 Pills and Points, 2 Listen & Search, 3 Opening a word, 4 Root, 5 Related verses, 6 Save & note, 7 Study & Settings. Find/hear first, then dig, save, and keep growing. Cache v308. */
+/* Quick reference steps v308 (Joshua screenshot Dec 26, 2026 ~2:22 AM: reorder as a natural process, like steps): 1 Pills and Points, 2 Listen & Search, 3 Opening a word, 4 Root, 5 Related verses, 6Save to Journal, 7 Study & Settings. Find/hear first, then dig, save, and keep growing. Cache v308. */
 /* Word Walks reorder v307 (Joshua screenshot Dec 26, 2026 ~2:20 AM: reorder): Kid, Guided, Reference, Replay — best first to least, fixed order every time; current level still stands clear with Start, filled primary pill, and current level in its status line. Cache v307. */
 /* Picker testament pills v306 (Joshua screenshots Dec 26, 2026 ~2:14 AM: Old and New Testament become pills): All / Old / New stand as separate rounded pills with gaps, never a joined segmented bar; long book names (1/2 Thessalonians) shrink a step and stay on one line. Cache v306. */
 /* Morphology overlap fix v305 (Joshua screenshot Dec 26, 2026 ~2:10 AM, Luke 1:3): long Greek/Hebrew words shrink a step and wrap inside their ribbon card; no spill over neighbors. Cache v305. */
@@ -2841,7 +2847,7 @@
    Settings and Read. Deep-link parsing, verse
    Copy Link/Share, and Listen highlight/follow
    already stood from v176/v186/v182. */
-/* Guide Save & note v197 (audit): in-page
+/* GuideSave to Journal v197 (audit): in-page
    description/OG/Twitter/canonical follow the
    verse for browsers that read them live;
    GitHub Pages social previews stay static. */
@@ -4067,7 +4073,7 @@
    bars unify into this banner; never two bars.
    (2) Doctrine's check-in bridge records its origin;
    after the check-in saves in the Journal, a quiet
-   "← Return to Follow the Doctrine" link stands below
+   "← Back to Follow the Doctrine" link stands below
    the confirmation — only on that road in.
    (3) Sequential Next at the bottom of study items:
    "Next foundation →" (the 10th ends honestly with
@@ -5194,9 +5200,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 796;
-const ANDROID_RELEASE = "1.0.35"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 796;
+const RADAR_BUILD = 802;
+const ANDROID_RELEASE = "1.0.36"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 802;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -10990,7 +10996,7 @@ const CLASSROOM_HINTS = {
     "and how often it appears in Scripture.",
   branch: "Related verses: tap any cross-reference " +
     "to peek at surrounding verses.",
-  fruit: "Save & note: write a note or add a tag " +
+  fruit: "Save to Journal: write a note or add a tag " +
     "if you like, then Save to Journal " +
     "saves word + note together — it grows in " +
     "Saved words under Study."
@@ -11194,7 +11200,7 @@ function classroomRefreshLockedSeeds() {
         "classroom-opened-" + kind;
       btn.textContent = (kind === "branch"
         ? "\u25b2 Related verses — Branch"
-        : "\u25ce Save & note — Fruit") +
+        : "\u25ceSave to Journal — Fruit") +
         " — opened, tap to open it here";
       btn.addEventListener("click", () => {
         classroomRerenderPanel();
@@ -11223,7 +11229,7 @@ function buildClassroomHeavyOffer() {
   text.textContent = "Expand is open — you " +
     (classroom.exploredBranch &&
       classroom.exploredFruit
-      ? "explored Related verses and Save & note. "
+      ? "explored Related verses andSave to Journal. "
       : "have tapped a few roots now. ") +
     "Expand is simple study in layman terms: " +
     "context, everyday life, dictionaries, and " +
@@ -11357,7 +11363,7 @@ function classroomSetStarter() {
   }
   if (!walk) {
     classroomUnlockNote = "Starter unlocks are on — " +
-      "Related verses and Save & note open as your " +
+      "Related verses andSave to Journal open as your " +
       "curiosity reaches them.";
   }
   if (!walk && (diveMode === "light" ||
@@ -11377,13 +11383,13 @@ function buildLockedSeed(kind) {
   head.className = "seed-pill locked-seed-head";
   head.textContent = kind === "branch"
     ? "\u25b2 Related verses — Branch (waiting)"
-    : "\u25ce Save & note — Fruit (waiting)";
+    : "\u25ceSave to Journal — Fruit (waiting)";
   row.appendChild(head);
   appendExplainer(row,
     kind === "branch" ? "threads" : "question",
     kind === "branch"
       ? "What Related verses (Branch) is and how it works"
-      : "What Save & note (Fruit) is and how it works");
+      : "WhatSave to Journal (Fruit) is and how it works");
   const line = document.createElement("p");
   line.className = "locked-seed-line";
   line.textContent = kind === "branch"
@@ -13561,7 +13567,7 @@ if (els.themeToggle) els.themeToggle.addEventListener("click", () => {
    Text size, Bold text, Level, Easy reading, Prose reading - so updates
    stop moving muscle memory; verify pins the order. One-line change note
    shows only when this copy is newer than the last one seen here. */
-const CHANGE_NOTE = "New in this copy: verse first, plain door names, breadcrumb in the word panel."; /* Settings v796 */ /* Settings v775: one combined status line */
+const CHANGE_NOTE = "New in this copy: fewer doors, one Back road, same words everywhere."; /* Navigation v802 */ /* Settings v775: one combined status line */
 (function paintChangeNote(){
   try {
     const seen = Number(localStorage.getItem("radar.seenBuild") || 0);
@@ -14370,28 +14376,6 @@ function setupStudyDoors() {
         paintStudyDoors();
       });
     });
-  /* Ease v610: Study shortcuts - one tap opens
-     the door and the tool itself, no hunting. */
-  document.querySelectorAll("[data-study-jump]")
-    .forEach(btn => {
-      btn.addEventListener("click", () => {
-        const target = btn.dataset.studyJump;
-        if (target === "saved") {
-          studyDoorsOpen.add("think");
-          paintStudyDoors();
-          const garden = $("seedGarden");
-          if (garden) garden.scrollIntoView(
-            { block: "center" });
-          return;
-        }
-        const door = STUDY_DOOR_OF_SEED[target];
-        if (door) studyDoorsOpen.add(door);
-        paintStudyDoors();
-        const pill = document.querySelector(
-          '[data-study-seed="' + target + '"]');
-        if (pill) pill.click();
-      });
-    });
   paintStudyDoors();
 }
 let studyPopupChoosing = false;
@@ -14427,9 +14411,6 @@ function paintStudySeeds() {
         ", where you left off");
     } catch (e) { /* road stands as painted */ }
   }
-  const jumps = $("studyJumps");
-  if (jumps) jumps.classList.toggle("hidden",
-    diveMode === "kid");
   const libraryHead = document.querySelector(
     '[data-study-group="library"]');
   if (libraryHead) libraryHead.classList.toggle(
@@ -20768,7 +20749,7 @@ function saveCaptureNote(rawText, stampLine, contextRef) {
   /* Starter unlock v135: a written note opens
      Fruit and counts as Fruit explored. */
   classroomUnlock("fruit",
-    "\u25ce Save & note opened — Fruit: you wrote a note.",
+    "\u25ceSave to Journal opened — Fruit: you wrote a note.",
     { exploredFruit: true, deferRender: true });
   return true;
 }
@@ -25105,7 +25086,7 @@ function togglePeek(host, r, endV, openFn, btn) {
      reader just opened is never disturbed. */
   classroomExplored("branch");
   classroomUnlock("fruit",
-    "\u25ce Save & note opened — Fruit: you peeked at a " +
+    "\u25ceSave to Journal opened — Fruit: you peeked at a " +
     "cross-reference.", { deferRender: true });
 }
 
@@ -30592,7 +30573,7 @@ saveStatus.textContent = "Saved \u2713"; /* Panel v745 */
        Fruit. In a walk the state opens quietly
        and the coach keeps its exact steps. */
     classroomUnlock("fruit",
-      "\u25ce Save & note opened \u2014 Fruit: you saved a word.",
+      "\u25ceSave to Journal opened \u2014 Fruit: you saved a word.",
       { exploredFruit: true });
   });
   /* Seed explainers v102: Save pins to the sheet foot */
@@ -40748,7 +40729,7 @@ function renderPlainWord(word) {
       /* Starter unlock v135: saving a word opens
          Fruit — Save never locks, here included. */
       classroomUnlock("fruit",
-        "\u25ce Save & note opened \u2014 Fruit: you saved a word.",
+        "\u25ceSave to Journal opened \u2014 Fruit: you saved a word.",
         { exploredFruit: true });
     }, "chip untraced-dig-chip"));
   saveRow.appendChild(buildRequestWord(word, saveStatus));
@@ -44525,7 +44506,7 @@ $("journalSave").addEventListener("click", () => {
     }
     noteWordSaved();
     classroomUnlock("fruit",
-      "\u25ce Save & note opened — Fruit: you wrote a note.",
+      "\u25ceSave to Journal opened — Fruit: you wrote a note.",
       { exploredFruit: true, deferRender: true });
     foldSet("foldJournal", String(entry.id), true);
     els.journalText.value = "";
@@ -44567,7 +44548,7 @@ $("journalSave").addEventListener("click", () => {
     }
     noteWordSaved();
     classroomUnlock("fruit",
-      "\u25ce Save & note opened — Fruit: you wrote a note.",
+      "\u25ceSave to Journal opened — Fruit: you wrote a note.",
       { exploredFruit: true, deferRender: true });
     foldSet("foldJournal", String(todayEntry.id), true);
     els.journalText.value = "";
@@ -44596,7 +44577,7 @@ $("journalSave").addEventListener("click", () => {
   }
   noteWordSaved();
   classroomUnlock("fruit",
-    "\u25ce Save & note opened — Fruit: you wrote a note.",
+    "\u25ceSave to Journal opened — Fruit: you wrote a note.",
     { exploredFruit: true, deferRender: true });
   els.journalText.value = "";
   journalDrafts.note = "";
@@ -49639,7 +49620,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v796";
+const OFFLINE_CACHE = "radar-reference-completion-v802";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -52004,10 +51985,6 @@ function setupGuideSearch() {
     const qBtn = document.getElementById("quietReadBtn");
     if (qBtn) openQuietRead(qBtn);
   });
-  const missionPill = $("guideMissionPill");
-  if (missionPill) missionPill.addEventListener(
-    "click", () => openGuideSeed("mission",
-      missionPill));
   const input = $("guideFilter");
   const clear = $("guideFilterClear");
   const status = $("guideFilterStatus");

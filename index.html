@@ -105,7 +105,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
            Settings underneath never scrolls. Every
            control keeps its id and handler. -->
       <p class="note hidden" id="changeNote" role="status"></p>
-      <p class="note" id="settingsBuildNote">This copy: Web v796. Android 1.0.35 carries Web v796 — the same build, no skew. Scripture and your place are unaffected.</p>
+      <p class="note" id="settingsBuildNote">This copy: Web v802. Android 1.0.36 carries Web v802 — the same build, no skew. Scripture and your place are unaffected.</p>
       <p class="settings-group-head">Everyday reading — text size and Level first</p> <!-- Settings v790/v796 -->
       <div id="settingsReadingBody" class="settings-reading-open settings-core" role="group" aria-label="Reading settings">
         <!-- Settings compact v362 (Joshua Dec 26 2026,
@@ -1392,8 +1392,8 @@ What happened, or what I wish for:</textarea>
         <p class="study-place-path">Scripture → Understanding → Response</p>
         <div class="study-place-roads">
           <button class="btn primary study-place-road" type="button" data-study-place="read">★ Continue Reading — Matthew 6:33</button>
-          <button class="btn study-place-road" type="button" data-study-place="dig">Dig a word in Read</button>
-          <button class="btn study-place-road" type="button" data-study-place="reflect">Reflect in Journal</button>
+          <button class="btn study-place-road" type="button" data-study-place="dig">Tap a word in Read</button>
+          <button class="btn study-place-road" type="button" data-study-place="reflect">Write in Journal</button>
         </div>
       </div>
       <!-- Simple Study v501 (Joshua Dec 28 2026,
@@ -1402,15 +1402,6 @@ What happened, or what I wish for:</textarea>
            then four doors only. Every seed waits
            whole inside its door; summary on the
            face, aria-expanded, nothing removed. -->
-            <!-- Ease v610: one-tap Study shortcuts - the
-           deep tools without door hunting. -->
-      <div class="study-jumps" id="studyJumps" role="group" aria-label="Study shortcuts">
-        <button class="btn study-jump" type="button" data-study-jump="concordance">Concordance</button>
-        <button class="btn study-jump" type="button" data-study-jump="topics-foundations">Topical Index</button>
-        <button class="btn study-jump" type="button" data-study-jump="doctrine">Follow the Doctrine</button>
-        <button class="btn study-jump" type="button" data-study-jump="saved">Saved words</button>
-        <button class="btn study-jump" type="button" data-study-jump="ebooks">Ebooks</button>
-      </div>
       <p class="note" id="studyOrderNote">Doors are ordered for your Level.</p> <!-- Study v697 subtraction: taxonomy sentence cut, door summaries carry it -->
       <div class="study-doors" role="group" aria-label="Study doors" aria-describedby="studyOrderNote">
       <section class="study-door" data-study-door="begin">
@@ -1529,7 +1520,7 @@ What happened, or what I wish for:</textarea>
            visible line and dismisses the quiet lines
            showing (see placeStudyDismiss in app.js). -->
       <div id="savedReturn" class="saved-return hidden">
-        <button id="savedReturnBtn" class="btn saved-return-btn" type="button" aria-label="Return to a saved word or path"></button>
+        <button id="savedReturnBtn" class="btn saved-return-btn" type="button" aria-label="Back to a saved word or path"></button>
       </div>
       <div id="pickupCard" class="pickup-card hidden">
         <div id="pickupBody" class="pickup-body"></div>
@@ -1921,7 +1912,7 @@ What happened, or what I wish for:</textarea>
         <p id="journalStatus" class="note journal-save-status" role="status"></p>
       </div>
       <button id="checkinReturnLink" class="btn help-link hidden"
-        type="button">← Return to Follow the Doctrine</button>
+        type="button">← Back to Follow the Doctrine</button>
     </div>
     <p class="journal-past-label">Past entries</p>
     <div class="journal-filter">
@@ -1980,9 +1971,6 @@ What happened, or what I wish for:</textarea>
             <h3>Mission</h3>
             <p><strong>Help everyday readers know what the Bible
               actually says — and live it.</strong></p>
-            <button id="guideMissionPill" class="btn guide-mission-pill"
-              type="button" aria-haspopup="dialog"
-              aria-expanded="false"><strong>Mission &amp; why the BSB</strong><span>4 answers →</span></button>
           </section>
         </details>
       </section>
@@ -2200,7 +2188,7 @@ What happened, or what I wish for:</textarea>
         <section class="guide-chunk"><h4>5 · Related verses</h4>
           <p>See it in the Bible, Thread forward, Echoes &amp; related, OT ↔ NT, Treasury, commentary — choice pills in Branch, See every verse last.</p>
           <p>Tap a reference to peek. Open in Read when ready.</p></section>
-        <section class="guide-chunk"><h4>6 · Save &amp; note</h4>
+        <section class="guide-chunk"><h4>6 · Save to Journal</h4>
           <p>Write a line if you like. <strong>Save to Journal</strong> saves word + note together. References become links.</p>
           <p>Saved words grow in Study's garden. Time away costs nothing.</p></section>
         <section class="guide-chunk"><h4>7 · Study &amp; Settings</h4>
@@ -2231,7 +2219,7 @@ What happened, or what I wish for:</textarea>
         <li><strong>?</strong> — open this shortcut list. It never fires while you are typing, and it is separate from the small <strong>?</strong> lesson marks in the word panel.</li>
         <li><strong>Space</strong> — pause or resume Listen while it is playing, unless a button is focused (then Space presses that button, as usual).</li>
         <li><strong>Alt+P</strong> — toggle Prose reading (plain text for screen readers, no button per word) on or off mid-chapter, keeping your verse place. It never fires while you are typing.</li>
-        <li><strong>Esc</strong> — close the topmost open thing: an open drawer or popup, the word panel, the book picker, Settings, or this Guide. With a <strong>← Return to …</strong> pill standing and nothing above it, Esc dismisses the pill.</li>
+        <li><strong>Esc</strong> — close the topmost open thing: an open drawer or popup, the word panel, the book picker, Settings, or this Guide. With a <strong>← Back to …</strong> pill standing and nothing above it, Esc dismisses the pill.</li>
       </ul>
       </div>
       <div id="guideReadingBody" class="guide-popup-body hidden">
@@ -2438,8 +2426,8 @@ What happened, or what I wish for:</textarea>
           before and after for context; in Root, senses, Strong's,
           Gesenius or Thayer, Easton, Smith, the ISBE encyclopedia,
           and commentary fold the same way.</p>
-        <h4 class="guide-minihead">Save &amp; note</h4>
-        <p class="note"><strong>Save &amp; note — Fruit</strong>
+        <h4 class="guide-minihead">Save to Journal</h4>
+        <p class="note"><strong>Save to Journal — Fruit</strong>
           expands inline in the panel — one good
           question, the note box, Speak, then tags.
           <strong>Save to Journal</strong> stands inside
@@ -2510,7 +2498,7 @@ What happened, or what I wish for:</textarea>
           into Read or Journal from 3-Minute Quiet Read,
           Reading Plans, Topics, Personal Foundations, or
           Follow the Doctrine and one pill names the road
-          back — <strong>← Return to Topics</strong>, for
+          back — <strong>← Back to Topics</strong>, for
           example — returning to your exact spot in that
           tool. The <strong>✕</strong> beside it dismisses
           it and stays where you are.</p>
@@ -2518,11 +2506,11 @@ What happened, or what I wish for:</textarea>
           only what you need.</p>
       </details>
       <details class="faq-details">
-        <summary>Why are Related verses and Save &amp; note locked at first?</summary>
+        <summary>Why are Related verses and Save to Journal locked at first?</summary>
         <p class="note">For a new reader, the Word Panel is a
           guilt-free classroom: Word and Root — original
           word stand open first, and Related verses
-          (Branch) and Save &amp; note (Fruit) open as
+          (Branch) and Save to Journal (Fruit) open as
           your curiosity reaches them — tap
           <strong>Root</strong> and related verses open;
           peek at a cross-reference, save a word, or write a
