@@ -1,23 +1,24 @@
-/* Ebooks v817 (Joshua Dec 30 2026: the Ebooks need organized better, seeds and popups where it can be utilized): the shelf organizes around the reading text, which stands plain - Contents, Key words here, References here, Bookmarks, and About this book stand as seeds, each its own popup, Close back exact; the page jump select and standing source line and Go to bookmark button retire into those seeds; each paragraph carries one Paragraph seed (bookmark, note, your note peek in its popup) instead of standing buttons under every paragraph. Key word and reference taps in the text keep their popups/roads. APK 1.0.51/v817. Cache v817. */
-/* Panel v816 (Joshua Dec 30 2026 screenshots: Jamieson-Fausset-Brown and Matthew Henry commentary need the seed system): long commentary stands as part seeds inside its popup, in order, wording untouched - tap a part, its own popup, Close back exact; numbered points in commentary are not dictionary senses, so parts are named by their opening words, never Sense. Short commentary notes stand whole. Caution note stands under the seed list, never hidden. APK 1.0.51/v817. Cache v816. */
-/* Panel v815 (Joshua Dec 30 2026 screenshot: how does the short forms work, can they be organized, a lot of scrolling here): short forms stand as one seed under the entry - its popup explains how the shorthand works and names every short form in the entry, organized Hebrew verb stems / Grammar forms / Plain shorthand, plain words; the structured extract under article seeds (Opening words, each Numbered sense, Derivation words, Compare, Citations, Caution) stands as seeds too, each its own popup, Close back exact - the article popup is a seed list, not a scroll. APK 1.0.51/v817. Cache v815. */
-/* Panel v814 (Joshua Dec 30 2026: really I need all seeds to have popups; Thayer and ISBE organized into seeds): every seed opens its own popup at every Level - Word/Root/Branch/Fruit seeds, Kid seeds, morphology, points seeds, connection seeds; Close returns exact, nested one level, stack-full swaps top and Close reopens it exact. Long Thayer/ISBE (and Gesenius/Fuerst) articles stand as section seeds inside their popup, wording untouched, each section its own popup. Walks keep exact steps inline; Reference Expand all reader choice stands. APK 1.0.51/v817. Cache v814. */
-/* Panel v813 (Joshua Dec 30 2026: Reference Branch scrolls forever; seeds): every Branch seed in Reference opens its own popup - See it, Thread forward, Echoes, topics, Treasury, commentary, Thread through Scripture, Connections map; Close returns exact to the seed list, nested topic seed one level more. Other Levels and walks inline; Expand all reader choice stands. APK 1.0.51/v817. Cache v813. */
-/* Panel v812 (Joshua Dec 30 2026 screenshot): all the pills within the Original word pill have their own popups when tapped - each opens its own popup, Close returns exact to the pill list; nested pills one level more. Branch/Fruit/morphology inline, walks exact. APK 1.0.51/v817. Cache v812. */
-/* Panel v811 (Joshua Dec 29 2026 screenshots): each only its own, no doors under - Word shows Plain sense only, Root/Branch/Fruit each show only their own; door heads stacked under Plain sense removed, duplicate sticky info line removed (word stands in Plain sense box only). APK 1.0.51/v817. Cache v811. */
-/* Overview v810 (Joshua Dec 29 2026 screenshot): Overview & key words at the top of Read, above the verses - toggle and fold ordered before Scripture, not at chapter end. APK 1.0.51/v817. Cache v810. */
-/* Panel v809 (Joshua Dec 29 2026 screenshot): four boxes solid under On your radar - Word/Root/Branch/Fruit dock in fixed panel chrome outside the scrolling body, no floating up and down distraction. APK 1.0.51/v817. Cache v810. */
-/* Navigation v808 (Joshua Dec 29 2026 screenshot): top and bottom navigation traded places fixed - book-flow strip back at chapter end, every Read child ordered, Listen bar under heading. APK 1.0.51/v817. Cache v808. */
-/* Navigation v807 (Joshua Dec 29 2026 screenshot): bottom duplicate Prev/Next removed - chapter Prev/Next one place only, the Prev / Choose reading text / Next row; chapter end keeps Note only. APK 1.0.51/v817. Cache v807. */
-/* Sticky v806 (Joshua Dec 29 2026 screenshot): highlighted step only on sticky - Word highlighted shows word info only, Root/Branch/Fruit same; sticky stack solid under On your radar, no bleed-through. APK 1.0.51/v817. Cache v807. */
-/* Fruit v805 (Joshua Dec 29 2026): typing area unblocked - On your radar and stickys disappear while typing in Fruit note, return on blur. APK 1.0.51/v817. Cache v807. */
-/* Backup v804 (Joshua Dec 29 2026): Backup text behind information buttons - Backup info and Three secrets info open the explanations; actions and status stand clean. Warnings at the decision point stay visible. APK 1.0.51/v817. Cache v804. */
-/* Settings v803 (Joshua Dec 29 2026): build paragraph behind a Build button - Settings opens clean, tap Build for change and version info. APK 1.0.51/v817. Cache v803. */
-/* Navigation v797 (Joshua Dec 29 2026, navigation concern): Study duplicate jump row removed - doors are the one entrance. APK 1.0.51/v817. Cache v797. */
-/* Navigation v798 (Joshua Dec 29 2026, navigation concern): Guide duplicate Mission door removed - one Mission entrance. APK 1.0.51/v817. Cache v798. */
-/* Navigation v799 (Joshua Dec 29 2026, navigation concern): one road back - Back to everywhere, Return retired. APK 1.0.51/v817. Cache v799. */
-/* Navigation v800 (Joshua Dec 29 2026, navigation concern): same words - Save to Journal everywhere, Save and note retired. APK 1.0.51/v817. Cache v800. */
-/* Navigation v801 (Joshua Dec 29 2026, navigation concern): place roads use tab words - Tap a word in Read, Write in Journal. APK 1.0.51/v817. Cache v801. */
+/* Ebooks + Read v818 (Joshua Dec 30 2026: chapters can be seeds, if no chapters then parts become seeds, introductions act as wall of text, need less scrolling; Choose text and Clean page can go one left and right of Overview, navigation arrows stay - back page, next page): a book with chapters lists chapter seeds and reads a chapter as part seeds; a book without chapters lists part seeds and reads each section as its own seed; front matter and the Author apology stand as introduction seeds - no standing wall of book text. In Read, Choose reading text stands left of Overview & key words and Clean page right of it; Prev/Next arrows stay in their row below the verses. APK 1.0.52/v818. Cache v818. */
+/* Ebooks v817 (Joshua Dec 30 2026: the Ebooks need organized better, seeds and popups where it can be utilized): the shelf organizes around the reading text, which stands plain - Contents, Key words here, References here, Bookmarks, and About this book stand as seeds, each its own popup, Close back exact; the page jump select and standing source line and Go to bookmark button retire into those seeds; each paragraph carries one Paragraph seed (bookmark, note, your note peek in its popup) instead of standing buttons under every paragraph. Key word and reference taps in the text keep their popups/roads. APK 1.0.52/v818. Cache v817. */
+/* Panel v816 (Joshua Dec 30 2026 screenshots: Jamieson-Fausset-Brown and Matthew Henry commentary need the seed system): long commentary stands as part seeds inside its popup, in order, wording untouched - tap a part, its own popup, Close back exact; numbered points in commentary are not dictionary senses, so parts are named by their opening words, never Sense. Short commentary notes stand whole. Caution note stands under the seed list, never hidden. APK 1.0.52/v818. Cache v816. */
+/* Panel v815 (Joshua Dec 30 2026 screenshot: how does the short forms work, can they be organized, a lot of scrolling here): short forms stand as one seed under the entry - its popup explains how the shorthand works and names every short form in the entry, organized Hebrew verb stems / Grammar forms / Plain shorthand, plain words; the structured extract under article seeds (Opening words, each Numbered sense, Derivation words, Compare, Citations, Caution) stands as seeds too, each its own popup, Close back exact - the article popup is a seed list, not a scroll. APK 1.0.52/v818. Cache v815. */
+/* Panel v814 (Joshua Dec 30 2026: really I need all seeds to have popups; Thayer and ISBE organized into seeds): every seed opens its own popup at every Level - Word/Root/Branch/Fruit seeds, Kid seeds, morphology, points seeds, connection seeds; Close returns exact, nested one level, stack-full swaps top and Close reopens it exact. Long Thayer/ISBE (and Gesenius/Fuerst) articles stand as section seeds inside their popup, wording untouched, each section its own popup. Walks keep exact steps inline; Reference Expand all reader choice stands. APK 1.0.52/v818. Cache v814. */
+/* Panel v813 (Joshua Dec 30 2026: Reference Branch scrolls forever; seeds): every Branch seed in Reference opens its own popup - See it, Thread forward, Echoes, topics, Treasury, commentary, Thread through Scripture, Connections map; Close returns exact to the seed list, nested topic seed one level more. Other Levels and walks inline; Expand all reader choice stands. APK 1.0.52/v818. Cache v813. */
+/* Panel v812 (Joshua Dec 30 2026 screenshot): all the pills within the Original word pill have their own popups when tapped - each opens its own popup, Close returns exact to the pill list; nested pills one level more. Branch/Fruit/morphology inline, walks exact. APK 1.0.52/v818. Cache v812. */
+/* Panel v811 (Joshua Dec 29 2026 screenshots): each only its own, no doors under - Word shows Plain sense only, Root/Branch/Fruit each show only their own; door heads stacked under Plain sense removed, duplicate sticky info line removed (word stands in Plain sense box only). APK 1.0.52/v818. Cache v811. */
+/* Overview v810 (Joshua Dec 29 2026 screenshot): Overview & key words at the top of Read, above the verses - toggle and fold ordered before Scripture, not at chapter end. APK 1.0.52/v818. Cache v810. */
+/* Panel v809 (Joshua Dec 29 2026 screenshot): four boxes solid under On your radar - Word/Root/Branch/Fruit dock in fixed panel chrome outside the scrolling body, no floating up and down distraction. APK 1.0.52/v818. Cache v810. */
+/* Navigation v808 (Joshua Dec 29 2026 screenshot): top and bottom navigation traded places fixed - book-flow strip back at chapter end, every Read child ordered, Listen bar under heading. APK 1.0.52/v818. Cache v808. */
+/* Navigation v807 (Joshua Dec 29 2026 screenshot): bottom duplicate Prev/Next removed - chapter Prev/Next one place only, the Prev / Choose reading text / Next row; chapter end keeps Note only. APK 1.0.52/v818. Cache v807. */
+/* Sticky v806 (Joshua Dec 29 2026 screenshot): highlighted step only on sticky - Word highlighted shows word info only, Root/Branch/Fruit same; sticky stack solid under On your radar, no bleed-through. APK 1.0.52/v818. Cache v807. */
+/* Fruit v805 (Joshua Dec 29 2026): typing area unblocked - On your radar and stickys disappear while typing in Fruit note, return on blur. APK 1.0.52/v818. Cache v807. */
+/* Backup v804 (Joshua Dec 29 2026): Backup text behind information buttons - Backup info and Three secrets info open the explanations; actions and status stand clean. Warnings at the decision point stay visible. APK 1.0.52/v818. Cache v804. */
+/* Settings v803 (Joshua Dec 29 2026): build paragraph behind a Build button - Settings opens clean, tap Build for change and version info. APK 1.0.52/v818. Cache v803. */
+/* Navigation v797 (Joshua Dec 29 2026, navigation concern): Study duplicate jump row removed - doors are the one entrance. APK 1.0.52/v818. Cache v797. */
+/* Navigation v798 (Joshua Dec 29 2026, navigation concern): Guide duplicate Mission door removed - one Mission entrance. APK 1.0.52/v818. Cache v798. */
+/* Navigation v799 (Joshua Dec 29 2026, navigation concern): one road back - Back to everywhere, Return retired. APK 1.0.52/v818. Cache v799. */
+/* Navigation v800 (Joshua Dec 29 2026, navigation concern): same words - Save to Journal everywhere, Save and note retired. APK 1.0.52/v818. Cache v800. */
+/* Navigation v801 (Joshua Dec 29 2026, navigation concern): place roads use tab words - Tap a word in Read, Write in Journal. APK 1.0.52/v818. Cache v801. */
 /* Navigation v802 (Joshua Dec 29 2026, navigation concern): navigation audit pinned in verify - doors, back words, save words counted. APK 1.0.36/v802. Cache v802. */
 /* Panel v788 (Joshua Dec 29 2026, fresh three, ChatGPT top 3 job 1): panel budget counts every visible control instance, duplicates included - what the reader sees is what counts. APK 1.0.35/v796. Cache v788. */
 /* Panel v789 (Joshua Dec 29 2026, fresh three, ChatGPT top 3 job 2): door destinations plain action first - see the original word, see related verses, live it and save a note; metaphor second. APK 1.0.35/v796. Cache v789. */
@@ -5215,9 +5216,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 817;
-const ANDROID_RELEASE = "1.0.51"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 817;
+const RADAR_BUILD = 818;
+const ANDROID_RELEASE = "1.0.52"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 818;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -12504,9 +12505,10 @@ function paintReadingTierBtn() {
     els.readingTierPanel.classList.add("hidden");
     btn.setAttribute("aria-expanded", "false");
   }
-  /* v438: button stays between Prev and Next
-     (Joshua 1:14 + 1:38 PM); "Text:" prefix
-     makes its job plain at a glance. */
+  /* v438/v818: "Choose reading text" names its
+     job plain; since v818 it stands left of
+     Overview, Clean page right of it, and the
+     Prev/Next arrows stay in their own row. */
   const standing = effectiveReadingTier();
   btn.textContent = "Choose reading text: " +
     READING_TIERS[standing][0] + " \u25be";
@@ -13608,7 +13610,7 @@ if (els.themeToggle) els.themeToggle.addEventListener("click", () => {
    Text size, Bold text, Level, Easy reading, Prose reading - so updates
    stop moving muscle memory; verify pins the order. One-line change note
    shows only when this copy is newer than the last one seen here. */
-const CHANGE_NOTE = "New in this copy: Ebooks organized into seeds — Contents, key words, references, bookmarks, and About this book each open their own popup, and each paragraph carries one Paragraph seed; the book text stands plain to read."; /* Ebooks v817 */ /* Settings v775: one combined status line */
+const CHANGE_NOTE = "New in this copy: Ebooks read by seeds — chapters, parts, and introductions each open their own popup, so there is less scrolling. In Read, Choose reading text stands left of Overview and Clean page right of it; the Prev and Next arrows stay."; /* Ebooks + Read v818 */ /* Settings v775: one combined status line */
 (function paintChangeNote(){
   try {
     const seen = Number(localStorage.getItem("radar.seenBuild") || 0);
@@ -15260,23 +15262,39 @@ function ebookSeed(label, buildBody, extraClass) {
   });
   return btn;
 }
+/* Ebooks v818: chapters are seeds; no chapters,
+   parts are seeds; introductions are seeds too -
+   no standing wall of book text, less scrolling. */
+function ebookOpening(text) {
+  const clean = String(text || "")
+    .replace(/\[[^\]]*\]/g, "").trim();
+  const words = clean.split(/\s+/).slice(0, 6).join(" ");
+  return words ? words + "\u2026" : "";
+}
 function ebookPageLabel(def, book, i) {
   const s = book.sections[i * def.pageSections];
   if (!s) return "Page " + (i + 1);
   if (def.pageSections === 1)
-    return s.heading || "Page " + (i + 1);
+    return s.n === 0
+      ? "Front matter \u2014 introduction"
+      : (s.heading || "Chapter " + s.n);
   const last = book.sections[Math.min(
     book.sections.length - 1,
     i * def.pageSections + def.pageSections - 1)];
-  return "Page " + (i + 1) + " \u00b7 \u00a7" + s.n +
+  return "Part " + (i + 1) +
+    (s.n <= 9 ? " \u00b7 Introduction" : "") +
+    " \u00b7 \u00a7" + s.n +
     (last && last.n !== s.n ? "\u2013" + last.n : "");
 }
 function ebookContentsSeed(def, book, pages) {
-  return ebookSeed("Contents", body => {
+  return ebookSeed(def.pageSections === 1
+    ? "Chapters" : "Parts", body => {
     const intro = document.createElement("p");
     intro.className = "note";
     intro.textContent = def.title +
-      " \u2014 tap a page seed to go there. " +
+      (def.pageSections === 1
+        ? " \u2014 tap a chapter seed to go there. "
+        : " \u2014 tap a part seed to go there. ") +
       "Your place is kept on this device.";
     body.appendChild(intro);
     for (let i = 0; i < pages; i++) {
@@ -15379,9 +15397,11 @@ function renderEbooks(page, bookId) {
     const tapNote = document.createElement("p");
     tapNote.className = "note ebook-tap-note";
     tapNote.setAttribute("role", "status");
-    tapNote.textContent = "Key words carry a dotted " +
-      "underline and Scripture references stand as " +
-      "chips — those tap. Nothing else taps; just read.";
+    tapNote.textContent = "Tap a " +
+      (def.pageSections === 1 ? "part" : "section") +
+      " seed to read it \u2014 less scrolling. Inside, " +
+      "key words carry a dotted underline and " +
+      "Scripture references stand as chips; those tap.";
     out.appendChild(tapNote);
     /* Lowest priority v595: note this page without
        hunting Journal; locked journal never prefilled. */
@@ -15521,12 +15541,18 @@ function renderEbooks(page, bookId) {
             renderEbooks(Math.floor(
               secIdx / def.pageSections), def.id);
             setTimeout(() => {
-              const el = document.getElementById(
-                "ebook-para-" + target);
-              if (el) { el.scrollIntoView(
-                  { block: "center" });
-                el.classList.add(
-                  "ebook-para-marked-flash"); }
+              const seed = document.querySelector(
+                '.ebook-part-seed[data-paras~="' +
+                target + '"]');
+              if (seed) seed.click();
+              setTimeout(() => {
+                const el = document.getElementById(
+                  "ebook-para-" + target);
+                if (el) { el.scrollIntoView(
+                    { block: "center" });
+                  el.classList.add(
+                    "ebook-para-marked-flash"); }
+              }, 450);
             }, 350);
           });
           body.appendChild(seed);
@@ -15566,156 +15592,227 @@ function renderEbooks(page, bookId) {
         "Scripture chips tap. The rest is plain " +
         "reading.";
     });
-    slice.forEach(sec => {
-      const secEl = document.createElement("section");
-      secEl.className = "ebook-section";
-      const secHead = document.createElement("h5");
-      secHead.className = "ebook-section-head";
-      secHead.textContent = sec.heading || "§" + sec.n;
-      secEl.appendChild(secHead);
-      sec.paras.forEach((text, paraIdx) => {
-        const paraId = sec.n + "-" + paraIdx;
-        const p = document.createElement("p");
-        p.id = "ebook-para-" + paraId;
-        const letters = text.replace(/[^A-Za-z]/g, "");
-        const caps = text.replace(/[^A-Z]/g, "").length;
-        p.className = letters.length > 40 &&
-          caps / letters.length > 0.72
-          ? "ebook-sidenote" : "ebook-para";
-        appendEbookText(p, text, ebookPage, def);
-        secEl.appendChild(p);
-        const markRow = document.createElement("div");
-        markRow.className = "ebook-para-actions";
-        const myNotes = paraNotes.get(paraId) || [];
-        const paraSeed = ebookSeed(
-          (ebookMarks(def).includes(paraId) ? "\u2605 " : "") +
-          "Paragraph" +
-          (myNotes.length ? " \u00b7 your note" : ""),
-          body => {
-            const markedNow =
-              ebookMarks(def).includes(paraId);
-            const markBtn = document.createElement("button");
-            markBtn.type = "button";
-            markBtn.className = "btn ebook-para-bookmark";
-            markBtn.setAttribute("aria-pressed",
-              markedNow ? "true" : "false");
-            markBtn.textContent = markedNow
-              ? "\u2605 Bookmarked"
-              : "\u2606 Bookmark paragraph";
-            markBtn.setAttribute("aria-label",
-              (markedNow ? "Remove bookmark from"
-                : "Bookmark") + " paragraph " +
-              (paraIdx + 1) + " of section " + sec.n +
-              " in " + def.title);
-            markBtn.addEventListener("click", () => {
-              const list = ebookMarks(def);
-              const now = !list.includes(paraId);
-              setEbookMarks(def, now
-                ? [...list, paraId]
-                : list.filter(x => x !== paraId));
+    /* Ebooks v818: the reading text stands as
+       seeds, not a wall - Grace reads a chapter
+       as part seeds (front matter as introduction
+       part seeds); Pilgrim, with no chapters,
+       reads each section as its own seed (the
+       Author's Apology as introduction seeds).
+       Wording untouched, in order, complete. */
+    const partsWrap = document.createElement("div");
+    partsWrap.className = "ebook-parts";
+    partsWrap.setAttribute("role", "group");
+    partsWrap.setAttribute("aria-label",
+      def.pageSections === 1
+        ? "Part seeds for this chapter"
+        : "Section seeds for this part");
+    const appendParas = (bodyEl, sec, from, to) => {
+      const paras = sec.paras.slice(from, to);
+      paras.forEach((text, i) => {
+        const paraIdx = from + i;
+          const paraId = sec.n + "-" + paraIdx;
+          const p = document.createElement("p");
+          p.id = "ebook-para-" + paraId;
+          const letters = text.replace(/[^A-Za-z]/g, "");
+          const caps = text.replace(/[^A-Z]/g, "").length;
+          p.className = letters.length > 40 &&
+            caps / letters.length > 0.72
+            ? "ebook-sidenote" : "ebook-para";
+          appendEbookText(p, text, ebookPage, def);
+          bodyEl.appendChild(p);
+          const markRow = document.createElement("div");
+          markRow.className = "ebook-para-actions";
+          const myNotes = paraNotes.get(paraId) || [];
+          const paraSeed = ebookSeed(
+            (ebookMarks(def).includes(paraId) ? "\u2605 " : "") +
+            "Paragraph" +
+            (myNotes.length ? " \u00b7 your note" : ""),
+            body => {
+              const markedNow =
+                ebookMarks(def).includes(paraId);
+              const markBtn = document.createElement("button");
+              markBtn.type = "button";
+              markBtn.className = "btn ebook-para-bookmark";
               markBtn.setAttribute("aria-pressed",
-                now ? "true" : "false");
-              markBtn.textContent = now
+                markedNow ? "true" : "false");
+              markBtn.textContent = markedNow
                 ? "\u2605 Bookmarked"
                 : "\u2606 Bookmark paragraph";
-              paraSeed.textContent = (now ? "\u2605 " : "") +
-                "Paragraph" + (myNotes.length
-                  ? " \u00b7 your note" : "");
-              const bmSeed = document.querySelector(
-                ".ebook-bookmarks-btn");
-              if (bmSeed) bmSeed.textContent =
-                "Bookmarks (" +
-                ebookMarks(def).length + ")";
-            });
-            const paraNote = document.createElement("button");
-            paraNote.type = "button";
-            paraNote.className = "btn ebook-para-note";
-            paraNote.textContent = "\u270e Note paragraph";
-            paraNote.addEventListener("click", () => {
-              closeAllSeedPopups(false);
-              const label = def.title + " \u2014 page " +
-                (ebookPage + 1) + ", section " + sec.n +
-                ", paragraph " + (paraIdx + 1) + ": ";
-              showView("journal");
-              if (!journalLockedNow() && els.journalText &&
-                  !els.journalText.value.startsWith(label)) {
-                els.journalText.value =
-                  label + els.journalText.value;
-                els.journalText.dispatchEvent(
-                  new Event("input", { bubbles: true }));
-                els.journalText.focus();
-              }
-            });
-            body.append(markBtn, paraNote);
-            if (myNotes.length) {
-              const dot = document.createElement("button");
-              dot.type = "button";
-              dot.className = "btn ebook-note-dot";
-              dot.textContent = "\u270e Your note (" +
-                myNotes.length + ")";
-              dot.setAttribute("aria-expanded", "false");
-              dot.setAttribute("aria-label",
-                "Peek at your journal note on paragraph " +
+              markBtn.setAttribute("aria-label",
+                (markedNow ? "Remove bookmark from"
+                  : "Bookmark") + " paragraph " +
                 (paraIdx + 1) + " of section " + sec.n +
                 " in " + def.title);
-              const peek = document.createElement("div");
-              peek.className = "ebook-note-peek hidden";
-              peek.setAttribute("role", "group");
-              peek.setAttribute("aria-label",
-                "Your note on " + def.title +
-                " section " + sec.n + " paragraph " +
-                (paraIdx + 1));
-              myNotes.slice(0, 3).forEach(entry => {
-                const np = document.createElement("p");
-                np.className =
-                  "note ebook-note-peek-text";
-                const text = ((entry.text || "") + " " +
-                  (entry.checkin || "")).trim();
-                np.textContent = (entry.date
-                  ? entry.date + " \u2014 " : "") +
-                  (text.length > 220
-                    ? text.slice(0, 220) + "\u2026" : text);
-                peek.appendChild(np);
+              markBtn.addEventListener("click", () => {
+                const list = ebookMarks(def);
+                const now = !list.includes(paraId);
+                setEbookMarks(def, now
+                  ? [...list, paraId]
+                  : list.filter(x => x !== paraId));
+                markBtn.setAttribute("aria-pressed",
+                  now ? "true" : "false");
+                markBtn.textContent = now
+                  ? "\u2605 Bookmarked"
+                  : "\u2606 Bookmark paragraph";
+                paraSeed.textContent = (now ? "\u2605 " : "") +
+                  "Paragraph" + (myNotes.length
+                    ? " \u00b7 your note" : "");
+                const bmSeed = document.querySelector(
+                  ".ebook-bookmarks-btn");
+                if (bmSeed) bmSeed.textContent =
+                  "Bookmarks (" +
+                  ebookMarks(def).length + ")";
               });
-              const viewBtn = document.createElement("button");
-              viewBtn.type = "button";
-              viewBtn.className = "btn ebook-note-view";
-              viewBtn.textContent = "View in Journal \u2192";
-              viewBtn.addEventListener("click", () => {
+              const paraNote = document.createElement("button");
+              paraNote.type = "button";
+              paraNote.className = "btn ebook-para-note";
+              paraNote.textContent = "\u270e Note paragraph";
+              paraNote.addEventListener("click", () => {
                 closeAllSeedPopups(false);
-                const ref = def.title + " \u2014 page";
-                if (els.journalFilter) {
-                  els.journalFilter.value = ref;
-                  journalFilter = ref.toLowerCase();
-                }
+                const label = def.title + " \u2014 page " +
+                  (ebookPage + 1) + ", section " + sec.n +
+                  ", paragraph " + (paraIdx + 1) + ": ";
                 showView("journal");
-                renderJournal();
+                if (!journalLockedNow() && els.journalText &&
+                    !els.journalText.value.startsWith(label)) {
+                  els.journalText.value =
+                    label + els.journalText.value;
+                  els.journalText.dispatchEvent(
+                    new Event("input", { bubbles: true }));
+                  els.journalText.focus();
+                }
               });
-              peek.appendChild(viewBtn);
-              dot.addEventListener("click", () => {
-                const open = peek.classList.toggle("hidden");
-                dot.setAttribute("aria-expanded",
-                  open ? "false" : "true");
-              });
-              body.append(dot, peek);
-            }
-          }, "ebook-para-seed");
-        paraSeed.setAttribute("aria-label",
-          "Paragraph seeds for paragraph " +
-          (paraIdx + 1) + " of section " + sec.n +
-          " in " + def.title +
-          ": bookmark, note, and your note");
-        markRow.appendChild(paraSeed);
-        secEl.appendChild(markRow);
+              body.append(markBtn, paraNote);
+              if (myNotes.length) {
+                const dot = document.createElement("button");
+                dot.type = "button";
+                dot.className = "btn ebook-note-dot";
+                dot.textContent = "\u270e Your note (" +
+                  myNotes.length + ")";
+                dot.setAttribute("aria-expanded", "false");
+                dot.setAttribute("aria-label",
+                  "Peek at your journal note on paragraph " +
+                  (paraIdx + 1) + " of section " + sec.n +
+                  " in " + def.title);
+                const peek = document.createElement("div");
+                peek.className = "ebook-note-peek hidden";
+                peek.setAttribute("role", "group");
+                peek.setAttribute("aria-label",
+                  "Your note on " + def.title +
+                  " section " + sec.n + " paragraph " +
+                  (paraIdx + 1));
+                myNotes.slice(0, 3).forEach(entry => {
+                  const np = document.createElement("p");
+                  np.className =
+                    "note ebook-note-peek-text";
+                  const text = ((entry.text || "") + " " +
+                    (entry.checkin || "")).trim();
+                  np.textContent = (entry.date
+                    ? entry.date + " \u2014 " : "") +
+                    (text.length > 220
+                      ? text.slice(0, 220) + "\u2026" : text);
+                  peek.appendChild(np);
+                });
+                const viewBtn = document.createElement("button");
+                viewBtn.type = "button";
+                viewBtn.className = "btn ebook-note-view";
+                viewBtn.textContent = "View in Journal \u2192";
+                viewBtn.addEventListener("click", () => {
+                  closeAllSeedPopups(false);
+                  const ref = def.title + " \u2014 page";
+                  if (els.journalFilter) {
+                    els.journalFilter.value = ref;
+                    journalFilter = ref.toLowerCase();
+                  }
+                  showView("journal");
+                  renderJournal();
+                });
+                peek.appendChild(viewBtn);
+                dot.addEventListener("click", () => {
+                  const open = peek.classList.toggle("hidden");
+                  dot.setAttribute("aria-expanded",
+                    open ? "false" : "true");
+                });
+                body.append(dot, peek);
+              }
+            }, "ebook-para-seed");
+          paraSeed.setAttribute("aria-label",
+            "Paragraph seeds for paragraph " +
+            (paraIdx + 1) + " of section " + sec.n +
+            " in " + def.title +
+            ": bookmark, note, and your note");
+          markRow.appendChild(paraSeed);
+          bodyEl.appendChild(markRow);
       });
-      out.appendChild(secEl);
-    });
+    };
+    const partSeed = (label, paraIds, build) => {
+      const seed = ebookSeed(label, build,
+        "ebook-part-seed");
+      seed.dataset.paras = paraIds.join(" ");
+      partsWrap.appendChild(seed);
+      return seed;
+    };
+    if (def.pageSections === 1) {
+      const sec = slice[0];
+      const intro = sec.n === 0;
+      const chunks = [];
+      let from = 0;
+      while (from < sec.paras.length) {
+        let to = from, chars = 0;
+        while (to < sec.paras.length &&
+            to - from < 5 &&
+            (to === from || chars < 2200)) {
+          chars += sec.paras[to].length;
+          to++;
+        }
+        chunks.push([from, to]);
+        from = to;
+      }
+      chunks.forEach(([a, b], i) => {
+        const label = (intro
+          ? "Introduction \u00b7 Part " + (i + 1)
+          : "Part " + (i + 1)) + " \u00b7 " +
+          ebookOpening(sec.paras[a]);
+        partSeed(label,
+          sec.paras.slice(a, b).map((_, j) =>
+            sec.n + "-" + (a + j)),
+          body => {
+            const head = document.createElement("h5");
+            head.className = "ebook-section-head";
+            head.textContent = intro
+              ? "Front matter \u2014 introduction"
+              : (sec.heading || "Chapter " + sec.n);
+            body.appendChild(head);
+            appendParas(body, sec, a, b);
+          });
+      });
+    } else {
+      slice.forEach(sec => {
+        const label = (sec.n <= 9
+          ? "Introduction \u00a7" + sec.n
+          : "\u00a7" + sec.n) + " \u00b7 " +
+          ebookOpening(sec.paras[0]);
+        partSeed(label,
+          sec.paras.map((_, j) => sec.n + "-" + j),
+          body => {
+            const head = document.createElement("h5");
+            head.className = "ebook-section-head";
+            head.textContent = sec.heading ||
+              (sec.n <= 9
+                ? "Introduction \u2014 \u00a7" + sec.n
+                : "\u00a7" + sec.n);
+            body.appendChild(head);
+            appendParas(body, sec, 0, sec.paras.length);
+          });
+      });
+    }
+    out.appendChild(partsWrap);
     out.appendChild(nav());
     const end = document.createElement("p");
     end.className = "note ebook-end";
     end.textContent = ebookPage >= pages - 1
       ? def.endText
-      : "Key words carry a dotted underline. Scripture references stand as chips. Nothing else taps — just read.";
+      : "Tap a seed to read. Key words carry a dotted underline; Scripture references stand as chips.";
     out.appendChild(end);
   }).catch(() => {
     out.textContent = "Could not open the ebook. Check the connection and try again — once opened, it stays available offline with Download All.";
@@ -19612,7 +19709,7 @@ function renderTierChapter(tier, meta, bsbTexts) {
         "\u2014 it rides in the Full Reference " +
         "Library download, or needs a connection " +
         "once. The BSB still reads: choose BSB " +
-        "between Prev and Next.";
+        "beside Overview, left of it.";
     });
     chapterDataReady = false;
     paintChapterNote();
@@ -50191,7 +50288,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v817";
+const OFFLINE_CACHE = "radar-reference-completion-v818";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

@@ -8346,3 +8346,13 @@ html[data-easy="on"] .ref-abbrev-seed .learn-more-pill,html[data-easy="on"] .ges
 .ebook-para-seed{font-size:.85em;padding:4px 12px;min-height:36px}
 .ebook-seed-body .ebook-para-bookmark,.ebook-seed-body .ebook-para-note,.ebook-seed-body .ebook-note-dot{min-height:48px}
 @media print{.ebook-seeds,.ebook-para-actions{display:none !important}}
+
+/* Ebooks + Read v818: chapter/part/introduction seeds; Choose left of Overview, Clean page right, arrows stay. */
+.ebook-parts{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.ebook-parts .ebook-part-seed{min-height:52px;text-align:left;padding:12px 16px}
+.read-overview-row{flex-wrap:wrap}
+.read-overview-row #readingTierBtn{order:1;flex:1 1 150px;min-height:48px}
+.read-overview-row .overview-link{order:2;flex:1 1 150px}
+.read-overview-row #readersViewEyeBtn{order:3;flex:0 1 auto;min-height:48px}
+#view-read .reading-tier-panel{order:4}
+.chapter-nav #prevChapter,.chapter-nav #nextChapter{flex:1 1 120px}

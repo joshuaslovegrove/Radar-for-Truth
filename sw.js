@@ -1,4 +1,4 @@
-/* Radar Web v817 Ebooks: organized seeds and popups around the reading text. Cache v817. */
+/* Radar Web v818 Ebooks + Read: chapter/part/introduction seeds; Choose left of Overview, Clean page right, arrows stay. Cache v818. */
 /* Radar Web v810 Overview: Overview & key words at the top of the chapter. Cache v810. */
 /* Radar Web v810 Panel: four boxes solid under On your radar, no float. Cache v810. */
 /* Radar Web v807 Navigation: Prev/Next one place, chapter end Note only. Cache v807. */
@@ -1028,7 +1028,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v817";
+const CACHE = "radar-reference-completion-v818";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1108,7 +1108,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 817 });
+          build: 818 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });
