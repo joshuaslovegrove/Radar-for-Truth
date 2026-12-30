@@ -8209,3 +8209,10 @@ html[data-easy="on"] .study-jump{min-height:48px}
 
 /* Accessibility v693: default word hit overlay grows without moving glyphs. */
 .word::after{left:-7px;right:-7px;top:-14px;bottom:-14px}
+
+/* Panel v729 sticky mini-header */
+.panel-sticky-head{position:sticky; top:-6px; z-index:7; display:flex; gap:8px; align-items:baseline; height:44px; overflow:hidden; padding:8px 4px; background:var(--surface); border-bottom:2px solid var(--border)}
+.panel-sticky-word{flex:none}
+.panel-sticky-line{color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.jump-bar{top:38px}
+.expansion-state-note{margin:6px 2px}

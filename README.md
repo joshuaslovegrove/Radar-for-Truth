@@ -12101,3 +12101,9 @@ included; older build order stands above.
 - v725 Panel (Joshua Dec 29 2026, panel six, Job 4 of 6): Root/Branch door opens inner drawer same tap, one tap to content. APK 1.0.24/v727. Cache v725.
 - v726 Panel (Joshua Dec 29 2026, panel six, Job 5 of 6): Plain sense first; tutorial/learn-the-tools after glance. APK 1.0.24/v727. Cache v726.
 - v727 Panel (Joshua Dec 29 2026, panel six, Job 6 of 6): Reference jump path exposed sticky after Plain sense. APK 1.0.24/v727. Cache v727.
+- v728 Panel (Joshua Dec 29 2026, Meta panel six, Job 1 of 6): Kid labels plain verbs Word/First time/Story/Live it. APK 1.0.25/v733. Cache v728.
+- v729 Panel (Joshua Dec 29 2026, Meta panel six, Job 2 of 6): sticky mini-header word plus Plain sense one line. APK 1.0.25/v733. Cache v729.
+- v730 Panel (Joshua Dec 29 2026, Meta panel six, Job 3 of 6): breadcrumb depth, Back one step names destination. APK 1.0.25/v733. Cache v730.
+- v731 Panel (Joshua Dec 29 2026, Meta panel six, Job 4 of 6): Wrong word neighbour chips name Prev/Next word. APK 1.0.25/v733. Cache v731.
+- v732 Panel (Joshua Dec 29 2026, Meta panel six, Job 5 of 6): save state named, Saved opens Journal, locked names unlock road. APK 1.0.25/v733. Cache v732.
+- v733 Panel (Joshua Dec 29 2026, Meta panel six, Job 6 of 6): expansion state rule doors/folds reset per word, Open all stays sitting. APK 1.0.25/v733. Cache v733.
