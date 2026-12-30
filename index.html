@@ -105,8 +105,8 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
            Settings underneath never scrolls. Every
            control keeps its id and handler. -->
       <p class="note hidden" id="changeNote" role="status"></p>
-      <p class="note" id="settingsBuildNote">This copy: Web v787. Android 1.0.34 carries Web v787 — the same build, no skew. Scripture and your place are unaffected.</p>
-      <p class="settings-group-head">Reading</p>
+      <p class="note" id="settingsBuildNote">This copy: Web v796. Android 1.0.35 carries Web v796 — the same build, no skew. Scripture and your place are unaffected.</p>
+      <p class="settings-group-head">Everyday reading — text size and Level first</p> <!-- Settings v790/v796 -->
       <div id="settingsReadingBody" class="settings-reading-open settings-core" role="group" aria-label="Reading settings">
         <!-- Settings compact v362 (Joshua Dec 26 2026,
              8:06 PM): one compact group — text size,
@@ -178,14 +178,14 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
            open stand as two real choices. Choosing Starter
            resets only classroom unlocks; saved words,
            journal, and progress stay. Scripture never locks. -->
-      <p class="settings-group-head">Word panel</p>
+      <p class="settings-group-head">Word panel — what shows when you tap a word</p>
       <p class="aa-label" id="aaClassroomLabel">Classroom</p>
       <div class="aa-row classroom-row" role="group" aria-labelledby="aaClassroomLabel">
         <button id="classroomStarterBtn" class="btn aa-half classroom-option" type="button" aria-pressed="false" aria-label="Word Panel classroom: Starter unlocks">Starter unlocks</button>
         <button id="classroomOpenBtn" class="btn aa-half classroom-option" type="button" aria-pressed="true" aria-label="Word Panel classroom: Everything open (chosen)">✓ Everything open</button>
       </div>
       <p class="aa-note settings-advanced-note" id="classroomNote" role="status">Scripture never locks.</p>
-      <p class="settings-group-head">Reading page</p>
+      <p class="settings-group-head">Reading page — marks and clean reading</p>
       <div class="settings-toggles" role="group" aria-label="Quick switches">
       <div class="settings-switch-row">
         <span class="settings-switch-label" id="studyMarksToggleLabel">Study marks <span class="settings-effect">traced underlined, untraced dotted</span></span>
@@ -204,7 +204,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="questionSwitch" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="questionSwitchLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
       </div>
       </div>
-      <p class="settings-group-head">Writing &amp; feel</p>
+      <p class="settings-group-head">Writing &amp; feel — prompts and display</p>
       <div class="settings-toggles" role="group" aria-label="Writing and feel switches">
       <div class="settings-switch-row">
         <span class="settings-switch-label" id="journalPromptToggleLabel">Journal prompts <span class="settings-effect">one question while writing</span></span>
@@ -234,16 +234,16 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="backupReminderDismiss" class="btn" type="button"
           aria-label="Not now — dismiss this backup reminder in Settings">Not now</button>
       </div>
-      <p class="settings-group-head">Listen</p>
+      <p class="settings-group-head">Listen — voice and speed</p>
       <div class="settings-seeds settings-summary-rows" role="group" aria-label="Settings sections">
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         </div>
-      <p class="settings-group-head">Your copy</p>
+      <p class="settings-group-head">Your copy — backup and offline</p>
       <div class="settings-seeds settings-summary-rows" role="group" aria-label="Your copy sections">
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Your copy, your hands</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
         </div>
-      <p class="settings-group-head">Help &amp; credits</p>
+      <p class="settings-group-head">Help &amp; credits — answers and sources</p>
       <div class="settings-seeds settings-summary-rows" role="group" aria-label="Help and credits sections">
         <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Licenses · credits</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
@@ -1968,7 +1968,13 @@ What happened, or what I wish for:</textarea>
           <p class="note"><button class="btn secondary-action" type="button" data-settings-link="build">Build and changes → Settings</button></p>
           <details class="honesty-fold">
             <summary>Levels — one goal each</summary>
-            <p class="note">Kid — retell the story. Guided — learn the tools with a teacher. Expand — study one word whole in plain words. Reference — trace the evidence yourself, complete deep word study. No streaks, no guilt; level up when it feels done, your call. Level changes how much shows; BSB words never change. Level is depth of digging, never spiritual maturity or intelligence — move between Levels freely, any time.</p>
+            <ul class="bullet-list level-lines"><!-- Guide v792 one line each -->
+              <li><strong>Kid</strong> — retell the story.</li>
+              <li><strong>Guided</strong> — learn the tools.</li>
+              <li><strong>Expand</strong> — study one word whole.</li>
+              <li><strong>Reference</strong> — trace the evidence yourself.</li>
+            </ul>
+            <p class="note">Depth only, never maturity. Move freely; BSB words never change. No streaks.</p>
           </details>
           <section class="guide-mission" aria-label="Our mission">
             <h3>Mission</h3>
@@ -2948,6 +2954,7 @@ What happened, or what I wish for:</textarea>
        stays pinned at the top with the tapped word
        marked, so context never leaves. Back one /
        Close return to the exact reading place. -->
+  <p id="panelCrumb" class="panel-crumb" role="status"></p> <!-- Panel v793 breadcrumb -->
   <div id="panelVerse" class="panel-verse hidden" aria-label="Verse on your radar"></div>
   <!-- Panel navigation ease v116 (Joshua, Dec 24
        2026, 10:09 PM: "I would say don't worry

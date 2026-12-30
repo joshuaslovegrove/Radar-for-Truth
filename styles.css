@@ -8228,3 +8228,31 @@ html[data-easy="on"] .study-jump{min-height:48px}
 
 /* Settings v778: danger separated by space, not copy. */
 .backup-danger{margin-top:28px;padding-top:20px;border-top:2px solid var(--border)}
+
+/* Read v791: verse first on the first screen. */
+#view-read{display:flex;flex-direction:column}
+#view-read .continue-card{order:1}
+#view-read .chapter-heading-row{order:2}
+#view-read .legend{order:3}
+#view-read .deep-link-hint{order:4}
+#view-read .verses{order:5}
+#view-read .page-bar{order:6}
+#view-read .picker{order:7}
+#view-read .overview-fold{order:8}
+#view-read .picker-panel{order:9}
+#view-read .portion-bar{order:10}
+#view-read .chapter-bridge{order:11}
+#view-read .kid-find{order:12}
+#view-read .chapter-end-nav{order:13}
+#view-read .capture-note{order:14}
+/* Panel v793 breadcrumb */
+.panel-crumb{margin:4px 16px 0;font-size:.9em;opacity:.85}
+/* Panel v794: chunked micro-cards, measure, door summary cap. */
+.simple-door-summary{display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.panel-expanded .seed-pill-body p.note,.panel-reference .seed-pill-body p.note,.panel-expanded .commentary-slot p,.panel-reference .commentary-slot p{max-width:65ch;margin:0 0 14px;padding:10px 12px;border:1px solid var(--border,rgba(128,128,128,.35));border-radius:10px}
+/* Read v795: Prev/Next targets, tier between. */
+.chapter-nav{gap:12px}
+.chapter-nav #prevChapter,.chapter-nav #nextChapter{min-height:48px;min-width:76px;padding:12px 16px}
+.chapter-nav #readingTierBtn{min-height:48px;flex:1 1 160px}
+/* Guide v792 level lines */
+.level-lines li{margin:4px 0}

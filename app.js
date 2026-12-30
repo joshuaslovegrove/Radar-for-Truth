@@ -1,3 +1,12 @@
+/* Panel v788 (Joshua Dec 29 2026, fresh three, ChatGPT top 3 job 1): panel budget counts every visible control instance, duplicates included - what the reader sees is what counts. APK 1.0.35/v796. Cache v788. */
+/* Panel v789 (Joshua Dec 29 2026, fresh three, ChatGPT top 3 job 2): door destinations plain action first - see the original word, see related verses, live it and save a note; metaphor second. APK 1.0.35/v796. Cache v789. */
+/* Settings v790 (Joshua Dec 29 2026, fresh three, ChatGPT top 3 job 3): group headings name what changing them does. APK 1.0.35/v796. Cache v790. */
+/* Read v791 (Joshua Dec 29 2026, fresh three, Meta top 3 job 1): first screen is the verse and the tap-a-word hint; chapter controls stand below Scripture. APK 1.0.35/v796. Cache v791. */
+/* Guide v792 (Joshua Dec 29 2026, fresh three, Meta top 3 job 2): Levels one line, one verb each; disclaimer one short line under. APK 1.0.35/v796. Cache v792. */
+/* Panel v793 (Joshua Dec 29 2026, fresh three, Meta top 3 job 3): persistent breadcrumb verse, word, Level; Back returns to the exact prior step or verse. APK 1.0.35/v796. Cache v793. */
+/* Panel v794 (Joshua Dec 29 2026, fresh three, Gemini top 3 job 1): Expand and Reference blocks chunked micro-cards, 65ch measure, door summary capped at three lines; Scripture and source text never clamped. APK 1.0.35/v796. Cache v794. */
+/* Read v795 (Joshua Dec 29 2026, fresh three, Gemini top 3 job 2): Prev and Next generous 48px targets with clear gaps from the tier choice between them. APK 1.0.35/v796. Cache v795. */
+/* Settings v796 (Joshua Dec 29 2026, fresh three, Gemini top 3 job 3): primary everyday controls first - text size and Level lead the top five; everything else behind More settings. APK 1.0.35/v796. Cache v796. */
 /* Guide v782 (Joshua Dec 29 2026, ChatGPT six, Job 1 of 6): Guide first screen is the three steps; honest limits, build link, Levels, and Mission stand secondary behind More about Radar. APK 1.0.34/v787. Cache v782. */
 /* Panel v783 (Joshua Dec 29 2026, ChatGPT six, Job 2 of 6): Live it sticky rests only after a meaningful part of Fruit stands in view, never on a sliver. APK 1.0.34/v787. Cache v783. */
 /* Journal v784 (Joshua Dec 29 2026, ChatGPT six, Job 3 of 6): zero-result find says no saved entries match and gives one Clear search road. APK 1.0.34/v787. Cache v784. */
@@ -5185,9 +5194,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 787;
-const ANDROID_RELEASE = "1.0.34"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 787;
+const RADAR_BUILD = 796;
+const ANDROID_RELEASE = "1.0.35"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 796;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -13552,7 +13561,7 @@ if (els.themeToggle) els.themeToggle.addEventListener("click", () => {
    Text size, Bold text, Level, Easy reading, Prose reading - so updates
    stop moving muscle memory; verify pins the order. One-line change note
    shows only when this copy is newer than the last one seen here. */
-const CHANGE_NOTE = "New in this copy: Guide starts with three steps, Journal search clears easy, Guided Search stays plain."; /* Settings v775: one combined status line */
+const CHANGE_NOTE = "New in this copy: verse first, plain door names, breadcrumb in the word panel."; /* Settings v796 */ /* Settings v775: one combined status line */
 (function paintChangeNote(){
   try {
     const seen = Number(localStorage.getItem("radar.seenBuild") || 0);
@@ -29200,6 +29209,15 @@ function renderTrail() {
     backBtn.title = dest ? "Back to " + dest : "Back to your verse";
     backBtn.textContent = dest ? "\u2190 Back to " + dest : "\u2190 Verse"; /* Panel v747 */
   }
+  /* Panel v793: persistent breadcrumb - verse, word, Level. */
+  const crumb = document.getElementById("panelCrumb");
+  if (crumb && studyStack.length) {
+    const lvl = { kid: "Kid", light: "Guided", expand: "Expand", heavy: "Reference" }[diveMode] || "Guided";
+    crumb.textContent = refText(studyOrigin) + " \u00b7 " +
+      nodeLabel(studyStack[studyStack.length - 1]) + " \u00b7 " + lvl;
+    crumb.setAttribute("aria-label", "You are at " + crumb.textContent +
+      ". Back returns to the exact prior step or verse.");
+  }
   if (!trailListOpen || !studyStack.length) {
     trail.classList.add("hidden");
     return;
@@ -29902,17 +29920,17 @@ function applySimplePanel(node) {
     return door;
   };
   const root = makeDoor("root", "Root",
-    "Where the word comes from",
+    "See the original word", /* Panel v789 plain destination */
     untraced
       ? "Not traced yet — no meaning is guessed. Why, and how to dig anyway, wait inside."
       : diveMode === "expand"
       ? "The original word and word books wait inside. Want the raw evidence? Reference holds it."
       : "The original Hebrew or Greek word, its number, and the word books wait inside.");
   const branch = makeDoor("branch", "Branch",
-    "Where the word goes",
+    "See related verses", /* Panel v789 */
     "Related verses, cross-references, and commentary wait inside.");
   const fruit = makeDoor("fruit", "Fruit",
-    "What it asks of me",
+    "Live it — save a note", /* Panel v789 */
     "One good question and a note for your Journal wait inside.");
   /* Glance keeps word, original line, Plain sense.
      Everything else in the glance (Listen, First
@@ -30198,8 +30216,8 @@ function buildPanelStickyHead(node) {
    (not hidden, not inside a closed fold/door), per
    Level. Over cap, optional aids rest first. */
 function panelRenderedLabels() {
-  const caps = { kid: 9, light: 14, expand: 11, heavy: 11 }; /* Panel v759 all visible controls */
-  const seen = new Set();
+  const caps = { kid: 12, light: 18, expand: 16, heavy: 16 }; /* Panel v788 instances */
+  const labels = []; /* Panel v788: every instance counts */
   const els2 = [...els.panelBody.querySelectorAll(
     "button, summary"),
     ...document.querySelectorAll("#panelFoot .save-journal-btn")];
@@ -30207,21 +30225,12 @@ function panelRenderedLabels() {
     if (el.closest(".hidden")) return;
     const fold = el.closest("details:not([open])");
     if (fold && el.tagName !== "SUMMARY") return;
-    let t = el.textContent.trim().replace(/\s+/g, " ")
+    const t = el.textContent.trim().replace(/\s+/g, " ")
       .replace(/\s*\(\d+ sections\)$/, "");
-    /* Same concept named twice (flow node + door) counts once. */
-    if (/Root/.test(t)) t = "Root";
-    else if (/Branch/.test(t)) t = "Branch";
-    else if (/Fruit|Live it/.test(t)) t = "Live it";
-    else if (/^●Word/.test(t) || /Plain sense/.test(t)) t = "Plain sense";
-    else if (/Show the rest/.test(t)) t = "Show the rest";
-    else if (/Open all word tools/.test(t)) t = "Open all word tools";
-    else if (/Save to Journal|Open in Journal|Unlock in Journal/.test(t)) t = "Save to Journal";
-    if (t) seen.add(t);
+    if (t) labels.push(t);
   });
-  const labels = [...seen];
   const words = labels.reduce((n,t)=>n+t.split(/\s+/).filter(Boolean).length,0);
-  const wordCaps = { kid: 22, light: 40, expand: 32, heavy: 32 };
+  const wordCaps = { kid: 30, light: 56, expand: 48, heavy: 48 }; /* Panel v788 instance words */
   return { labels, cap: caps[diveMode] || 7, words, wordCap: wordCaps[diveMode] || 18 };
 }
 function enforcePanelLabelBudget() {
@@ -30234,6 +30243,7 @@ function enforcePanelLabelBudget() {
   els.panelBody.dataset.panelBudgetOk = String(r.labels.length <= r.cap && r.words <= r.wordCap);
   els.panelBody.dataset.panelLabels = r.labels.join(" | ");
   els.panelBody.dataset.panelLabelCount = String(r.labels.length);
+  els.panelBody.dataset.panelInstances = String(r.labels.length); /* Panel v788 */
   els.panelBody.dataset.panelLabelCap = String(r.cap);
   els.panelBody.dataset.panelWordCount = String(r.words);
   els.panelBody.dataset.panelWordCap = String(r.wordCap);
@@ -49629,7 +49639,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v787";
+const OFFLINE_CACHE = "radar-reference-completion-v796";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

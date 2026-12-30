@@ -12177,6 +12177,17 @@ included; older build order stands above.
 - v786 Settings: More settings subtitle accurately previews all five sections.
 - v787 Listen: mini-player carries one Change voice in Settings route; the voice selector keeps its one Settings home.
 
+## v788-v796 fresh three nine
+- v788 Panel: budget counts every visible control instance, duplicates included.
+- v789 Panel: door destinations plain action first — see the original word, see related verses, live it and save a note.
+- v790 Settings: group headings name what changing them does.
+- v791 Read: first screen is the verse and tap-a-word hint; chapter controls below Scripture.
+- v792 Guide: Levels one line, one verb each.
+- v793 Panel: persistent breadcrumb verse, word, Level; Back exact.
+- v794 Panel: Expand/Reference micro-cards, 65ch, door summary three-line cap; Scripture never clamped.
+- v795 Read: Prev/Next 48px targets, gaps from tier choice.
+- v796 Settings: everyday primary first — text size and Level lead; rest behind More settings.
+
 ## Reader testing protocol (dev notes, moved from Guide v770)
 - The sitting we still owe — First readers: Five first readers in all — one new reader in each Level (Kid, Guided, Expand, Reference) plus one arriving on a shared verse link; the next five chosen on purpose, not just friendly faces: one Kid with a parent beside them, one Easy Reading reader, one with no Bible background. Each timed from first open to first word study and first not-yet-traced tap, no prompting while the clock runs; record Level, device, browser or Android app, shared-link or returning arrival, whether each step finished unaided, pauses, wrong turns — a pause is not a reader failure, and their own words for traced and not-yet-traced. one task at each Study door (Begin, Discover, Think, Library); no tracking, so the sitting is the only measure; we record task success, wrong turns, and pauses for each door; panel task tells Live it from Save from close and what Open all word tools means before tapping; a trial/temporary-offer reading fails that wording. publish task failures only, never names; fix only failures we actually observe. Until the sitting happens, first-time is not proven.
 - Screen readers: One full journey per screen reader (TalkBack, NVDA, VoiceOver) — Read a verse, open a word study, save to Journal, and come back to the exact word; The check we still owe: land back on the exact word on every close path; change Level, open/close Show the rest, close the panel by Close, backdrop, drag, Back, CLEAR, and Escape landing on the exact word; Prose chapter with no button stop per word. Extends to Search, Compare tiers, Journal lock, and the offline download, at least one screen reader on each surface. Record device, OS, browser or Android app, screen-reader version, spoken result, focus destination. publish the pass and fix list. For each platform we record device, OS, browser or Android app, screen-reader version, spoken result, and focus destination; record device, OS, browser or Android app, screen reader and version, the spoken result, and the focus destination. Until run on a real device, not passed.
