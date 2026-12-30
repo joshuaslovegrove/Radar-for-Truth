@@ -8714,3 +8714,40 @@ html[data-easy="on"] .ref-abbrev-seed .learn-more-pill,html[data-easy="on"] .ges
    quiet in the verse bar where Compare would be. */
 .kid-compare-rested{flex-basis:100%;margin:2px 0;
   text-align:center;color:var(--muted)}
+
+/* Cognitive quiet v827 (Joshua Dec 30 2026,
+   overload review, fix what's real; seed popup
+   system settled law, ignored by reviewers).
+   BSB stands home/primary in Compare; KJV one
+   step quieter, still AA readable. Word-by-word
+   dividers soften so words group into phrases;
+   untraced keeps dashed shape + its label.
+   Picker: active book/chapter sole strong anchor,
+   the rest calmer, still AA. */
+.compare-kjv-label:first-child{color:var(--text)}
+.compare-kjv-bsb{font-size:1.08em;font-weight:700}
+.compare-kjv .kjv-verse{
+  color:var(--muted);font-size:.98em;font-weight:600;
+}
+.seed-popup-slot .wbw-row{
+  border-color:transparent;background:var(--surface2);
+}
+.seed-popup-slot .wbw-row.wbw-untraced{
+  background:transparent;opacity:1;
+  border:1px dashed var(--control-border);
+}
+.picker-grid.books .pick-btn:not(.current) .pick-name{
+  color:var(--muted);font-weight:600;
+}
+.picker-grid.chapters .pick-btn:not(.current){
+  color:var(--muted);font-weight:600;
+}
+.picker-grid.books .pick-btn:not(.current):hover .pick-name,
+.picker-grid.books .pick-btn:not(.current):focus-visible .pick-name,
+.picker-grid.chapters .pick-btn:not(.current):hover,
+.picker-grid.chapters .pick-btn:not(.current):focus-visible{
+  color:var(--text);
+}
+.picker-grid.chapters .pick-btn{
+  overflow-wrap:anywhere;white-space:normal;
+}
