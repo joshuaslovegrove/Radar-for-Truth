@@ -1,4 +1,4 @@
-/* Settings seeds v830: Settings sections are seeds opening popups, less scrolling. Cache v830. */
+/* Guide beside Build v831: Guide in Settings head row, tab-bar clear room. Cache v831. */
 /* Study seeds v829: Study doors open capped popups, less scrolling. Cache v829. */
 /* Cognitive quiet v827: Compare hierarchy, Word-by-word grouping, picker anchor. Cache v827. */
 /* Usability v825: Level micro-label, phone Word-by-word two-up. Cache v825. */
@@ -1035,7 +1035,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v830";
+const CACHE = "radar-reference-completion-v831";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1115,7 +1115,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 830 });
+          build: 831 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });

@@ -90,7 +90,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
     <div id="aaPopover" class="aa-popover hidden" role="dialog"
       aria-label="Settings">
       <div class="aa-head uniform-head">
-        <span class="uniform-head-slot"><button id="settingsBuildBtn" class="btn secondary-action settings-build-btn" type="button" aria-expanded="false" aria-haspopup="dialog" aria-controls="settingsBuildInfo">Build</button></span>
+        <span class="uniform-head-slot settings-head-slot"><button id="settingsBuildBtn" class="btn secondary-action settings-build-btn" type="button" aria-expanded="false" aria-haspopup="dialog" aria-controls="settingsBuildInfo">Build</button><button id="howtoBtn" class="btn secondary-action settings-guide-btn" type="button" data-guide-context="settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="seedPopup" aria-label="Guide — levels and guided walks, opens popup">Guide</button></span>
         <strong class="uniform-title">Settings</strong>
         <button id="aaClose" class="btn aa-close uniform-close" type="button"
           aria-label="Close Settings">✕</button>
@@ -106,7 +106,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
            control keeps its id and handler. -->
       <div id="settingsBuildInfo" class="settings-build-info hidden">
         <p class="note hidden" id="changeNote" role="status"></p>
-        <p class="note" id="settingsBuildNote">This copy: Web v830. Android 1.0.64 carries Web v830 — the same build, no skew. Scripture and your place are unaffected.</p>
+        <p class="note" id="settingsBuildNote">This copy: Web v831. Android 1.0.65 carries Web v831 — the same build, no skew. Scripture and your place are unaffected.</p>
       </div>
       <p class="settings-group-head">Everyday reading — text size and Level first</p> <!-- Settings v790/v796 -->
       <div id="settingsReadingBody" class="settings-reading-open settings-core" role="group" aria-label="Reading settings">
@@ -257,10 +257,6 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         </div>
       <div class="settings-seeds settings-summary-rows" role="group" aria-label="Help and credits sections">
         <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources, Audit &amp; Requests</strong><span id="settingsSourcesStatus">BSB · public domain / CC BY</span><span class="settings-seed-sub">Licenses · credits</span></button>
-        <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
-          data-guide-context="settings" aria-haspopup="dialog"
-          aria-expanded="false" aria-controls="seedPopup"
-          aria-label="Guide — levels and guided walks, opens popup"><strong>Guide</strong><span>Walks · answers</span></button>
         <button id="settingsRequestSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Make a request</strong><span>Ideas · problems</span></button>
         <button id="settingsAuditorSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Auditor &amp; Legal Specs</strong><span>Technical details</span></button>
       </div>

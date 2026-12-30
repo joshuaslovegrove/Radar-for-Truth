@@ -1,3 +1,4 @@
+/* Guide beside Build v831 (Joshua Dec 30 2026 screenshot: Guide seed bottom left cut off behind tabs, "I can't get to it. Put it next to Build. Seems like a better spot for it"): Guide stands in Settings head row beside Build, same popup/return; phone Settings sheet reserves tab-bar clear room so no seed hides behind tabs. APK 1.0.65/v831. Cache v831. */
 /* Settings seeds v830 (Joshua Dec 30 2026: "I think the Settings needs a simple seeds and popup system. I find so much scrolling"): everyday top five compact grid; every other section one standing seed opening capped popup (Word Panel & Marks groups are nested seeds; Theme/Reading/Scrubber homed in Reading page group); Build info popup; More inline expansion rests. APK 1.0.64/v830. Cache v830. */
 /* Study seeds v829 (Joshua Dec 30 2026: "Study tab needs the seeds and popup system. It make you do a lot of scrolling there"): four doors are seeds opening capped popups (door body moves in live, returns home hidden); seeds inside open nested popups; previews at stack-full swap top and Close reopens exact; chosen sections/concordance/ebooks present in popup with one heading, Close returns to door+seed popup exact; collections seed popup; Your place compact. Sweep folds: Compare title names surface, Backup/Three-secrets info popups. APK 1.0.63/v829. Cache v829. */
 /* Smooth v828 (Joshua Dec 30 2026, Word/Root/Branch friction, smooth it all; seed popup system settled, untouched): stage lands top, verse one line Root/Branch, Fruit anchor + typing returns verse, quiet tip/teacher, crumb names stage + flow line, duplicate labels rest, Guided Open-all Word only, untraced tip honest, Prev/Next beside Save, Kid meaning first, trace-status shape line, Branch spread, sense bars. APK 1.0.62/v828. Cache v828. Carried: Cognitive quiet v827, Usability v826, Usability v825. */
@@ -5226,9 +5227,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 830;
-const ANDROID_RELEASE = "1.0.64"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 830;
+const RADAR_BUILD = 831;
+const ANDROID_RELEASE = "1.0.65"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 831;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -5291,6 +5292,26 @@ function setBackupInfo(btnId, infoId, open) {
     btn.setAttribute("aria-haspopup", "dialog");
     const nested = !!(seedPopupState &&
       seedPopupState.body.contains(btn));
+    /* v831: stack full (Backup > More & info) —
+       swap top, Close reopens it exact. */
+    if (nested && seedPopupStack.length >= 2) {
+      const top = seedPopupState;
+      const slot = document.querySelector(
+        "#seedPopup .seed-popup-slot");
+      const topScroll = slot ? slot.scrollTop : 0;
+      closeSeedPopup(false);
+      const okSwap = openSeedPopup(btn, info, label, () => {
+        btn.setAttribute("aria-expanded", "false");
+        openSeedPopup(top.head, top.body, top.label,
+          top.onClose, { nested: true });
+        const slot2 = document.querySelector(
+          "#seedPopup .seed-popup-slot");
+        if (slot2) slot2.scrollTop = topScroll;
+      }, { nested: true });
+      if (!okSwap) openSeedPopup(top.head, top.body,
+        top.label, top.onClose, { nested: true });
+      return;
+    }
     const ok = openSeedPopup(btn, info, label, () => {
       btn.setAttribute("aria-expanded", "false");
     }, nested ? { nested: true } : undefined);
@@ -13584,7 +13605,7 @@ if (els.themeToggle) els.themeToggle.addEventListener("click", () => {
    Text size, Bold text, Level, Easy reading, Prose reading - so updates
    stop moving muscle memory; verify pins the order. One-line change note
    shows only when this copy is newer than the last one seen here. */
-const CHANGE_NOTE = "New in this copy: Settings runs on seeds and popups \u2014 everyday controls stand compact at the top, every other section is one seed opening its own popup, so there is far less scrolling; Close brings you back to the exact seed."; /* Settings seeds v830 */ /* Settings v775: one combined status line */
+const CHANGE_NOTE = "New in this copy: Guide stands beside Build at the top of Settings, and the Backup and Offline menus run on simple seeds \u2014 same Guide popup, Close brings you back exact."; /* Guide beside Build v831 */ /* Settings v775: one combined status line */
 (function paintChangeNote(){
   try {
     const seen = Number(localStorage.getItem("radar.seenBuild") || 0);
@@ -13728,6 +13749,180 @@ function setSettingsAdvanced(open) {
   }
   const dup=document.getElementById("settingsBackupSeed");
   if(dup) dup.classList.add("hidden");
+})();
+/* Backup simplify v831 (Joshua Dec 30 2026
+   screenshot: "This menu needs simplified"): one
+   clear road — status one line, Export seed,
+   Restore seed, More & info seed quiet. Guided
+   choices compact inside Export; duplicate export
+   roads rest hidden (guided routes to them);
+   format/crypto/restore flows untouched. */
+(function backupSimplify(){
+  const body=document.getElementById("settingsBackupBody");
+  if(!body||body.dataset.simplified) return;
+  body.dataset.simplified="1";
+  const $=id=>document.getElementById(id);
+  const mk=(label,sub,primary)=>{
+    const seed=document.createElement("button");
+    seed.type="button";
+    seed.className="settings-seed-pill backup-road-seed"+
+      (primary?" backup-road-primary":"");
+    seed.setAttribute("aria-haspopup","dialog");
+    seed.setAttribute("aria-expanded","false");
+    const st=document.createElement("strong");
+    st.textContent=label; seed.appendChild(st);
+    const sp=document.createElement("span");
+    sp.textContent=sub; seed.appendChild(sp);
+    const wrap=document.createElement("div");
+    wrap.className="backup-road-body hidden";
+    seed.addEventListener("click",()=>{
+      seed.setAttribute("aria-expanded","true");
+      const ok=openSeedPopup(seed,wrap,label,
+        ()=>seed.setAttribute("aria-expanded","false"),
+        {nested:true});
+      if(!ok) seed.setAttribute("aria-expanded","false");
+    });
+    return [seed,wrap];
+  };
+  const [exportSeed,exportBody]=mk("Export a backup",
+    "Choose scope and protection",true);
+  const [restoreSeed,restoreBody]=mk("Restore or test",
+    "Import a file, or test one first");
+  const [moreSeed,moreBody]=mk("More & info",
+    "Recovery sheet · auto-save · secrets");
+  const grid=document.createElement("div");
+  grid.className="settings-seeds-grid backup-roads";
+  grid.setAttribute("role","group");
+  grid.setAttribute("aria-label","Backup roads");
+  grid.append(exportSeed,restoreSeed,moreSeed);
+  const status=$("settingsLastBackup");
+  if(status) status.after(grid); else body.prepend(grid);
+  grid.after(exportBody,restoreBody,moreBody);
+  /* Export: guided choices + password fields +
+     share roads. Duplicate direct export buttons
+     rest — guided Export is the one home. */
+  const guided=$("guidedExport");
+  if(guided) exportBody.appendChild(guided);
+  const pw=$("backupPassword");
+  const pwRow=pw&&pw.closest(".backup-row");
+  if(pwRow) exportBody.appendChild(pwRow);
+  ["exportEncryptedBtn"].forEach(id=>{
+    const b=$(id); if(b) b.classList.add("hidden");});
+  const shareRow=document.createElement("div");
+  shareRow.className="backup-row backup-share-row";
+  ["shareBackupBtn","shareEncryptedBtn","shareJournalBtn"]
+    .forEach(id=>{const b=$(id); if(b) shareRow.appendChild(b);});
+  exportBody.appendChild(shareRow);
+  /* Restore: import/test + decrypt/confirm flows. */
+  const imp=$("importBackupBtn");
+  const impRow=imp&&imp.closest(".backup-row");
+  if(impRow) restoreBody.appendChild(impRow);
+  ["importDecrypt","importConfirm"].forEach(id=>{
+    const el=$(id); if(el) restoreBody.appendChild(el);});
+  /* More & info: info seeds, reminders, recovery,
+     send, auto-save, forever copies. */
+  const infoRow=body.querySelector(".backup-info-row");
+  if(infoRow) moreBody.appendChild(infoRow);
+  ["backupInfo","threeSecretMap"].forEach(id=>{
+    const el=$(id); if(el) moreBody.appendChild(el);});
+  const actions=body.querySelector(":scope > .backup-actions");
+  if(actions){
+    [...actions.querySelectorAll(":scope > .backup-row")]
+      .forEach(row=>{
+        if(row===pwRow||row===impRow) return;
+        /* Make-a-backup row: duplicate export rests,
+           recovery sheet road moves to More. */
+        const exp=row.querySelector("#exportBackupBtn");
+        if(exp){
+          exp.classList.add("hidden");
+          const lbl=row.querySelector(".backup-row-label");
+          if(lbl) lbl.textContent="Recovery sheet — paper for your password:";
+        }
+        const jour=row.querySelector("#exportJournalBtn");
+        if(jour) jour.classList.add("hidden");
+        const zip=row.querySelector("#archiveZipBtn");
+        if(zip) zip.classList.add("hidden");
+        moreBody.appendChild(row);
+      });
+    actions.remove();
+  }
+  const bs=$("backupStatus");
+  if(bs) body.appendChild(bs);
+})();
+/* Offline simplify v831 (Joshua Dec 30 2026
+   screenshot: "This menu needs it to" [simplified
+   too]): status one line + storage progress,
+   Core/Full roads, More choices / Install /
+   Check & info seeds; duplicate status rests in
+   Check. Packs/check/install untouched. */
+(function offlineSimplify(){
+  const body=document.getElementById("settingsOfflineBody");
+  if(!body||body.dataset.simplified) return;
+  body.dataset.simplified="1";
+  const $=id=>document.getElementById(id);
+  const mk=(label,sub)=>{
+    const seed=document.createElement("button");
+    seed.type="button";
+    seed.className="settings-seed-pill offline-road-seed";
+    seed.setAttribute("aria-haspopup","dialog");
+    seed.setAttribute("aria-expanded","false");
+    const st=document.createElement("strong");
+    st.textContent=label; seed.appendChild(st);
+    const sp=document.createElement("span");
+    sp.textContent=sub; seed.appendChild(sp);
+    const wrap=document.createElement("div");
+    wrap.className="offline-road-body hidden";
+    seed.addEventListener("click",()=>{
+      seed.setAttribute("aria-expanded","true");
+      const ok=openSeedPopup(seed,wrap,label,
+        ()=>seed.setAttribute("aria-expanded","false"),
+        {nested:true});
+      if(!ok) seed.setAttribute("aria-expanded","false");
+    });
+    return [seed,wrap];
+  };
+  const [moreSeed,moreBody]=mk("More choices",
+    "Smaller downloads");
+  const [installSeed,installBody]=mk("Install",
+    "Home screen · Android app");
+  const [checkSeed,checkBody]=mk("Check & info",
+    "Check library · storage details");
+  const grid=document.createElement("div");
+  grid.className="settings-seeds-grid offline-roads";
+  grid.setAttribute("role","group");
+  grid.setAttribute("aria-label","Offline roads");
+  grid.append(moreSeed,installSeed,checkSeed);
+  const actions=body.querySelector(".offline-actions");
+  const meter=$("storageMeter");
+  /* Standing: status, meter, Core, Full, seeds,
+     download progress. Rest behind seeds. */
+  const core=$("downloadCoreBtn"), full=$("downloadAllBtn");
+  if(actions&&core&&full){
+    actions.append(core,full,grid);
+    const dl=$("downloadAllStatus");
+    if(dl) checkBody.appendChild(dl);
+    if(meter) actions.insertBefore(meter,core);
+  }
+  grid.after(moreBody,installBody,checkBody);
+  /* More: smaller download choices whole. */
+  ["downloadLanguagesBtn","downloadCommentariesBtn"]
+    .forEach(id=>{const b=$(id); if(b) moreBody.appendChild(b);});
+  /* Check & info: warnings, why, check, counts. */
+  ["iosStorageWarning","offlineHonesty","offlineHonestyFold",
+   "offlineCheckBtn","offlineCheckStatus"]
+    .forEach(id=>{const el=$(id); if(el) checkBody.appendChild(el);});
+  const cacheLine=body.querySelector(".offline-cache-line");
+  if(cacheLine) checkBody.appendChild(cacheLine);
+  /* Install: install road + steps + Android app. */
+  const installBtn=$("installAppBtn");
+  if(installBtn) installBody.appendChild(installBtn);
+  const steps=$("installSteps");
+  if(steps) installBody.appendChild(steps);
+  const apk=$("androidApkRoad");
+  if(apk) installBody.appendChild(apk);
+  /* Rest leftover labels/details shells. */
+  body.querySelectorAll(":scope > .aa-label, .offline-actions > details")
+    .forEach(el=>el.classList.add("hidden"));
 })();
 /* Settings seeds v830: a shortcut to a control
    inside a group seed opens that seed nested, so
@@ -50347,7 +50542,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v830";
+const OFFLINE_CACHE = "radar-reference-completion-v831";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -53625,6 +53820,26 @@ setupGuideStartChoices();
       if (whisper) whisper.classList.add("hidden");
       paintPill();
     };
+    /* v831: stack full — swap top, Close reopens. */
+    if (seedPopupState && seedPopupStack.length >= 2) {
+      const top = seedPopupState;
+      const slot = document.querySelector(
+        "#seedPopup .seed-popup-slot");
+      const topScroll = slot ? slot.scrollTop : 0;
+      closeSeedPopup(false);
+      const okSwap = openSeedPopup(head, body,
+        "Install Radar", () => {
+          done();
+          openSeedPopup(top.head, top.body, top.label,
+            top.onClose, { nested: true });
+          const slot2 = document.querySelector(
+            "#seedPopup .seed-popup-slot");
+          if (slot2) slot2.scrollTop = topScroll;
+        }, { nested: true });
+      if (!okSwap) openSeedPopup(top.head, top.body,
+        top.label, top.onClose, { nested: true });
+      return;
+    }
     openSeedPopup(head, body, "Install Radar", done,
       seedPopupState ? { nested: true } : undefined);
   }

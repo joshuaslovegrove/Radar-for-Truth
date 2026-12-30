@@ -9040,5 +9040,30 @@ html[data-easy="on"] .settings-seeds-grid .settings-seed-pill{min-height:72px}
 @media (max-width:759px){
   .aa-popover{position:fixed;z-index:60;
     top:calc(var(--header-h,64px) + 8px);right:12px;
-    max-height:calc(100dvh - var(--header-h,64px) - 16px)}
+    /* v831: reserve tab-bar clear room — no seed
+       hides behind the bottom tabs. */
+    max-height:calc(100dvh - var(--header-h,64px) - var(--tabbar-h,62px) - env(safe-area-inset-bottom,0px) - 24px);
+    padding-bottom:24px;scroll-padding-bottom:32px}
 }
+
+/* Guide beside Build v831: head row Guide reachable,
+   same popup; slot keeps both buttons one row. */
+.settings-head-slot{gap:8px;align-items:center}
+#aaPopover .settings-guide-btn{min-height:48px;padding:6px 14px;font-weight:bold}
+@media (max-width:430px){
+  .aa-head.uniform-head{grid-template-columns:auto 1fr auto}
+  #aaPopover .settings-build-btn,#aaPopover .settings-guide-btn{padding:6px 10px}
+}
+
+/* Backup simplify v831: three roads stand, rest
+   behind seeds; Export primary shape+words. */
+.backup-roads{margin:10px 0}
+.backup-road-primary{border-width:3px}
+.backup-road-primary strong{text-decoration:underline}
+.backup-share-row{gap:8px;flex-wrap:wrap}
+#settingsBackupBody .guided-export{margin:0}
+
+/* Offline simplify v831: status + meter + roads. */
+.offline-roads{margin:10px 0}
+#settingsOfflineBody .offline-actions{display:flex;flex-direction:column;gap:8px}
+#settingsOfflineBody #downloadCoreBtn,#settingsOfflineBody #downloadAllBtn{width:100%}
