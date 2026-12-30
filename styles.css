@@ -8319,3 +8319,7 @@ html[data-easy="on"] .study-jump{min-height:48px}
    own popup; seed list stands clean, no stack. */
 #drawer-threads .seed-pill[data-branch-popup],
 .connection-toggle[data-branch-popup]{cursor:pointer}
+
+/* Panel v814: article section seeds stand as seed rows inside the article popup. */
+.article-seeds-intro{margin:0 0 10px}
+.article-seed-head{max-width:100%}

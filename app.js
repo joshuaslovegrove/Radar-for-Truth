@@ -1,19 +1,20 @@
-/* Panel v813 (Joshua Dec 30 2026: Reference Branch scrolls forever; seeds): every Branch seed in Reference opens its own popup - See it, Thread forward, Echoes, topics, Treasury, commentary, Thread through Scripture, Connections map; Close returns exact to the seed list, nested topic seed one level more. Other Levels and walks inline; Expand all reader choice stands. APK 1.0.47/v813. Cache v813. */
-/* Panel v812 (Joshua Dec 30 2026 screenshot): all the pills within the Original word pill have their own popups when tapped - each opens its own popup, Close returns exact to the pill list; nested pills one level more. Branch/Fruit/morphology inline, walks exact. APK 1.0.47/v813. Cache v812. */
-/* Panel v811 (Joshua Dec 29 2026 screenshots): each only its own, no doors under - Word shows Plain sense only, Root/Branch/Fruit each show only their own; door heads stacked under Plain sense removed, duplicate sticky info line removed (word stands in Plain sense box only). APK 1.0.47/v813. Cache v811. */
-/* Overview v810 (Joshua Dec 29 2026 screenshot): Overview & key words at the top of Read, above the verses - toggle and fold ordered before Scripture, not at chapter end. APK 1.0.47/v813. Cache v810. */
-/* Panel v809 (Joshua Dec 29 2026 screenshot): four boxes solid under On your radar - Word/Root/Branch/Fruit dock in fixed panel chrome outside the scrolling body, no floating up and down distraction. APK 1.0.47/v813. Cache v810. */
-/* Navigation v808 (Joshua Dec 29 2026 screenshot): top and bottom navigation traded places fixed - book-flow strip back at chapter end, every Read child ordered, Listen bar under heading. APK 1.0.47/v813. Cache v808. */
-/* Navigation v807 (Joshua Dec 29 2026 screenshot): bottom duplicate Prev/Next removed - chapter Prev/Next one place only, the Prev / Choose reading text / Next row; chapter end keeps Note only. APK 1.0.47/v813. Cache v807. */
-/* Sticky v806 (Joshua Dec 29 2026 screenshot): highlighted step only on sticky - Word highlighted shows word info only, Root/Branch/Fruit same; sticky stack solid under On your radar, no bleed-through. APK 1.0.47/v813. Cache v807. */
-/* Fruit v805 (Joshua Dec 29 2026): typing area unblocked - On your radar and stickys disappear while typing in Fruit note, return on blur. APK 1.0.47/v813. Cache v807. */
-/* Backup v804 (Joshua Dec 29 2026): Backup text behind information buttons - Backup info and Three secrets info open the explanations; actions and status stand clean. Warnings at the decision point stay visible. APK 1.0.47/v813. Cache v804. */
-/* Settings v803 (Joshua Dec 29 2026): build paragraph behind a Build button - Settings opens clean, tap Build for change and version info. APK 1.0.47/v813. Cache v803. */
-/* Navigation v797 (Joshua Dec 29 2026, navigation concern): Study duplicate jump row removed - doors are the one entrance. APK 1.0.47/v813. Cache v797. */
-/* Navigation v798 (Joshua Dec 29 2026, navigation concern): Guide duplicate Mission door removed - one Mission entrance. APK 1.0.47/v813. Cache v798. */
-/* Navigation v799 (Joshua Dec 29 2026, navigation concern): one road back - Back to everywhere, Return retired. APK 1.0.47/v813. Cache v799. */
-/* Navigation v800 (Joshua Dec 29 2026, navigation concern): same words - Save to Journal everywhere, Save and note retired. APK 1.0.47/v813. Cache v800. */
-/* Navigation v801 (Joshua Dec 29 2026, navigation concern): place roads use tab words - Tap a word in Read, Write in Journal. APK 1.0.47/v813. Cache v801. */
+/* Panel v814 (Joshua Dec 30 2026: really I need all seeds to have popups; Thayer and ISBE organized into seeds): every seed opens its own popup at every Level - Word/Root/Branch/Fruit seeds, Kid seeds, morphology, points seeds, connection seeds; Close returns exact, nested one level, stack-full swaps top and Close reopens it exact. Long Thayer/ISBE (and Gesenius/Fuerst) articles stand as section seeds inside their popup, wording untouched, each section its own popup. Walks keep exact steps inline; Reference Expand all reader choice stands. APK 1.0.48/v814. Cache v814. */
+/* Panel v813 (Joshua Dec 30 2026: Reference Branch scrolls forever; seeds): every Branch seed in Reference opens its own popup - See it, Thread forward, Echoes, topics, Treasury, commentary, Thread through Scripture, Connections map; Close returns exact to the seed list, nested topic seed one level more. Other Levels and walks inline; Expand all reader choice stands. APK 1.0.48/v814. Cache v813. */
+/* Panel v812 (Joshua Dec 30 2026 screenshot): all the pills within the Original word pill have their own popups when tapped - each opens its own popup, Close returns exact to the pill list; nested pills one level more. Branch/Fruit/morphology inline, walks exact. APK 1.0.48/v814. Cache v812. */
+/* Panel v811 (Joshua Dec 29 2026 screenshots): each only its own, no doors under - Word shows Plain sense only, Root/Branch/Fruit each show only their own; door heads stacked under Plain sense removed, duplicate sticky info line removed (word stands in Plain sense box only). APK 1.0.48/v814. Cache v811. */
+/* Overview v810 (Joshua Dec 29 2026 screenshot): Overview & key words at the top of Read, above the verses - toggle and fold ordered before Scripture, not at chapter end. APK 1.0.48/v814. Cache v810. */
+/* Panel v809 (Joshua Dec 29 2026 screenshot): four boxes solid under On your radar - Word/Root/Branch/Fruit dock in fixed panel chrome outside the scrolling body, no floating up and down distraction. APK 1.0.48/v814. Cache v810. */
+/* Navigation v808 (Joshua Dec 29 2026 screenshot): top and bottom navigation traded places fixed - book-flow strip back at chapter end, every Read child ordered, Listen bar under heading. APK 1.0.48/v814. Cache v808. */
+/* Navigation v807 (Joshua Dec 29 2026 screenshot): bottom duplicate Prev/Next removed - chapter Prev/Next one place only, the Prev / Choose reading text / Next row; chapter end keeps Note only. APK 1.0.48/v814. Cache v807. */
+/* Sticky v806 (Joshua Dec 29 2026 screenshot): highlighted step only on sticky - Word highlighted shows word info only, Root/Branch/Fruit same; sticky stack solid under On your radar, no bleed-through. APK 1.0.48/v814. Cache v807. */
+/* Fruit v805 (Joshua Dec 29 2026): typing area unblocked - On your radar and stickys disappear while typing in Fruit note, return on blur. APK 1.0.48/v814. Cache v807. */
+/* Backup v804 (Joshua Dec 29 2026): Backup text behind information buttons - Backup info and Three secrets info open the explanations; actions and status stand clean. Warnings at the decision point stay visible. APK 1.0.48/v814. Cache v804. */
+/* Settings v803 (Joshua Dec 29 2026): build paragraph behind a Build button - Settings opens clean, tap Build for change and version info. APK 1.0.48/v814. Cache v803. */
+/* Navigation v797 (Joshua Dec 29 2026, navigation concern): Study duplicate jump row removed - doors are the one entrance. APK 1.0.48/v814. Cache v797. */
+/* Navigation v798 (Joshua Dec 29 2026, navigation concern): Guide duplicate Mission door removed - one Mission entrance. APK 1.0.48/v814. Cache v798. */
+/* Navigation v799 (Joshua Dec 29 2026, navigation concern): one road back - Back to everywhere, Return retired. APK 1.0.48/v814. Cache v799. */
+/* Navigation v800 (Joshua Dec 29 2026, navigation concern): same words - Save to Journal everywhere, Save and note retired. APK 1.0.48/v814. Cache v800. */
+/* Navigation v801 (Joshua Dec 29 2026, navigation concern): place roads use tab words - Tap a word in Read, Write in Journal. APK 1.0.48/v814. Cache v801. */
 /* Navigation v802 (Joshua Dec 29 2026, navigation concern): navigation audit pinned in verify - doors, back words, save words counted. APK 1.0.36/v802. Cache v802. */
 /* Panel v788 (Joshua Dec 29 2026, fresh three, ChatGPT top 3 job 1): panel budget counts every visible control instance, duplicates included - what the reader sees is what counts. APK 1.0.35/v796. Cache v788. */
 /* Panel v789 (Joshua Dec 29 2026, fresh three, ChatGPT top 3 job 2): door destinations plain action first - see the original word, see related verses, live it and save a note; metaphor second. APK 1.0.35/v796. Cache v789. */
@@ -5211,9 +5212,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 813;
-const ANDROID_RELEASE = "1.0.47"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 813;
+const RADAR_BUILD = 814;
+const ANDROID_RELEASE = "1.0.48"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 814;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -13604,7 +13605,7 @@ if (els.themeToggle) els.themeToggle.addEventListener("click", () => {
    Text size, Bold text, Level, Easy reading, Prose reading - so updates
    stop moving muscle memory; verify pins the order. One-line change note
    shows only when this copy is newer than the last one seen here. */
-const CHANGE_NOTE = "New in this copy: in Reference, every Branch seed opens its own popup — Close returns you exact to the seed list."; /* Panel v813 */ /* Settings v775: one combined status line */
+const CHANGE_NOTE = "New in this copy: every seed opens its own popup, and long Thayer and ISBE articles stand as section seeds — Close returns you exact."; /* Panel v814 */ /* Settings v775: one combined status line */
 (function paintChangeNote(){
   try {
     const seen = Number(localStorage.getItem("radar.seenBuild") || 0);
@@ -17645,28 +17646,12 @@ function setupLearnMorePopups() {
     if (!body) return;
     const title = pill.dataset.learnTitle ||
       pill.textContent.trim();
-    /* Panel v812: a points pill within the
-       Original word pill - standing in the
-       drawer, or inside an Original word
-       pill's own popup - opens its own popup
-       too (nested one level; the stack-full
-       swap below keeps place exact). Elsewhere
-       in the Word Panel (or another popup),
-       points keep the v513 inline accordion.
-       Walks keep exact steps inline. */
-    const originalWordPoints = !walk &&
-      (pill.closest("#drawer-meaning") ||
-       (seedPopupState &&
-        seedPopupState.body.dataset.originalWordPopup &&
-        seedPopupState.body.contains(pill)));
-    /* Panel v813: points seeds in Reference Branch
-       open their own popup too, nested one level. */
-    const branchPoints = !walk && diveMode === "heavy" &&
-      (pill.closest("#drawer-threads") ||
-       (seedPopupState &&
-        seedPopupState.body.dataset.branchPopup &&
-        seedPopupState.body.contains(pill)));
-    if (!originalWordPoints && !branchPoints &&
+    /* Panel v814: every points seed opens its
+       own popup, in the panel and inside popups
+       alike (nested one level; stack-full swap
+       below keeps place exact). Walks keep exact
+       steps inline. */
+    if (walk &&
         ((seedPopupState &&
         seedPopupState.body.contains(pill)) ||
         pill.closest("#panelBody"))) {
@@ -17810,26 +17795,29 @@ function seedPill(parent, key, glyph, label, opts) {
      inline accordion; walks keep exact steps;
      Reference Expand all still stands
      commentary open in one scroll by choice. */
-  const branchSeed = !walk && diveMode === "heavy" &&
-    /^(threads-|commentary-)/.test(key);
+  const branchSeed = /^(threads-|commentary-)/.test(key);
   if (branchSeed) {
     body.dataset.branchPopup = "1";
     head.dataset.branchPopup = "1";
   }
-  const panelInline = /^(fruit|morph-ribbon)/.test(key) ||
-    (/^(threads-|commentary-)/.test(key) && !branchSeed);
-  if (opts.popup && !panelInline) {
-    head.setAttribute("aria-haspopup", "dialog");
-  }
-  const popupMode = !!opts.popup && !panelInline &&
-    !opts.inlineOpen &&
+  /* Panel v814: all seeds popup. No panel-inline
+     exceptions - Fruit, morphology, Kid, Branch
+     at every Level. Walks keep exact steps;
+     forceOpen/inlineOpen callers (walk steps,
+     reader-chosen Expand all) stand inline. */
+  const popupMode = !opts.inlineOpen &&
+    !opts.forceOpen &&
     (!walk || walk.mode === "heavy");
+  if (popupMode) {
+    head.setAttribute("aria-haspopup", "dialog");
+    head.dataset.seedPopup = "1";
+    body.dataset.seedPopup = "1";
+  }
   const expandable = isExpandablePillKey(key);
   let inlineAll = expandable && heavyExpandAll &&
     diveMode === "heavy" && !walk;
   let open = inlineAll || opts.inlineOpen ? true
-    : popupMode || (opts.popup && panelInline &&
-        !opts.forceOpen) ? false
+    : popupMode ? false
     : opts.alwaysClosed ? false
     : opts.forceOpen ? true
     : (opts.freshClosed && sheetFreshDive) ? false
@@ -17869,13 +17857,36 @@ function seedPill(parent, key, glyph, label, opts) {
            direct choices stay direct. */
         const nested = !!(seedPopupState &&
           seedPopupState.body.contains(body));
-        if (nested && !((originalWordPill || branchSeed) &&
-            seedPopupStack.length < 2)) {
-          /* Two layers max v508: inline accordion
-             inside the popup, no third layer. */
-          body.classList.toggle("hidden", !open);
-          head.removeAttribute("aria-haspopup");
-          if (opts.onToggle) opts.onToggle(open, key);
+        if (nested && seedPopupStack.length >= 2) {
+          /* Panel v814: stack full - swap the top
+             popup for this seed; Close reopens the
+             top exact, scroll kept. Never inline,
+             never a third layer, place never lost.
+             Two layers max v508 stands. */
+          const top = seedPopupState;
+          const slot = document.querySelector(
+            "#seedPopup .seed-popup-slot");
+          const topScroll = slot ? slot.scrollTop : 0;
+          closeSeedPopup(false);
+          const okSwap = openSeedPopup(head, body, label, () => {
+            open = false; paint();
+            if (opts.onToggle) opts.onToggle(false, key);
+            openSeedPopup(top.head, top.body, top.label,
+              top.onClose, { nested: true });
+            if (top.head && top.head.setAttribute &&
+                top.head.hasAttribute("aria-expanded"))
+              top.head.setAttribute("aria-expanded", "true");
+            const slot2 = document.querySelector(
+              "#seedPopup .seed-popup-slot");
+            if (slot2) slot2.scrollTop = topScroll;
+          }, { nested: true });
+          if (!okSwap) {
+            open = false; paint();
+            openSeedPopup(top.head, top.body, top.label,
+              top.onClose, { nested: true });
+          } else if (opts.onToggle) {
+            opts.onToggle(true, key);
+          }
           return;
         }
         const ok = openSeedPopup(head, body, label, () => {
@@ -32129,19 +32140,18 @@ const PANEL_EXPLAINERS = {
       "entries labeled by source and year behind their " +
       "own pills, closed until needed, and the Root " +
       "picture last. All background " +
-      "help, never Scripture. Tap the Root pill and " +
-      "it expands right here in the panel; dictionary " +
-      "pills inside expand inline too — no popup, " +
-      "your place never moves.",
-    heavy: "Original word — Root & word books (lexicon) expands inline in Reference: " +
+      "help, never Scripture. Every seed inside " +
+      "opens its own popup when tapped; Close " +
+      "returns you exact, your place never moves.",
+    heavy: "Original word — Root & word books (lexicon) in Reference: " +
       "summary card and source bar first, then " +
       "BDB/Abbott-Smith senses with Greek Old Testament " +
       "(Septuagint) links, exact Strong's dictionary " +
       "wording and full entry, Gesenius or Thayer, " +
       "Easton, Smith, the ISBE encyclopedia, and " +
       "Josephus/Philo context as choice pills inside, " +
-      "root picture with its guard last — tap one and it " +
-      "expands inline, or Expand all " +
+      "root picture with its guard last — every seed " +
+      "opens its own popup, or Expand all " +
       "to compare in one scroll. Every source " +
       "labeled; dated scholarship, not proof."
   },
@@ -32153,14 +32163,13 @@ const PANEL_EXPLAINERS = {
       "related words, the OT \u2194 NT link, and " +
       "Treasury cross-references for your verse, " +
       "with See every verse last. " +
-      "Tap the Branch pill and it expands right " +
-      "here in the panel; See it, Thread forward, Echoes, " +
-      "and Treasury stand as choice pills inside, each " +
-      "expanding inline. " +
+      "See it, Thread forward, Echoes, " +
+      "and Treasury stand as seeds inside, each " +
+      "opening its own popup; Close returns exact. " +
       "Patterns are echoes to trace, never " +
       "fulfillment claims. Tap a verse to peek; " +
       "Open in Read travels there.",
-    heavy: "Related verses — Branch · Scripture Threads expands inline in Reference, in order: " +
+    heavy: "Related verses — Branch · Scripture Threads in Reference, in order: " +
       "See it in the Bible, Thread forward, Echoes & " +
       "related words, OT \u2194 NT Greek Old Testament " +
       "(Septuagint) links, Treasury, JFB full " +
@@ -32168,8 +32177,7 @@ const PANEL_EXPLAINERS = {
       "sections labeled as commentary, then the " +
       "See every verse pill last. See it, Thread " +
       "forward, Echoes, Treasury, and commentary stand " +
-      "as choice pills inside — each expands inline " +
-      "in the panel. " +
+      "as seeds inside — each opens its own popup. " +
       "Echoes, never claims."
   },
   question: {
@@ -33553,7 +33561,7 @@ function appendMorphRibbon(parent, opts) {
   let morphPainted = false;
   const pill = seedPill(parent, "morph-ribbon", "●",
     "Word form \u00b7 original order (morphology) — " + refText(ref),
-    { freshClosed: true, popup: true, inlineOpen: true,
+    { freshClosed: true, popup: true,
       explainerKey: "morph-ribbon",
       /* Ribbon paints on first open; the Reference
          summary Parsing row may already have loaded
@@ -36131,6 +36139,117 @@ const REF_GUIDE_LINES = {
   "commentary-henry": "a teacher from long ago " +
     "explaining this passage — never Scripture itself."
 };
+
+/* Article seeds v814 (Joshua Dec 30 2026:
+   Thayer and ISBE organized into seeds): a long
+   article stands as section seeds inside its
+   popup - tap a section, its own popup, Close
+   back exact. Wording untouched and complete:
+   sections join back to the whole article.
+   Numbered senses keep their numbers as seed
+   names; other articles chunk by paragraph and
+   sentence, named by their opening words. */
+function articleSections(text) {
+  const clean = String(text || "").trim();
+  if (clean.length < 1100) return null;
+  const senseAt = [];
+  const re = /(?:^|\s)([1-9]|1[0-9])\.\s+(?=[A-Z\u0370-\u03ff\u1f00-\u1fff(])/g;
+  let m;
+  while ((m = re.exec(clean))) {
+    senseAt.push({ n: m[1], at: m.index +
+      (clean[m.index] === " " || clean[m.index] === "\n" ? 1 : 0) });
+  }
+  const seq = senseAt.filter((x, i) =>
+    Number(x.n) === (i === 0 ? 1 :
+      Number(senseAt[i - 1].n) + 1) ||
+    (i > 0 && Number(x.n) === 1));
+  if (seq.length >= 2 && seq[0].n === "1") {
+    const parts = [];
+    if (seq[0].at > 0) parts.push({
+      label: "Opening — forms & first words",
+      text: clean.slice(0, seq[0].at).trim() });
+    seq.forEach((x, i) => {
+      const end = i + 1 < seq.length
+        ? seq[i + 1].at : clean.length;
+      const chunk = clean.slice(x.at, end).trim();
+      /* Long senses chunk further by sentence. */
+      if (chunk.length > 1500) {
+        articleChunks(chunk, 1400).forEach((c, j) =>
+          parts.push({ label: "Sense " + x.n +
+            (j ? " (continued " + (j + 1) + ")" : "") +
+            " — " + articleSeedName(c), text: c }));
+      } else {
+        parts.push({ label: "Sense " + x.n + " — " +
+          articleSeedName(chunk), text: chunk });
+      }
+    });
+    return parts.filter(p => p.text);
+  }
+  const chunks = articleChunks(clean, 850);
+  if (chunks.length < 2) return null;
+  return chunks.map((c, i) => ({
+    label: "Part " + (i + 1) + " — " +
+      articleSeedName(c), text: c }));
+}
+function articleChunks(text, size) {
+  size = size || 850;
+  const paras = String(text).split(/\n+/).
+    map(t => t.trim()).filter(Boolean);
+  const units = [];
+  paras.forEach(p => {
+    if (p.length <= size + 100) { units.push(p); return; }
+    let cur = "";
+    p.split(/(?<=\.)\s+/).forEach(sent => {
+      if (cur && (cur.length + sent.length) > size) {
+        units.push(cur); cur = sent;
+      } else cur = cur ? cur + " " + sent : sent;
+    });
+    if (cur) units.push(cur);
+  });
+  const out = [];
+  units.forEach(u => {
+    if (out.length && out[out.length - 1].length < size / 2 &&
+        out[out.length - 1].length + u.length <= size + 300) {
+      out[out.length - 1] += "\n" + u;
+    } else out.push(u);
+  });
+  return out;
+}
+function articleSeedName(chunk) {
+  const words = String(chunk).replace(/^[0-9]+\.\s*/, "")
+    .split(/\s+/).slice(0, 6).join(" ");
+  return words.length > 52
+    ? words.slice(0, 52).trimEnd() + "\u2026" : words;
+}
+function appendArticleSeeds(host, text, sourceLabel) {
+  const sections = articleSections(text);
+  if (!sections) return false;
+  const intro = document.createElement("p");
+  intro.className = "note article-seeds-intro";
+  intro.textContent = "This article stands in " +
+    sections.length + " section seeds, in order, " +
+    "wording untouched. Tap one — it opens in " +
+    "its own popup; Close comes back here.";
+  host.appendChild(intro);
+  const found = [];
+  sections.forEach((sec, i) => {
+    const pill = seedPill(host,
+      "article-seed-" + i, "\u25cf",
+      sec.label, { freshClosed: true, popup: true });
+    pill.head.classList.add("article-seed-head");
+    pill.body.classList.add("article-seed-body");
+    sec.text.split(/\n+/).filter(t => t.trim())
+      .forEach(chunk => {
+        const para = document.createElement("p");
+        para.className = "heavy-entry ref-lexicon";
+        if (refUxOn()) appendAbbrevText(para, chunk, found);
+        else para.textContent = chunk;
+        pill.body.appendChild(para);
+      });
+  });
+  appendAbbrevHint(host, found);
+  return true;
+}
 function heavyBlock(slot, label, text, note, key, opts) {
   /* Dictionary pills v119: every Heavy background
      section — Gesenius, Thayer, ISBE, ancient
@@ -36149,7 +36268,15 @@ function heavyBlock(slot, label, text, note, key, opts) {
       "an ancient writer's world beside this " +
       "word — background, in a plain summary."));
   }
-  if (refUxOn()) {
+  if (/^(thayer|isbe|gesenius|fuerst)$/.test(key || "") &&
+      appendArticleSeeds(pill.body, text, label)) {
+    if (opts && opts.geseniusChecked) {
+      appendGeseniusStructured(pill.body, text, opts.num);
+    } else if (opts && opts.compareSource) {
+      appendGeseniusStructured(pill.body, text, opts.num,
+        "", opts.compareSource);
+    }
+  } else if (refUxOn()) {
     /* Readable lexicon: spaced paragraphs (its own
        line breaks kept, wording untouched), short
        forms in plain words at point of use. */
@@ -36625,8 +36752,12 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin, middleHost) {
                 "full article — dated scholarship, written before the Dead Sea Scrolls (1946-47) were found; " +
                 "context picks the sense in each verse. " +
                 "Background.";
-              pill.body.append(lead, body);
-              appendAbbrevHint(pill.body, thayerFound);
+              pill.body.appendChild(lead);
+              if (!appendArticleSeeds(pill.body,
+                  bdata[base[0]], "Thayer")) {
+                pill.body.appendChild(body);
+                appendAbbrevHint(pill.body, thayerFound);
+              }
               pill.body.appendChild(note);
               /* Word panel v624: covered-under forms
                  compare too, senses for this number. */
@@ -36733,8 +36864,10 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin, middleHost) {
         pill.body.appendChild(
           refGuideLine(REF_GUIDE_LINES.isbe));
       }
-      pill.body.appendChild(body);
-      appendAbbrevHint(pill.body, isbeFound);
+      if (!appendArticleSeeds(pill.body, data[k], "ISBE")) {
+        pill.body.appendChild(body);
+        appendAbbrevHint(pill.body, isbeFound);
+      }
       const seeMatch = String(data[k]).trim()
         .match(/^See ([^.]+)\.?$/);
       if (seeMatch) {
@@ -36766,8 +36899,12 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin, middleHost) {
             } else {
               followed.textContent = data[hitKey];
             }
-            pill.body.append(line, followed);
-            appendAbbrevHint(pill.body, followedFound);
+            pill.body.appendChild(line);
+            if (!appendArticleSeeds(pill.body,
+                data[hitKey], "ISBE")) {
+              pill.body.appendChild(followed);
+              appendAbbrevHint(pill.body, followedFound);
+            }
           } else if (plain === k) {
             line.className = "heavy-note";
             line.textContent = "ISBE's cross-reference " +
@@ -39550,7 +39687,7 @@ function connToggle(label, build, opts) {
      Reference they open their own popup, Close
      returns exact to the seed list. */
   const branchPopup = !!(opts && opts.branchPopup) &&
-    !walk && diveMode === "heavy";
+    !walk;
   if (branchPopup) {
     btn.dataset.branchPopup = "1";
     host.dataset.branchPopup = "1";
@@ -49778,7 +49915,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v813";
+const OFFLINE_CACHE = "radar-reference-completion-v814";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
