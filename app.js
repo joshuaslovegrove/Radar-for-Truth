@@ -1,18 +1,19 @@
-/* Panel v812 (Joshua Dec 30 2026 screenshot): all the pills within the Original word pill have their own popups when tapped - each opens its own popup, Close returns exact to the pill list; nested pills one level more. Branch/Fruit/morphology inline, walks exact. APK 1.0.46/v812. Cache v812. */
-/* Panel v811 (Joshua Dec 29 2026 screenshots): each only its own, no doors under - Word shows Plain sense only, Root/Branch/Fruit each show only their own; door heads stacked under Plain sense removed, duplicate sticky info line removed (word stands in Plain sense box only). APK 1.0.46/v812. Cache v811. */
-/* Overview v810 (Joshua Dec 29 2026 screenshot): Overview & key words at the top of Read, above the verses - toggle and fold ordered before Scripture, not at chapter end. APK 1.0.46/v812. Cache v810. */
-/* Panel v809 (Joshua Dec 29 2026 screenshot): four boxes solid under On your radar - Word/Root/Branch/Fruit dock in fixed panel chrome outside the scrolling body, no floating up and down distraction. APK 1.0.46/v812. Cache v810. */
-/* Navigation v808 (Joshua Dec 29 2026 screenshot): top and bottom navigation traded places fixed - book-flow strip back at chapter end, every Read child ordered, Listen bar under heading. APK 1.0.46/v812. Cache v808. */
-/* Navigation v807 (Joshua Dec 29 2026 screenshot): bottom duplicate Prev/Next removed - chapter Prev/Next one place only, the Prev / Choose reading text / Next row; chapter end keeps Note only. APK 1.0.46/v812. Cache v807. */
-/* Sticky v806 (Joshua Dec 29 2026 screenshot): highlighted step only on sticky - Word highlighted shows word info only, Root/Branch/Fruit same; sticky stack solid under On your radar, no bleed-through. APK 1.0.46/v812. Cache v807. */
-/* Fruit v805 (Joshua Dec 29 2026): typing area unblocked - On your radar and stickys disappear while typing in Fruit note, return on blur. APK 1.0.46/v812. Cache v807. */
-/* Backup v804 (Joshua Dec 29 2026): Backup text behind information buttons - Backup info and Three secrets info open the explanations; actions and status stand clean. Warnings at the decision point stay visible. APK 1.0.46/v812. Cache v804. */
-/* Settings v803 (Joshua Dec 29 2026): build paragraph behind a Build button - Settings opens clean, tap Build for change and version info. APK 1.0.46/v812. Cache v803. */
-/* Navigation v797 (Joshua Dec 29 2026, navigation concern): Study duplicate jump row removed - doors are the one entrance. APK 1.0.46/v812. Cache v797. */
-/* Navigation v798 (Joshua Dec 29 2026, navigation concern): Guide duplicate Mission door removed - one Mission entrance. APK 1.0.46/v812. Cache v798. */
-/* Navigation v799 (Joshua Dec 29 2026, navigation concern): one road back - Back to everywhere, Return retired. APK 1.0.46/v812. Cache v799. */
-/* Navigation v800 (Joshua Dec 29 2026, navigation concern): same words - Save to Journal everywhere, Save and note retired. APK 1.0.46/v812. Cache v800. */
-/* Navigation v801 (Joshua Dec 29 2026, navigation concern): place roads use tab words - Tap a word in Read, Write in Journal. APK 1.0.46/v812. Cache v801. */
+/* Panel v813 (Joshua Dec 30 2026: Reference Branch scrolls forever; seeds): every Branch seed in Reference opens its own popup - See it, Thread forward, Echoes, topics, Treasury, commentary, Thread through Scripture, Connections map; Close returns exact to the seed list, nested topic seed one level more. Other Levels and walks inline; Expand all reader choice stands. APK 1.0.47/v813. Cache v813. */
+/* Panel v812 (Joshua Dec 30 2026 screenshot): all the pills within the Original word pill have their own popups when tapped - each opens its own popup, Close returns exact to the pill list; nested pills one level more. Branch/Fruit/morphology inline, walks exact. APK 1.0.47/v813. Cache v812. */
+/* Panel v811 (Joshua Dec 29 2026 screenshots): each only its own, no doors under - Word shows Plain sense only, Root/Branch/Fruit each show only their own; door heads stacked under Plain sense removed, duplicate sticky info line removed (word stands in Plain sense box only). APK 1.0.47/v813. Cache v811. */
+/* Overview v810 (Joshua Dec 29 2026 screenshot): Overview & key words at the top of Read, above the verses - toggle and fold ordered before Scripture, not at chapter end. APK 1.0.47/v813. Cache v810. */
+/* Panel v809 (Joshua Dec 29 2026 screenshot): four boxes solid under On your radar - Word/Root/Branch/Fruit dock in fixed panel chrome outside the scrolling body, no floating up and down distraction. APK 1.0.47/v813. Cache v810. */
+/* Navigation v808 (Joshua Dec 29 2026 screenshot): top and bottom navigation traded places fixed - book-flow strip back at chapter end, every Read child ordered, Listen bar under heading. APK 1.0.47/v813. Cache v808. */
+/* Navigation v807 (Joshua Dec 29 2026 screenshot): bottom duplicate Prev/Next removed - chapter Prev/Next one place only, the Prev / Choose reading text / Next row; chapter end keeps Note only. APK 1.0.47/v813. Cache v807. */
+/* Sticky v806 (Joshua Dec 29 2026 screenshot): highlighted step only on sticky - Word highlighted shows word info only, Root/Branch/Fruit same; sticky stack solid under On your radar, no bleed-through. APK 1.0.47/v813. Cache v807. */
+/* Fruit v805 (Joshua Dec 29 2026): typing area unblocked - On your radar and stickys disappear while typing in Fruit note, return on blur. APK 1.0.47/v813. Cache v807. */
+/* Backup v804 (Joshua Dec 29 2026): Backup text behind information buttons - Backup info and Three secrets info open the explanations; actions and status stand clean. Warnings at the decision point stay visible. APK 1.0.47/v813. Cache v804. */
+/* Settings v803 (Joshua Dec 29 2026): build paragraph behind a Build button - Settings opens clean, tap Build for change and version info. APK 1.0.47/v813. Cache v803. */
+/* Navigation v797 (Joshua Dec 29 2026, navigation concern): Study duplicate jump row removed - doors are the one entrance. APK 1.0.47/v813. Cache v797. */
+/* Navigation v798 (Joshua Dec 29 2026, navigation concern): Guide duplicate Mission door removed - one Mission entrance. APK 1.0.47/v813. Cache v798. */
+/* Navigation v799 (Joshua Dec 29 2026, navigation concern): one road back - Back to everywhere, Return retired. APK 1.0.47/v813. Cache v799. */
+/* Navigation v800 (Joshua Dec 29 2026, navigation concern): same words - Save to Journal everywhere, Save and note retired. APK 1.0.47/v813. Cache v800. */
+/* Navigation v801 (Joshua Dec 29 2026, navigation concern): place roads use tab words - Tap a word in Read, Write in Journal. APK 1.0.47/v813. Cache v801. */
 /* Navigation v802 (Joshua Dec 29 2026, navigation concern): navigation audit pinned in verify - doors, back words, save words counted. APK 1.0.36/v802. Cache v802. */
 /* Panel v788 (Joshua Dec 29 2026, fresh three, ChatGPT top 3 job 1): panel budget counts every visible control instance, duplicates included - what the reader sees is what counts. APK 1.0.35/v796. Cache v788. */
 /* Panel v789 (Joshua Dec 29 2026, fresh three, ChatGPT top 3 job 2): door destinations plain action first - see the original word, see related verses, live it and save a note; metaphor second. APK 1.0.35/v796. Cache v789. */
@@ -5210,9 +5211,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 812;
-const ANDROID_RELEASE = "1.0.46"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 812;
+const RADAR_BUILD = 813;
+const ANDROID_RELEASE = "1.0.47"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 813;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -13603,7 +13604,7 @@ if (els.themeToggle) els.themeToggle.addEventListener("click", () => {
    Text size, Bold text, Level, Easy reading, Prose reading - so updates
    stop moving muscle memory; verify pins the order. One-line change note
    shows only when this copy is newer than the last one seen here. */
-const CHANGE_NOTE = "New in this copy: every pill inside Original word opens its own popup — Close returns you exact to the pill list."; /* Panel v812 */ /* Settings v775: one combined status line */
+const CHANGE_NOTE = "New in this copy: in Reference, every Branch seed opens its own popup — Close returns you exact to the seed list."; /* Panel v813 */ /* Settings v775: one combined status line */
 (function paintChangeNote(){
   try {
     const seen = Number(localStorage.getItem("radar.seenBuild") || 0);
@@ -17658,7 +17659,14 @@ function setupLearnMorePopups() {
        (seedPopupState &&
         seedPopupState.body.dataset.originalWordPopup &&
         seedPopupState.body.contains(pill)));
-    if (!originalWordPoints &&
+    /* Panel v813: points seeds in Reference Branch
+       open their own popup too, nested one level. */
+    const branchPoints = !walk && diveMode === "heavy" &&
+      (pill.closest("#drawer-threads") ||
+       (seedPopupState &&
+        seedPopupState.body.dataset.branchPopup &&
+        seedPopupState.body.contains(pill)));
+    if (!originalWordPoints && !branchPoints &&
         ((seedPopupState &&
         seedPopupState.body.contains(pill)) ||
         pill.closest("#panelBody"))) {
@@ -17790,7 +17798,26 @@ function seedPill(parent, key, glyph, label, opts) {
     body.dataset.originalWordPopup = "1";
     head.dataset.originalWordPopup = "1";
   }
-  const panelInline = /^(fruit|morph-ribbon|threads-|commentary-)/.test(key);
+  /* Panel v813 (Joshua Dec 30 2026: Reference
+     Branch scrolls forever): Branch seeds in
+     Reference - See it, Thread forward, Echoes,
+     Real-life topics and each topic seed,
+     Treasury, commentary - open their own popup
+     when tapped, like Original word seeds.
+     Close returns exact to the seed list; a
+     topic seed inside the topics popup opens
+     one nested popup. Other Levels keep the
+     inline accordion; walks keep exact steps;
+     Reference Expand all still stands
+     commentary open in one scroll by choice. */
+  const branchSeed = !walk && diveMode === "heavy" &&
+    /^(threads-|commentary-)/.test(key);
+  if (branchSeed) {
+    body.dataset.branchPopup = "1";
+    head.dataset.branchPopup = "1";
+  }
+  const panelInline = /^(fruit|morph-ribbon)/.test(key) ||
+    (/^(threads-|commentary-)/.test(key) && !branchSeed);
   if (opts.popup && !panelInline) {
     head.setAttribute("aria-haspopup", "dialog");
   }
@@ -17842,7 +17869,7 @@ function seedPill(parent, key, glyph, label, opts) {
            direct choices stay direct. */
         const nested = !!(seedPopupState &&
           seedPopupState.body.contains(body));
-        if (nested && !(originalWordPill &&
+        if (nested && !((originalWordPill || branchSeed) &&
             seedPopupStack.length < 2)) {
           /* Two layers max v508: inline accordion
              inside the popup, no third layer. */
@@ -38157,7 +38184,8 @@ function appendBranchConnections(slot, e) {
      whole map stands in Branch, inline. */
   slot.appendChild(connToggle(
     "Thread through Scripture",
-    () => renderThreadCanvas(e)));
+    () => renderThreadCanvas(e),
+    { branchPopup: true }));
   slot.appendChild(connToggle("Connections map",
     () => renderConnectionMap(
       connNode("word",
@@ -38165,7 +38193,8 @@ function appendBranchConnections(slot, e) {
           e.label, e.label),
       connectionsForWord(e.label, e.strongs,
         e.refs || (e.first ? [e.first] : []),
-        e.forms || []))));
+        e.forms || [])),
+    { branchPopup: true }));
 }
 /* Breadcrumb v515: session-only train of
    thought. Shows only at depth 2+, tap steps
@@ -39503,7 +39532,7 @@ function renderConnectionMap(center, edges, opts) {
 }
 /* One quiet toggle pill + inline map, the same
    fold grammar everywhere — zero new chrome. */
-function connToggle(label, build) {
+function connToggle(label, build, opts) {
   const wrap = document.createElement("div");
   wrap.className = "connection-toggle-wrap";
   const btn = document.createElement("button");
@@ -39516,7 +39545,34 @@ function connToggle(label, build) {
     "connection labeled by certainty");
   const host = document.createElement("div");
   host.className = "connection-toggle-host hidden";
+  /* Panel v813: Thread through Scripture and
+     Connections map are Branch seeds too - in
+     Reference they open their own popup, Close
+     returns exact to the seed list. */
+  const branchPopup = !!(opts && opts.branchPopup) &&
+    !walk && diveMode === "heavy";
+  if (branchPopup) {
+    btn.dataset.branchPopup = "1";
+    host.dataset.branchPopup = "1";
+    btn.setAttribute("aria-haspopup", "dialog");
+  }
   btn.addEventListener("click", () => {
+    if (branchPopup) {
+      if (!host.childElementCount) {
+        host.appendChild(build());
+      }
+      host.classList.remove("hidden");
+      btn.setAttribute("aria-expanded", "true");
+      const ok = openSeedPopup(btn, host, label, () => {
+        btn.setAttribute("aria-expanded", "false");
+        host.classList.add("hidden");
+      });
+      if (!ok) {
+        btn.setAttribute("aria-expanded", "false");
+        host.classList.add("hidden");
+      }
+      return;
+    }
     const open = host.classList.toggle("hidden") ===
       false;
     btn.setAttribute("aria-expanded", String(open));
@@ -49722,7 +49778,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v812";
+const OFFLINE_CACHE = "radar-reference-completion-v813";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
