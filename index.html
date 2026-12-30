@@ -107,7 +107,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       <button id="settingsBuildBtn" class="btn secondary-action settings-build-btn" type="button" aria-expanded="false" aria-controls="settingsBuildInfo">Build</button>
       <div id="settingsBuildInfo" class="settings-build-info hidden">
         <p class="note hidden" id="changeNote" role="status"></p>
-        <p class="note" id="settingsBuildNote">This copy: Web v803. Android 1.0.37 carries Web v803 — the same build, no skew. Scripture and your place are unaffected.</p>
+        <p class="note" id="settingsBuildNote">This copy: Web v804. Android 1.0.38 carries Web v804 — the same build, no skew. Scripture and your place are unaffected.</p>
       </div>
       <p class="settings-group-head">Everyday reading — text size and Level first</p> <!-- Settings v790/v796 -->
       <div id="settingsReadingBody" class="settings-reading-open settings-core" role="group" aria-label="Reading settings">
@@ -286,10 +286,15 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       <div id="settingsBackupBody" class="settings-popup-body hidden">
         <!-- Minimalist cleanup v325: one calm
              sentence; detail stands in Learn more. -->
-        <p class="note"><strong>★ Export backup file</strong> — place, journal, plans, settings; unencrypted — store private, outside browser.</p>
         <button id="quickExportBackupBtn" class="btn primary hidden" type="button">Quick Export Backup (.json)</button>
         <p class="note" id="settingsLastBackup" role="status">◐ Never backed up · restore untested</p>
-        <button id="backupRemindersToggle" class="btn secondary-action" type="button" aria-pressed="true">Reminders on ✓</button>
+        <div class="backup-info-row">
+          <button id="backupInfoBtn" class="btn secondary-action backup-info-btn" type="button" aria-expanded="false" aria-controls="backupInfo">Backup info</button>
+          <button id="secretsInfoBtn" class="btn secondary-action backup-info-btn" type="button" aria-expanded="false" aria-controls="threeSecretMap">Three secrets info</button>
+          <button id="backupRemindersToggle" class="btn secondary-action" type="button" aria-pressed="true">Reminders on ✓</button>
+        </div>
+        <div id="backupInfo" class="backup-info hidden">
+        <p class="note"><strong>★ Export backup file</strong> — place, journal, plans, settings; unencrypted — store private, outside browser.</p>
         <details class="honesty-fold"><summary>Why?</summary>
           <p class="note">One file: place, journal, plans, settings.</p>
           <p class="note">Store it outside the browser. Plain file is readable — keep it private.</p>
@@ -297,7 +302,8 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
           <p class="note">New phone: Import → Merge. Notes are never duplicated.</p>
           <p class="note">Auto-save overwrites one file you pick, only with your permission. iPhone: Share / Export.</p>
         </details>
-        <div class="note three-secret-map" id="threeSecretMap">
+        </div>
+        <div class="note three-secret-map hidden" id="threeSecretMap">
           <strong>Three secrets, three jobs — none opens another:</strong>
           <span class="secret-line"><strong>Lock screen</strong> with a PIN — screen lock only, not encryption.</span>
           <span class="secret-line"><strong>Encrypt journal</strong> with a passphrase — seals the words on this device.</span>
