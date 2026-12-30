@@ -8307,3 +8307,10 @@ html[data-easy="on"] .study-jump{min-height:48px}
    Dock boxes are the doors; section stands alone. */
 .simple-doors{margin-top:0}
 .simple-door-head.hidden{display:none}
+
+/* Panel v812: every pill within the Original word
+   pill opens its own popup when tapped; the popup
+   card and its nested level reuse the seed-popup
+   surface, Close returns exact to the pill list. */
+#drawer-meaning .seed-pill[data-original-word-popup],
+.seed-popup-slot .learn-more-pill{cursor:pointer}
