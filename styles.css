@@ -8240,7 +8240,8 @@ html[data-easy="on"] .study-jump{min-height:48px}
 #view-read .verses{order:5}
 #view-read .page-bar{order:6}
 #view-read .picker{order:7}
-#view-read .overview-fold{order:8}
+#view-read .read-overview-row{order:4}
+#view-read .overview-fold{order:4}
 #view-read .picker-panel{order:9}
 #view-read .portion-bar{order:10}
 #view-read .chapter-bridge{order:11}
@@ -8299,3 +8300,5 @@ html[data-easy="on"] .study-jump{min-height:48px}
 .panel-jump-dock .panel-sticky-head{position:static;height:44px;margin:0;padding:8px 4px;background:var(--surface);border-bottom:none;box-shadow:none}
 .panel-jump-dock .jump-bar{position:static;margin:0;padding:2px 2px 8px;background:var(--surface);border-bottom:none;box-shadow:none}
 .panel.panel-typing .panel-jump-dock{display:none}
+
+/* Overview v810: toggle and fold at top of Read, above verses. */

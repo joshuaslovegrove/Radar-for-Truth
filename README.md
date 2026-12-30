@@ -12220,3 +12220,6 @@ included; older build order stands above.
 
 ## v809 Panel boxes solid
 - v809 Panel: the four boxes (Word / Root / Branch / Fruit) stand solid in a dock under On your radar, in fixed panel chrome outside the scrolling body — they no longer float up and down while scrolling. The highlighted-step info line stands with them; typing in Fruit still clears the dock with On your radar.
+
+## v810 Overview at top
+- v810 Overview: Overview & key words stands at the top of the chapter, above the verses — the toggle and its fold no longer sit at the chapter end.

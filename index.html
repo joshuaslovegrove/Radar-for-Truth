@@ -107,7 +107,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       <button id="settingsBuildBtn" class="btn secondary-action settings-build-btn" type="button" aria-expanded="false" aria-controls="settingsBuildInfo">Build</button>
       <div id="settingsBuildInfo" class="settings-build-info hidden">
         <p class="note hidden" id="changeNote" role="status"></p>
-        <p class="note" id="settingsBuildNote">This copy: Web v809. Android 1.0.43 carries Web v809 — the same build, no skew. Scripture and your place are unaffected.</p>
+        <p class="note" id="settingsBuildNote">This copy: Web v810. Android 1.0.44 carries Web v810 — the same build, no skew. Scripture and your place are unaffected.</p>
       </div>
       <p class="settings-group-head">Everyday reading — text size and Level first</p> <!-- Settings v790/v796 -->
       <div id="settingsReadingBody" class="settings-reading-open settings-core" role="group" aria-label="Reading settings">
@@ -1155,9 +1155,7 @@ What happened, or what I wish for:</textarea>
       <!-- Offline status v175: one quiet pill on
            Read, true to the kept files; tap opens
            Settings at Download All. No nagging. -->
-      <div class="offline-pill-row read-overview-row">
-      <button id="overviewToggle" class="overview-link" type="button"
-        aria-expanded="false" aria-controls="contextCard">▸ Overview &amp; key words</button>
+      <div class="offline-pill-row">
         <button id="offlinePill" class="btn offline-pill hidden" type="button"
           aria-label="Offline — open Settings for offline status">Offline</button>
         <button id="installPillBtn" class="btn offline-pill install-pill install-open hidden" type="button"
@@ -1198,6 +1196,11 @@ What happened, or what I wish for:</textarea>
       <div id="pickerBody" class="picker-body"></div>
     </div>
 
+    <!-- Overview v810 (Joshua Dec 29 2026 screenshot): Overview & key words at the top of the chapter, above the verses. -->
+    <div class="read-overview-row">
+      <button id="overviewToggle" class="overview-link" type="button"
+        aria-expanded="false" aria-controls="contextCard">▸ Overview &amp; key words</button>
+    </div>
     <div class="overview-fold" id="overviewFold">
       <article id="contextCard" class="card context hidden" aria-label="Chapter overview"></article>
     </div>
