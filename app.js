@@ -1,3 +1,9 @@
+/* Settings v751 (Joshua Dec 29 2026, panel Settings six, Job 6 of 6): Settings grouped by task, walls of text cut to one idea beside its choice. APK 1.0.28/v751. Cache v751. */
+/* Panel v750 (Joshua Dec 29 2026, panel Settings six, Job 5 of 6): sticky header collapses when Plain sense end leaves view, not at a scroll distance. APK 1.0.28/v751. Cache v750. */
+/* Panel v749 (Joshua Dec 29 2026, panel Settings six, Job 4 of 6): Guided Open all word tools stands visible, not nested inside Show the rest. APK 1.0.28/v751. Cache v749. */
+/* Panel v748 (Joshua Dec 29 2026, panel Settings six, Job 3 of 6): Wrong-word neighbours reset after the panel closes, never permanent chrome. APK 1.0.28/v751. Cache v748. */
+/* Panel v747 (Joshua Dec 29 2026, panel Settings six, Job 2 of 6): breadcrumb says Show path, Back says Back to the word - each control says what it does. APK 1.0.28/v751. Cache v747. */
+/* Panel v746 (Joshua Dec 29 2026, panel Settings six, Job 1 of 6): label budget counted on rendered visible panel labels per Level, extra aids rest when over cap. APK 1.0.28/v751. Cache v746. */
 /* Panel v745 (Joshua Dec 29 2026, Meta panel subtraction six, Job 6 of 6): Save is one tap - state icon plus word only, other roads inside Journal. APK 1.0.27/v745. Cache v745. */
 /* Panel v744 (Joshua Dec 29 2026, Meta panel subtraction six, Job 5 of 6): Wrong-word neighbours stand only on a mistap signal, not standing chrome. APK 1.0.27/v745. Cache v744. */
 /* Panel v743 (Joshua Dec 29 2026, Meta panel subtraction six, Job 4 of 6): breadcrumb shows previous word only, full trail behind tap. APK 1.0.27/v745. Cache v743. */
@@ -5143,9 +5149,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 745;
-const ANDROID_RELEASE = "1.0.27"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 745;
+const RADAR_BUILD = 751;
+const ANDROID_RELEASE = "1.0.28"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 751;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -12530,9 +12536,9 @@ const MODE_LABELS = {
   heavy: "Reference"
 };
 const DIVE_MODE_NOTES = {
-  kid: "Kid: short meaning, story, Listen. No Root/Branch doors.",
-  light: "Guided: the teacher — about 10\u201315% of what Reference holds for a word, teaching how to use the resources.",
-  expand: "Expand: simple study in layman terms — about 50% of that same whole.",
+  kid: "Kid: meaning, story, Listen.",
+  light: "Guided: a little at a time.", /* Settings v751 one short line */
+  expand: "Expand: plain words, deeper.",
   heavy: "Reference: the complete deep word study — every source one pill away."
 };
 /* Goal Levels v500: one plain goal per Level,
@@ -27961,10 +27967,10 @@ function verseWordEls(v) {
     '.verse[data-verse="' + v + '"] .word')];
 }
 /* Panel v744: neighbours on mistap signal only. */
-let panelOpenedAt = 0, panelClosedAt = 0, neighbourSignal = false;
+let panelOpenedAt = 0, panelClosedAt = 0, neighbourSignal = false, neighbourSignalAt = 0; /* Panel v748 */
 document.addEventListener("contextmenu", e => {
   if (e.target.closest && e.target.closest(".word")) {
-    neighbourSignal = true;
+    neighbourSignal = true; neighbourSignalAt = Date.now(); /* Panel v748 */
     if (typeof paintPanelControls === "function") paintPanelControls();
   }
 });
@@ -27980,6 +27986,7 @@ function paintPanelControls() {
   const words = (sheetMark && sheetMark.book === bookIdx &&
       sheetMark.chapter === chapter && studyStack.length)
     ? verseWordEls(sheetMark.v) : [];
+  if (neighbourSignal && Date.now() - neighbourSignalAt > 30000) neighbourSignal = false; /* Panel v748: signal expires */
   const show = neighbourSignal && !walk && words.length > 1 &&
     sheetMark.occ >= 0 && sheetMark.occ < words.length; /* Panel v744 */
   /* v203: Listen stands as a pill inside the
@@ -28613,7 +28620,7 @@ function showPanel() {
   }
   const panelWasHidden = els.panel.classList.contains("hidden");
   if (panelWasHidden) {
-    neighbourSignal = Date.now() - panelClosedAt < 4000; /* Panel v744 rapid reopen */
+    neighbourSignal = Date.now() - panelClosedAt < 4000; neighbourSignalAt = neighbourSignal ? Date.now() : 0; /* Panel v748 rapid reopen only */
     panelOpenedAt = Date.now();
   }
   if (panelWasHidden) hapticTap(); /* v537 dive open */
@@ -28719,7 +28726,7 @@ function finishSheetClose() {
   document.body.classList.remove("sheet-open");
 }
 function closePanel(clearToOrigin, dragY, exactReturn) {
-  panelClosedAt = Date.now(); /* Panel v744 */
+  panelClosedAt = Date.now(); neighbourSignal = false; neighbourSignalAt = 0; /* Panel v748: reset on close; rapid reopen re-signals in showPanel */
   /* Panel v674: capture the marked word and whether
      focus stood inside BEFORE clearSheetMarkPaint
      removes .sheet-word - every close path (Close,
@@ -28985,9 +28992,10 @@ function renderTrail() {
     const kidPath = diveMode === "kid";
     /* Panel v736: one glance - where you are, no chain to parse. */
     /* Panel v743: previous word only. */
+    /* Panel v747: Show path opens the list; it is not Back. */
     els.panelTrailBtn.textContent = studyStack.length === 1
-      ? (kidPath ? "Path" : "Saved path")
-      : "\u2190 " + nodeLabel(studyStack[studyStack.length - 2]);
+      ? (kidPath ? "Show path" : "Show path")
+      : "Show path \u00b7 " + studyStack.length + " steps";
     els.panelTrailBtn.setAttribute("aria-expanded",
       trailListOpen ? "true" : "false");
     els.panelTrailBtn.setAttribute("aria-label",
@@ -29005,6 +29013,7 @@ function renderTrail() {
       ? "Back one step to " + dest
       : "Back to your verse, " + refText(studyOrigin));
     backBtn.title = dest ? "Back to " + dest : "Back to your verse";
+    backBtn.textContent = dest ? "\u2190 Back to " + dest : "\u2190 Verse"; /* Panel v747 */
   }
   if (!trailListOpen || !studyStack.length) {
     trail.classList.add("hidden");
@@ -29921,8 +29930,7 @@ function applySimplePanel(node) {
         openBtn.textContent = "Open all word tools \u2014 always free, no account";
         openBtn.setAttribute("aria-label", "Open all word tools now. Free, no account. Locks stay until this tap.");
         openBtn.addEventListener("click", () => classroomOpenEverything());
-        const orderEl = fresh.querySelector(".more-evidence-order");
-        if (orderEl) orderEl.after(openBtn); else fresh.appendChild(openBtn);
+        fresh.after(openBtn); /* Panel v749: visible road, not nested in Show the rest */
         body.querySelectorAll(".locked-seed-open:not(.guided-one-road-open)").forEach(el => el.classList.add("hidden"));
       }
       fresh.addEventListener("toggle", () => {
@@ -29932,6 +29940,21 @@ function applySimplePanel(node) {
           : "Rest of panel closed.");
       });
     }
+  }
+  /* Panel v749: Guided unlock always discoverable,
+     even when the evidence fold was empty. */
+  if (diveMode === "light" && typeof classroomActive === "function" &&
+      classroomActive() && !classroom.openEverything &&
+      !body.querySelector(".guided-one-road-open")) {
+    const openBtn = document.createElement("button");
+    openBtn.type = "button";
+    openBtn.className = "btn secondary-action locked-seed-open guided-one-road-open";
+    openBtn.textContent = "Open all word tools \u2014 always free, no account";
+    openBtn.setAttribute("aria-label", "Open all word tools now. Free, no account. Locks stay until this tap.");
+    openBtn.addEventListener("click", () => classroomOpenEverything());
+    doors.after(openBtn);
+    body.querySelectorAll(".locked-seed-open:not(.guided-one-road-open)")
+      .forEach(el => el.classList.add("hidden"));
   }
   /* Empty shells left behind rest. */
   [...body.querySelectorAll(":scope > .panel-bridges, " +
@@ -29968,6 +29991,46 @@ function buildPanelStickyHead(node) {
   line.textContent = text;
   head.append(w, line);
   return head;
+}
+
+/* Panel v746: count labels actually rendered visible
+   (not hidden, not inside a closed fold/door), per
+   Level. Over cap, optional aids rest first. */
+function panelRenderedLabels() {
+  const caps = { kid: 5, light: 7, expand: 5, heavy: 5 };
+  const seen = new Set();
+  const els2 = [...els.panelBody.querySelectorAll(
+    ".flow-node, .simple-door-head, .more-evidence-fold > summary, .guided-one-road-open, .discover-go, .simple-teacher-btn"),
+    ...document.querySelectorAll("#panelFoot .save-journal-btn")];
+  els2.forEach(el => {
+    if (el.closest(".hidden")) return;
+    const fold = el.closest("details:not([open])");
+    if (fold && el.tagName !== "SUMMARY") return;
+    let t = el.textContent.trim().replace(/\s+/g, " ")
+      .replace(/\s*\(\d+ sections\)$/, "");
+    /* Same concept named twice (flow node + door) counts once. */
+    if (/Root/.test(t)) t = "Root";
+    else if (/Branch/.test(t)) t = "Branch";
+    else if (/Fruit/.test(t)) t = "Fruit";
+    else if (/^●Word/.test(t) || /Plain sense/.test(t)) t = "Plain sense";
+    else if (/Show the rest/.test(t)) t = "Show the rest";
+    else if (/Open all word tools/.test(t)) t = "Open all word tools";
+    else if (/Save to Journal|Open in Journal|Unlock in Journal/.test(t)) t = "Save to Journal";
+    if (t) seen.add(t);
+  });
+  return { labels: [...seen], cap: caps[diveMode] || 7 };
+}
+function enforcePanelLabelBudget() {
+  let r = panelRenderedLabels();
+  if (r.labels.length > r.cap) {
+    els.panelBody.querySelectorAll(".discover-tip, .simple-teacher-line")
+      .forEach(el => el.classList.add("hidden"));
+    r = panelRenderedLabels();
+  }
+  els.panelBody.dataset.panelLabels = r.labels.join(" | ");
+  els.panelBody.dataset.panelLabelCount = String(r.labels.length);
+  els.panelBody.dataset.panelLabelCap = String(r.cap);
+  return r;
 }
 function renderPanel() {
   const node = studyStack[studyStack.length - 1];
@@ -30627,13 +30690,18 @@ saveStatus.textContent = "Saved \u2713"; /* Panel v745 */
   paintPanelControls(); /* v85 stepping + mode pill state */
   applyQuietPanel(node); /* v353 quiet Guided default */
   applySimplePanel(node); /* v499 simple panel */
+  enforcePanelLabelBudget(); /* Panel v746 rendered labels */
   /* Panel v729: sticky anchor stands first. */
   const stickyHead = buildPanelStickyHead(node);
   if (stickyHead) {
     els.panelBody.prepend(stickyHead);
     /* Panel v742: collapse to word only. */
+    /* Panel v750: collapse only after Plain sense end leaves view. */
+    const plainEl = els.panelBody.querySelector(".word-glance .plain-sense, .word-glance .meaning");
     els.panelBody.onscroll = () => {
-      stickyHead.classList.toggle("word-only", els.panelBody.scrollTop > 240);
+      const end = plainEl ? plainEl.offsetTop + plainEl.offsetHeight : 0;
+      stickyHead.classList.toggle("word-only",
+        !!plainEl && els.panelBody.scrollTop > end);
     };
   }
   els.panelBody.scrollTop = 0; /* sheet scrolls inside itself (v32) */
@@ -49276,7 +49344,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v745";
+const OFFLINE_CACHE = "radar-reference-completion-v751";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

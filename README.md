@@ -12119,3 +12119,9 @@ included; older build order stands above.
 - v743 Panel (Joshua Dec 29 2026, Meta panel subtraction six, Job 4 of 6): breadcrumb previous word only, full trail behind tap. APK 1.0.27/v745. Cache v743.
 - v744 Panel (Joshua Dec 29 2026, Meta panel subtraction six, Job 5 of 6): neighbours only on mistap signal. APK 1.0.27/v745. Cache v744.
 - v745 Panel (Joshua Dec 29 2026, Meta panel subtraction six, Job 6 of 6): Save one tap, state icon plus word. APK 1.0.27/v745. Cache v745.
+- v746 Panel (Joshua Dec 29 2026, panel Settings six, Job 1 of 6): label budget counted on rendered visible panel labels per Level, extra aids rest over cap. APK 1.0.28/v751. Cache v746.
+- v747 Panel (Joshua Dec 29 2026, panel Settings six, Job 2 of 6): breadcrumb Show path, Back to the word, each says what it does. APK 1.0.28/v751. Cache v747.
+- v748 Panel (Joshua Dec 29 2026, panel Settings six, Job 3 of 6): Wrong-word neighbours reset on close and expire, never permanent. APK 1.0.28/v751. Cache v748.
+- v749 Panel (Joshua Dec 29 2026, panel Settings six, Job 4 of 6): Guided Open all word tools visible, not nested in Show the rest. APK 1.0.28/v751. Cache v749.
+- v750 Panel (Joshua Dec 29 2026, panel Settings six, Job 5 of 6): sticky collapses when Plain sense end leaves view. APK 1.0.28/v751. Cache v750.
+- v751 Settings (Joshua Dec 29 2026, panel Settings six, Job 6 of 6): Settings grouped by task, Backup Why split short, Level line one short line, walls cut. APK 1.0.28/v751. Cache v751.

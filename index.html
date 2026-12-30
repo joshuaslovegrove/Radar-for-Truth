@@ -104,7 +104,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
            the panel. Close returns to the seed exact;
            Settings underneath never scrolls. Every
            control keeps its id and handler. -->
-      <p class="note" id="settingsBuildNote">This copy: Web v745. Android 1.0.27 carries Web v745 — the same build, no skew. Scripture and your place are unaffected.</p>
+      <p class="note" id="settingsBuildNote">This copy: Web v751. Android 1.0.28 carries Web v751 — the same build, no skew. Scripture and your place are unaffected.</p>
       <p class="settings-group-head">Reading</p>
       <div id="settingsReadingBody" class="settings-reading-open settings-core" role="group" aria-label="Reading settings">
         <!-- Settings compact v362 (Joshua Dec 26 2026,
@@ -150,7 +150,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
           <button id="diveModeHeavy" class="btn aa-third" type="button" aria-pressed="false" aria-label="Level: Reference">Reference</button>
         </div>
       </div>
-      <p class="aa-note settings-session-note" id="diveModeNote" role="status">Guided: the teacher — about 10–15% of what Reference holds for a word, teaching how to use the resources. Goal: Learn the tools.</p>
+      <p class="aa-note settings-session-note" id="diveModeNote" role="status">Guided: a little at a time. Goal: Learn the tools.</p>
       <!-- First-time + accessibility v598: Easy reading
            is a reading setting, core beside Prose and
            scrubber, not buried in Advanced. -->
@@ -177,12 +177,14 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
            open stand as two real choices. Choosing Starter
            resets only classroom unlocks; saved words,
            journal, and progress stay. Scripture never locks. -->
+      <p class="settings-group-head">Word panel</p>
       <p class="aa-label" id="aaClassroomLabel">Classroom</p>
       <div class="aa-row classroom-row" role="group" aria-labelledby="aaClassroomLabel">
         <button id="classroomStarterBtn" class="btn aa-half classroom-option" type="button" aria-pressed="false" aria-label="Word Panel classroom: Starter unlocks">Starter unlocks</button>
         <button id="classroomOpenBtn" class="btn aa-half classroom-option" type="button" aria-pressed="true" aria-label="Word Panel classroom: Everything open (chosen)">✓ Everything open</button>
       </div>
       <p class="aa-note settings-advanced-note" id="classroomNote" role="status">Scripture never locks.</p>
+      <p class="settings-group-head">Reading page</p>
       <div class="settings-toggles" role="group" aria-label="Quick switches">
       <div class="settings-switch-row">
         <span class="settings-switch-label" id="studyMarksToggleLabel">Study marks <span class="settings-effect">traced underlined, untraced dotted</span></span>
@@ -200,6 +202,9 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <span class="settings-switch-label" id="questionSwitchLabel">? lesson marks</span>
         <button id="questionSwitch" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="questionSwitchLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
       </div>
+      </div>
+      <p class="settings-group-head">Writing &amp; feel</p>
+      <div class="settings-toggles" role="group" aria-label="Writing and feel switches">
       <div class="settings-switch-row">
         <span class="settings-switch-label" id="journalPromptToggleLabel">Journal prompts <span class="settings-effect">one question while writing</span></span>
         <button id="journalPromptToggle" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="journalPromptToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
@@ -228,12 +233,18 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="backupReminderDismiss" class="btn" type="button"
           aria-label="Not now — dismiss this backup reminder in Settings">Not now</button>
       </div>
-      <p class="settings-group-head">Backup &amp; more</p>
+      <p class="settings-group-head">Listen</p>
       <div class="settings-seeds settings-summary-rows" role="group" aria-label="Settings sections">
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
+        </div>
+      <p class="settings-group-head">Your copy</p>
+      <div class="settings-seeds settings-summary-rows" role="group" aria-label="Your copy sections">
         <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup</strong><span id="settingsBackupStatus">Your copy, your hands</span></button>
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Web v745 · licenses</span></button>
+        </div>
+      <p class="settings-group-head">Help &amp; credits</p>
+      <div class="settings-seeds settings-summary-rows" role="group" aria-label="Help and credits sections">
+        <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources &amp; credits</strong><span id="settingsSourcesStatus">Web v751 · licenses</span></button>
         <button id="howtoBtn" class="settings-seed-pill settings-guide-seed" type="button"
           data-guide-context="settings" aria-haspopup="dialog"
           aria-expanded="false" aria-controls="seedPopup"
@@ -275,23 +286,12 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="quickExportBackupBtn" class="btn primary hidden" type="button">Quick Export Backup (.json)</button>
         <p class="note" id="settingsLastBackup" role="status">◐ Never backed up · restore untested</p>
         <button id="backupRemindersToggle" class="btn secondary-action" type="button" aria-pressed="true">Reminders on ✓</button>
-        <details class="honesty-fold">
-          <summary>Why?</summary>
-          <p class="note">One file holds your place, journal,
-            plans, and settings, restorable on a new phone.
-            Store it in Downloads, Drive, or Files, where
-            clearing browser data cannot touch it — Share
-            sends it straight there, or to your own email.
-            Everything else here is a variation, named in
-            plain words. Plain .json is readable: anyone who
-            has it can read or import your journal, so store
-            it private. Encrypted backup needs your password;
-            without it nobody can open the file, not even
-            Radar. PIN = screen lock, not encryption
-            (Guide → Backup holds the whole). The
-            encrypted format is published in the README with a
-            standalone decryptor. Radar will not nag you to
-            rehearse the password — Test a backup now and then. Send to another device shares this file, then Import → Merge (keep both) there; matching notes are counted once, never duplicated. Auto-save (Chrome/Edge/Android where offered) picks one .json file once and overwrites it after journal saves, only with your tap and permission; iPhone/iPad use Share/Export.</p>
+        <details class="honesty-fold"><summary>Why?</summary>
+          <p class="note">One file: place, journal, plans, settings.</p>
+          <p class="note">Store it outside the browser. Plain file is readable — keep it private.</p>
+          <p class="note">Encrypted file needs its password. No password, no open. PIN is only a screen lock.</p>
+          <p class="note">New phone: Import → Merge. Notes are never duplicated.</p>
+          <p class="note">Auto-save overwrites one file you pick, only with your permission. iPhone: Share / Export.</p>
         </details>
         <div class="note three-secret-map" id="threeSecretMap">
           <strong>Three secrets, three jobs — none opens another:</strong>
@@ -487,8 +487,8 @@ What happened, or what I wish for:</textarea>
       </div>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Sources labeled · never guessed.</p>
-        <p class="aa-version">Radar for Truth — Web v745</p>
-        <p class="note">Android 1.0.27 carries Web v745 — the same build as this page. This copy names its own build above.</p>
+        <p class="aa-version">Radar for Truth — Web v751</p>
+        <p class="note">Android 1.0.28 carries Web v751 — the same build as this page. This copy names its own build above.</p>
         <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — tap only; nothing sent.</p>
         <p class="note check-android-status" role="status"></p>
       <div class="sources-short">
@@ -1948,7 +1948,7 @@ What happened, or what I wish for:</textarea>
            stated mission stands where a reader lands in the Guide;
            full points in the Mission & why the BSB seed below. -->
       <section class="guide-start" id="guideStart" aria-label="New here">
-        <p class="note" id="guideBuildNote">This Guide matches the copy you are reading. Android 1.0.27 carries Web v745 — the same build, no skew; Scripture and your place are unaffected.</p>
+        <p class="note" id="guideBuildNote">This Guide matches the copy you are reading. Android 1.0.28 carries Web v751 — the same build, no skew; Scripture and your place are unaffected.</p>
         <h3>New here? Three steps, 30 seconds</h3>
         <ol>
           <li><strong>Read a verse</strong> — Matthew 6:33.</li>
@@ -2919,9 +2919,9 @@ What happened, or what I wish for:</textarea>
   <div class="panel-topbar panel-unified-head">
     <button id="panelTrailBtn" class="btn panel-top-btn panel-trail-btn" type="button"
       aria-expanded="false" aria-controls="panelTrail"
-      aria-label="Saved path (study trail) — tap to see the steps and CLEAR">Saved path (1)</button>
+      aria-label="Show path — tap to see the steps and CLEAR">Show path</button>
     <button id="panelBack" class="btn panel-top-btn uniform-back panel-back-btn" type="button"
-      aria-label="Back one step in the study trail" title="Back one step">←</button>
+      aria-label="Back to your verse" title="Back to your verse">← Verse</button>
     <button id="panelDepthPill" class="btn panel-depth-pill" type="button"
       aria-haspopup="dialog" aria-controls="seedPopup" aria-expanded="false"
       aria-label="Level: Guided — tap to choose Kid, Guided, Expand, or Reference">Guided ▾</button>
