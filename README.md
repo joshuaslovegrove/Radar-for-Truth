@@ -12223,3 +12223,6 @@ included; older build order stands above.
 
 ## v810 Overview at top
 - v810 Overview: Overview & key words stands at the top of the chapter, above the verses — the toggle and its fold no longer sit at the chapter end.
+
+## v811 Panel each only own
+- v811 Panel: each only its own, no doors under — Word shows the Plain sense box only (no Root, Branch, or Fruit stacked under it), Root shows Root only (no Branch under it), Branch and Fruit the same. The four dock boxes are the only doors; door heads under the panel are gone, and the duplicate sticky info line is removed so the word stands in the Plain sense box only, not twice. Less taps, less searching, less eye movement.

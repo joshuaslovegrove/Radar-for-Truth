@@ -8302,3 +8302,8 @@ html[data-easy="on"] .study-jump{min-height:48px}
 .panel.panel-typing .panel-jump-dock{display:none}
 
 /* Overview v810: toggle and fold at top of Read, above verses. */
+
+/* Panel v811: each only its own, no doors under.
+   Dock boxes are the doors; section stands alone. */
+.simple-doors{margin-top:0}
+.simple-door-head.hidden{display:none}

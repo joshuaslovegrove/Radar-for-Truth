@@ -1,16 +1,17 @@
-/* Overview v810 (Joshua Dec 29 2026 screenshot): Overview & key words at the top of Read, above the verses - toggle and fold ordered before Scripture, not at chapter end. APK 1.0.44/v810. Cache v810. */
-/* Panel v809 (Joshua Dec 29 2026 screenshot): four boxes solid under On your radar - Word/Root/Branch/Fruit dock in fixed panel chrome outside the scrolling body, no floating up and down distraction. APK 1.0.44/v810. Cache v810. */
-/* Navigation v808 (Joshua Dec 29 2026 screenshot): top and bottom navigation traded places fixed - book-flow strip back at chapter end, every Read child ordered, Listen bar under heading. APK 1.0.44/v810. Cache v808. */
-/* Navigation v807 (Joshua Dec 29 2026 screenshot): bottom duplicate Prev/Next removed - chapter Prev/Next one place only, the Prev / Choose reading text / Next row; chapter end keeps Note only. APK 1.0.44/v810. Cache v807. */
-/* Sticky v806 (Joshua Dec 29 2026 screenshot): highlighted step only on sticky - Word highlighted shows word info only, Root/Branch/Fruit same; sticky stack solid under On your radar, no bleed-through. APK 1.0.44/v810. Cache v807. */
-/* Fruit v805 (Joshua Dec 29 2026): typing area unblocked - On your radar and stickys disappear while typing in Fruit note, return on blur. APK 1.0.44/v810. Cache v807. */
-/* Backup v804 (Joshua Dec 29 2026): Backup text behind information buttons - Backup info and Three secrets info open the explanations; actions and status stand clean. Warnings at the decision point stay visible. APK 1.0.44/v810. Cache v804. */
-/* Settings v803 (Joshua Dec 29 2026): build paragraph behind a Build button - Settings opens clean, tap Build for change and version info. APK 1.0.44/v810. Cache v803. */
-/* Navigation v797 (Joshua Dec 29 2026, navigation concern): Study duplicate jump row removed - doors are the one entrance. APK 1.0.44/v810. Cache v797. */
-/* Navigation v798 (Joshua Dec 29 2026, navigation concern): Guide duplicate Mission door removed - one Mission entrance. APK 1.0.44/v810. Cache v798. */
-/* Navigation v799 (Joshua Dec 29 2026, navigation concern): one road back - Back to everywhere, Return retired. APK 1.0.44/v810. Cache v799. */
-/* Navigation v800 (Joshua Dec 29 2026, navigation concern): same words - Save to Journal everywhere, Save and note retired. APK 1.0.44/v810. Cache v800. */
-/* Navigation v801 (Joshua Dec 29 2026, navigation concern): place roads use tab words - Tap a word in Read, Write in Journal. APK 1.0.44/v810. Cache v801. */
+/* Panel v811 (Joshua Dec 29 2026 screenshots): each only its own, no doors under - Word shows Plain sense only, Root/Branch/Fruit each show only their own; door heads stacked under Plain sense removed, duplicate sticky info line removed (word stands in Plain sense box only). APK 1.0.45/v811. Cache v811. */
+/* Overview v810 (Joshua Dec 29 2026 screenshot): Overview & key words at the top of Read, above the verses - toggle and fold ordered before Scripture, not at chapter end. APK 1.0.45/v811. Cache v810. */
+/* Panel v809 (Joshua Dec 29 2026 screenshot): four boxes solid under On your radar - Word/Root/Branch/Fruit dock in fixed panel chrome outside the scrolling body, no floating up and down distraction. APK 1.0.45/v811. Cache v810. */
+/* Navigation v808 (Joshua Dec 29 2026 screenshot): top and bottom navigation traded places fixed - book-flow strip back at chapter end, every Read child ordered, Listen bar under heading. APK 1.0.45/v811. Cache v808. */
+/* Navigation v807 (Joshua Dec 29 2026 screenshot): bottom duplicate Prev/Next removed - chapter Prev/Next one place only, the Prev / Choose reading text / Next row; chapter end keeps Note only. APK 1.0.45/v811. Cache v807. */
+/* Sticky v806 (Joshua Dec 29 2026 screenshot): highlighted step only on sticky - Word highlighted shows word info only, Root/Branch/Fruit same; sticky stack solid under On your radar, no bleed-through. APK 1.0.45/v811. Cache v807. */
+/* Fruit v805 (Joshua Dec 29 2026): typing area unblocked - On your radar and stickys disappear while typing in Fruit note, return on blur. APK 1.0.45/v811. Cache v807. */
+/* Backup v804 (Joshua Dec 29 2026): Backup text behind information buttons - Backup info and Three secrets info open the explanations; actions and status stand clean. Warnings at the decision point stay visible. APK 1.0.45/v811. Cache v804. */
+/* Settings v803 (Joshua Dec 29 2026): build paragraph behind a Build button - Settings opens clean, tap Build for change and version info. APK 1.0.45/v811. Cache v803. */
+/* Navigation v797 (Joshua Dec 29 2026, navigation concern): Study duplicate jump row removed - doors are the one entrance. APK 1.0.45/v811. Cache v797. */
+/* Navigation v798 (Joshua Dec 29 2026, navigation concern): Guide duplicate Mission door removed - one Mission entrance. APK 1.0.45/v811. Cache v798. */
+/* Navigation v799 (Joshua Dec 29 2026, navigation concern): one road back - Back to everywhere, Return retired. APK 1.0.45/v811. Cache v799. */
+/* Navigation v800 (Joshua Dec 29 2026, navigation concern): same words - Save to Journal everywhere, Save and note retired. APK 1.0.45/v811. Cache v800. */
+/* Navigation v801 (Joshua Dec 29 2026, navigation concern): place roads use tab words - Tap a word in Read, Write in Journal. APK 1.0.45/v811. Cache v801. */
 /* Navigation v802 (Joshua Dec 29 2026, navigation concern): navigation audit pinned in verify - doors, back words, save words counted. APK 1.0.36/v802. Cache v802. */
 /* Panel v788 (Joshua Dec 29 2026, fresh three, ChatGPT top 3 job 1): panel budget counts every visible control instance, duplicates included - what the reader sees is what counts. APK 1.0.35/v796. Cache v788. */
 /* Panel v789 (Joshua Dec 29 2026, fresh three, ChatGPT top 3 job 2): door destinations plain action first - see the original word, see related verses, live it and save a note; metaphor second. APK 1.0.35/v796. Cache v789. */
@@ -5208,9 +5209,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 810;
-const ANDROID_RELEASE = "1.0.44"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 810;
+const RADAR_BUILD = 811;
+const ANDROID_RELEASE = "1.0.45"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 811;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -13601,7 +13602,7 @@ if (els.themeToggle) els.themeToggle.addEventListener("click", () => {
    Text size, Bold text, Level, Easy reading, Prose reading - so updates
    stop moving muscle memory; verify pins the order. One-line change note
    shows only when this copy is newer than the last one seen here. */
-const CHANGE_NOTE = "New in this copy: Overview & key words stands at the top of the chapter, above the verses."; /* Overview v810 */ /* Settings v775: one combined status line */
+const CHANGE_NOTE = "New in this copy: Word, Root, Branch, and Fruit each show only their own — no doors stacked underneath."; /* Panel v811 */ /* Settings v775: one combined status line */
 (function paintChangeNote(){
   try {
     const seen = Number(localStorage.getItem("radar.seenBuild") || 0);
@@ -24833,6 +24834,9 @@ function saveImageCard(node, btn) {
 function paintFlowFromScroll() {
   const bar = currentJumpBar;
   if (!bar || !els.panelBody) return;
+  /* Panel v811: one section at a time - scroll
+     never repaints a different step. */
+  if (els.panelBody.querySelector(".simple-doors")) return;
   const y = els.panelBody.scrollTop + bar.offsetHeight + 24;
   let best = null, bestTop = -1;
   Object.keys(flowTargets).forEach(key => {
@@ -29863,13 +29867,14 @@ function applySimplePanel(node) {
     return [row, drawerBody].filter(Boolean);
   };
   const doorRegistry = [];
+  let showOnly = () => {}; /* Panel v811 each only own */
   const makeDoor = (key, name, sub, summary) => {
     const section = document.createElement("section");
     section.className = "simple-door simple-door-" + key;
     section.dataset.doorKey = key;
     const head = document.createElement("button");
     head.type = "button";
-    head.className = "simple-door-head";
+    head.className = "simple-door-head hidden"; /* Panel v811: no doors under - dock boxes are the doors */
     head.setAttribute("aria-expanded", "false");
     head.setAttribute("aria-controls", "simple-door-" + key);
     head.setAttribute("aria-label", name + " — " + sub +
@@ -29909,7 +29914,8 @@ function applySimplePanel(node) {
           if (d.key !== key) d.setDoor(false);
         });
       }
-      setDoor(open);
+      if (open) showOnly(key); /* Panel v811 */
+      else { setDoor(false); showOnly("seed"); }
       if (open && (key === "root" || key === "branch")) {
         /* Panel v725: one tap to first useful
            content - inner drawer opens with door. */
@@ -30069,11 +30075,38 @@ function applySimplePanel(node) {
     });
     moreFold.append(moreBtn, fold);
   }
+  /* Panel v811 (Joshua): each only its own, no
+     doors under. Word = Plain sense box only;
+     Root shows Root only (no Branch under it);
+     Branch and Fruit the same. The four dock
+     boxes are the only doors. */
+  showOnly = key => {
+    const k = key === "ask" ? "fruit" : key;
+    body.dataset.panelOnlyOwn = k;
+    glance.classList.toggle("hidden", k !== "seed");
+    doorRegistry.forEach(d => {
+      const on = d.key === k;
+      d.section.classList.toggle("hidden", !on);
+      d.setDoor(on);
+      if (on && (k === "root" || k === "branch")) {
+        const inner = d.body.querySelector(
+          ".drawer-head[aria-expanded='false']");
+        if (inner) inner.click();
+      }
+    });
+    if (teacherLine)
+      teacherLine.classList.toggle("hidden", k !== "seed");
+    if (moreFold)
+      moreFold.classList.toggle("hidden", k !== "seed");
+    body.querySelectorAll(".discover-tip").forEach(el =>
+      el.classList.toggle("hidden", k !== "seed"));
+    body.scrollTop = 0;
+  };
   const doors = document.createElement("div");
   doors.className = "simple-doors";
   doors.setAttribute("role", "group");
   doors.setAttribute("aria-label",
-    "Three doors: Root, Branch, Fruit");
+    "Root, Branch, Fruit - one at a time");
   doors.append(root.section, branch.section, fruit.section);
   glance.after(doors);
   /* Panel v740: expansion note deleted - label budget. Rule stands in Guide. */
@@ -30098,8 +30131,7 @@ function applySimplePanel(node) {
     go.type = "button"; go.className = "btn discover-go";
     go.textContent = "Show me";
     go.addEventListener("click", () => {
-      const d = doorRegistry.find(x => x.key === tip[0]);
-      if (d) { d.setDoor(true); d.head.focus(); }
+      showOnly(tip[0]); /* Panel v811 */
       dismissHint("discover"); row.remove();
     });
     const no = document.createElement("button");
@@ -30126,15 +30158,7 @@ function applySimplePanel(node) {
       if (!btn) return;
       const key = btn.dataset.jump === "ask"
         ? "fruit" : btn.dataset.jump;
-      const door = doorRegistry.find(d => d.key === key);
-      if (door && door.body.classList.contains("hidden")) {
-        if (diveMode === "light") {
-          doorRegistry.forEach(d => {
-            if (d.key !== key) d.setDoor(false);
-          });
-        }
-        door.setDoor(true);
-      }
+      showOnly(key); /* Panel v811 each only own */
     }, true);
   }
   /* Panel v723: recount Guided More evidence
@@ -30195,14 +30219,14 @@ function applySimplePanel(node) {
     fruitBtn.textContent = "Live it"; /* Panel v762 visible verb */
     fruitBtn.setAttribute("aria-label", "Live it — open what this word asks of me");
     fruitBtn.addEventListener("click", () => {
-      const door = doorRegistry.find(d => d.key === "fruit");
-      if (door) { door.setDoor(true); door.head.scrollIntoView({block:"start"}); }
+      showOnly("fruit"); /* Panel v811 */
     });
     const save = els.panelFoot.querySelector(".save-journal-btn");
     if (save) save.before(fruitBtn); else els.panelFoot.appendChild(fruitBtn);
   }
   /* Panel v763: lock line cut; button says it. */
   body.querySelectorAll(".guided-lock-line").forEach(el => el.remove());
+  showOnly("seed"); /* Panel v811: Plain sense only first */
   /* Empty shells left behind rest. */
   [...body.querySelectorAll(":scope > .panel-bridges, " +
       ":scope > div")].forEach(el => {
@@ -30948,26 +30972,13 @@ saveStatus.textContent = "Saved \u2713"; /* Panel v745 */
   applyQuietPanel(node); /* v353 quiet Guided default */
   applySimplePanel(node); /* v499 simple panel */
   enforcePanelLabelBudget(); /* Panel v746 rendered labels */
-  /* Panel v729: sticky anchor stands first. */
-  const stickyHead = buildPanelStickyHead(node);
-  /* Panel v809: info line and the four boxes dock
-     solid under On your radar, outside the scroll. */
+  /* Panel v811: duplicate sticky info line removed -
+     the word stands in the Plain sense box only,
+     not twice. Four boxes dock solid under On
+     your radar (v809), outside the scroll. */
   if (els.panelJumpDock) {
     els.panelJumpDock.innerHTML = "";
-    if (stickyHead) els.panelJumpDock.appendChild(stickyHead);
     if (currentJumpBar) els.panelJumpDock.appendChild(currentJumpBar);
-  } else if (stickyHead) {
-    els.panelBody.prepend(stickyHead);
-  }
-  if (stickyHead) {
-    /* Panel v742: collapse to word only. */
-    /* Panel v750: collapse only after Plain sense end leaves view. */
-    const plainEl = els.panelBody.querySelector(".word-glance .plain-sense, .word-glance .meaning");
-    els.panelBody.onscroll = () => {
-      const end = plainEl ? plainEl.offsetTop + plainEl.offsetHeight : 0;
-      stickyHead.classList.toggle("word-only",
-        !!plainEl && els.panelBody.scrollTop > end);
-    };
   }
   els.panelBody.scrollTop = 0; /* sheet scrolls inside itself (v32) */
   if (familyTrailFocus && familyTrailOpen &&
@@ -49680,7 +49691,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v810";
+const OFFLINE_CACHE = "radar-reference-completion-v811";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
