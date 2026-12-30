@@ -1,3 +1,4 @@
+/* Usability v825 (Joshua Dec 30 2026, Gemini usability review, "Fix what's real"): Level micro-label in Settings — "Study depth — BSB text stays exact" (Guide and panel Level popup already said it plainly); phone Word-by-word two-up for short entries below 760px, long entries span whole, order/wording intact, desktop two columns unchanged. APK 1.0.59/v825. Cache v825. */
 /* Desktop frame v824 (Joshua Dec 30 2026 Chromebook Genesis 1:31: "desktop mode / go through everything and find trouble spots"): one 820px frame at >=760px for main/topbar/tabs/footer/panel inner/docks, Read rows share one 680px reading column, verses 60ch centered, Prev/Next fixed pair, Overview + Clean page grouped, Search re-centered, Journal Save capped, topbar inset specificity fixed. Phone below 760 untouched; seed popups keep 780 cap. APK 1.0.58/v824. Cache v824. */
 /* Compare popup v823 (Joshua Dec 30 2026 phone screenshots: "Seems good but one window seems stretched" — Compare KJV expanded inline inside the verse card, stretching it full-height and clipping its header; Compare KJV, Word-by-word, and Connections now open as capped seed popups with their own scroll, header and Close always visible, verse bar behind untouched, Close/backdrop/Escape/Back returns exact. Practice verse already stood as a popup; More and Copy / Share are short button reveals and stay. APK 1.0.57/v823. Cache v823. */
 /* KJV compare v822 (Joshua Dec 30 2026: "Build it: BSB home, KJV compare only" — variety kept being flagged in ratings/reviews, keep things simple): exact BSB is home always; Literal, Annotated, Majority tiers and Choose reading text are gone; one Compare KJV seed in the verse bar shows BSB anchor beside King James Version, Close back exact; Kid rests it; word-by-word stays original-language work. Legacy tier links/settings land on BSB named plain. APK 1.0.56/v822. Cache v822. */
@@ -5222,9 +5223,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 824;
-const ANDROID_RELEASE = "1.0.58"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 824;
+const RADAR_BUILD = 825;
+const ANDROID_RELEASE = "1.0.59"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 825;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -13548,7 +13549,7 @@ if (els.themeToggle) els.themeToggle.addEventListener("click", () => {
    Text size, Bold text, Level, Easy reading, Prose reading - so updates
    stop moving muscle memory; verify pins the order. One-line change note
    shows only when this copy is newer than the last one seen here. */
-const CHANGE_NOTE = "New in this copy: on a Chromebook, tablet, or desktop, Radar stands in one calm centered frame now — nothing stretches edge to edge. Phone layout is unchanged."; /* Desktop frame v824 */ /* Settings v775: one combined status line */
+const CHANGE_NOTE = "New in this copy: Level now says plainly it is study depth and the BSB text stays exact, and Word-by-word on phone stands two across for short words — less scrolling."; /* Usability v825 */ /* Settings v775: one combined status line */
 (function paintChangeNote(){
   try {
     const seen = Number(localStorage.getItem("radar.seenBuild") || 0);
@@ -23064,6 +23065,14 @@ function openVersePill(v, numEl) {
         row.classList.add("wbw-untraced");
       }
       row.appendChild(detail);
+      /* Phone Word-by-word two-up v825: short
+         entries stand two across below 760px;
+         long words/entries span the whole row so
+         nothing clips. Order and wording intact. */
+      row.classList.add(
+        (tok.length > 14 ||
+         detail.textContent.length > 78)
+          ? "wbw-wide" : "wbw-short");
       list.appendChild(row);
     });
     box.appendChild(list);
@@ -49517,7 +49526,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v824";
+const OFFLINE_CACHE = "radar-reference-completion-v825";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

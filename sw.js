@@ -1,3 +1,4 @@
+/* Usability v825: Level micro-label, phone Word-by-word two-up. Cache v825. */
 /* Desktop frame v824: one 820px frame at >=760px, Read rows one reading column, verses 60ch, Prev/Next fixed pair. Cache v824. */
 /* Compare popup v823: Compare KJV, Word-by-word, Connections capped seed popups, verse card never stretches. Cache v823. */
 /* KJV compare v822: BSB home, Compare KJV only; old tier shards retired from the offline library. Cache v822. */
@@ -1031,7 +1032,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v824";
+const CACHE = "radar-reference-completion-v825";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1111,7 +1112,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 824 });
+          build: 825 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });
