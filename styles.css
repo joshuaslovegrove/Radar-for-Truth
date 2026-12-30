@@ -8751,3 +8751,175 @@ html[data-easy="on"] .ref-abbrev-seed .learn-more-pill,html[data-easy="on"] .ges
 .picker-grid.chapters .pick-btn{
   overflow-wrap:anywhere;white-space:normal;
 }
+
+/* Smooth v828 (Joshua Dec 30 2026, Word/Root/
+   Branch friction, smooth it all; seed popup
+   system settled, untouched): verse one line
+   in Root/Branch, stage flow line, quiet tip/
+   teacher, Prev/Next beside Save, trace-status
+   shape line, Branch spread, sense bars,
+   Fruit verse anchor. Shape+label, never
+   color alone. */
+.panel-verse-word-chip{display:none;font-weight:700}
+.panel-verse-oneline-toggle{display:none}
+.panel-verse.verse-one-line:not(.verse-expanded)
+  .panel-verse-text,
+.panel-verse.verse-one-line:not(.verse-expanded)
+  .panel-verse-recall,
+.panel-verse.verse-one-line:not(.verse-expanded)
+  .panel-verse-repeat,
+.panel-verse.verse-one-line:not(.verse-expanded)
+  .guided-context,
+.panel-verse.verse-one-line:not(.verse-expanded)
+  .label-note-once{display:none}
+.panel-verse.verse-one-line .panel-verse-word-chip{
+  display:inline}
+.panel-verse.verse-one-line .panel-verse-oneline-toggle{
+  display:inline-flex;align-items:center;
+  min-height:44px;padding:6px 12px;margin-left:auto;
+  border:2px solid var(--control-border);
+  border-radius:999px;background:var(--chip);
+  color:var(--text);font-weight:700}
+.panel-verse-head{display:flex;align-items:center;
+  gap:6px;flex-wrap:wrap}
+.jump-bar{position:relative}
+.jump-bar::before{content:"";position:absolute;
+  left:12%;right:12%;top:50%;height:3px;
+  background:var(--border);border-radius:2px;
+  z-index:0}
+.jump-bar .flow-node{position:relative;z-index:1}
+.jump-bar .flow-node.flow-current{
+  border-color:var(--accent);
+  box-shadow:inset 0 0 0 2px var(--accent)}
+.jump-bar .flow-node.flow-current .flow-glyph{
+  font-weight:900}
+.simple-teacher{display:flex;flex-wrap:wrap;
+  align-items:center;gap:8px;margin:8px 0 2px}
+.simple-teacher-line{margin:0;flex:1 1 180px}
+.simple-teacher-btn{min-height:44px}
+.discover-tip{padding:6px 10px;margin:6px 0;
+  font-size:.92em}
+.discover-tip .discover-go{min-height:44px}
+.panel-foot-bar{gap:6px}
+.panel-foot-bar .panel-step-btn{
+  min-width:44px;min-height:48px;padding:8px 6px;
+  flex:none;font-size:1.15em}
+.panel-foot-bar .panel-step-btn .step-word{
+  display:none}
+.panel-foot-bar .panel-step-btn.step-signal
+  .step-word{display:inline;font-size:.85em}
+.panel-foot-bar .panel-foot-menu-btn{min-width:48px}
+.panel-foot-bar .bridge-btn{padding:10px 12px}
+.trace-status-line{margin:6px 0 2px;
+  color:var(--muted);font-size:.92em}
+.trace-status-own{color:var(--text);
+  font-weight:800;text-decoration:underline;
+  text-underline-offset:4px}
+.trace-status-traced{text-decoration-style:solid}
+.trace-status-aligned{text-decoration-style:dashed}
+.trace-status-untraced{text-decoration-style:dotted}
+.branch-spread{margin:8px 0;padding:10px 12px;
+  border:2px solid var(--border);border-radius:14px}
+.branch-spread-head{margin:0 0 8px;font-weight:800}
+.branch-spread-row{display:flex;align-items:center;
+  gap:10px;margin:6px 0}
+.branch-spread-label{flex:0 0 150px;font-weight:700}
+.branch-spread-track{flex:1;height:14px;
+  background:var(--surface2);border:1px solid
+  var(--border);border-radius:7px;overflow:hidden}
+.branch-spread-fill{display:block;height:100%;
+  background:var(--accent)}
+.branch-spread-note{margin:8px 0 0}
+.sense-spectrum-list li{position:relative;
+  margin:6px 0}
+.sense-spectrum-bar{display:block;height:8px;
+  background:var(--accent);border-radius:4px;
+  margin:0 0 4px;min-width:18px}
+.fruit-verse-anchor{margin:0 0 12px;
+  padding:10px 12px;border:2px solid var(--border);
+  border-radius:14px;line-height:1.5}
+.fruit-anchor-word{background:transparent;
+  color:inherit;font-weight:900;
+  text-decoration:underline;text-underline-offset:4px}
+@media (max-width:480px){
+  .branch-spread-label{flex-basis:128px}
+  .panel-foot-bar .save-journal-btn{
+    padding:10px 10px}
+}
+.panel-verse.verse-one-line .panel-verse-toggle{
+  display:none}
+.panel-verse.verse-one-line .panel-verse-head{
+  flex-wrap:nowrap}
+.panel-verse.verse-one-line .panel-verse-ref{
+  font-size:.85em;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.panel-verse.verse-one-line .panel-verse-word-chip{
+  white-space:nowrap}
+.panel-verse.verse-one-line
+  .panel-verse-oneline-toggle{
+  min-height:40px;padding:4px 10px;flex:none}
+.panel-foot-bar{flex-wrap:nowrap}
+.panel-foot-bar .bridge-btn{padding:8px 10px;
+  font-size:.95em;white-space:nowrap}
+.panel-foot-bar .save-journal-btn{padding:8px 12px}
+.panel-foot-bar .panel-step-btn{min-width:40px}
+.panel-foot-bar .panel-foot-menu-btn{min-width:44px;
+  padding:8px 6px}
+.panel-foot-bar .micro-tip-btn{min-width:36px;
+  min-height:44px}
+.discover-tip>span{flex:1 1 auto}
+.discover-tip .whisper-dismiss{flex:none;
+  min-width:44px;min-height:44px}
+.panel-verse.verse-one-line .panel-verse-radar-part{
+  display:none}
+.panel-foot-bar .bridge-row{flex-wrap:nowrap;
+  align-items:center;gap:6px;min-width:0}
+.panel-foot-bar .panel-fruit-sticky,
+.panel-foot-bar .save-journal-btn{flex:none}
+.panel-foot-bar .panel-step-btn{min-width:36px}
+.panel-foot-bar .panel-foot-menu-btn{min-width:40px}
+.panel-foot-bar .micro-tip-btn{min-width:32px}
+.panel-foot-bar .panel-fruit-sticky{padding:8px 8px;
+  font-size:.9em}
+.panel-foot-bar .save-journal-btn{padding:8px 10px;
+  font-size:.94em}
+
+/* Smooth v828 desktop reconcile (Joshua real
+   Chromebook 1302x810): Compare KJV buttons
+   under KJV column, Study dense grid no empty
+   pair, door bottoms align, panel verse
+   compact so word card starts higher. */
+@media (min-width:760px){
+  .compare-kjv > :nth-child(5){grid-column:2;grid-row:3}
+  .compare-kjv > :nth-child(6){grid-column:2;grid-row:4}
+  .study-doors{grid-auto-flow:dense;align-items:stretch}
+  .study-door{display:flex;flex-direction:column}
+  .study-door-head{flex:1}
+  .panel-verse{padding:8px 14px}
+  .panel-verse-head{margin-bottom:2px}
+  .panel-jump-dock .jump-bar{padding-block:4px}
+}
+@media (min-width:760px){
+  .study-doors{grid-auto-flow:row}
+  .study-door:has(.study-door-head.open){
+    grid-column:auto}
+}
+
+/* Smooth v828 sweep fixes: popup head solid
+   above slot (first-tap Close), connection
+   lines never eat node taps, menus scroll
+   clear of bottom nav, seeds clear sticky. */
+.seed-popup-head{position:relative;z-index:3;
+  background:var(--surface)}
+.seed-popup-close{position:relative;z-index:4;
+  min-width:48px;min-height:48px}
+.connection-lines{pointer-events:none}
+.connection-node{z-index:2}
+.verse-pill,.journal-more-menu,.more-menu{
+  max-height:calc(100dvh - var(--tabbar-h,64px) - 90px);
+  overflow-y:auto;scroll-padding-bottom:24px}
+.seed-pill,.study-door-head,.connection-node{
+  scroll-margin-top:90px;scroll-margin-bottom:90px}
+.wbw-row{font:inherit;text-align:left;width:100%;
+  cursor:pointer;color:inherit}
+.picker-body{padding-top:12px}

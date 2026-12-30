@@ -1,4 +1,4 @@
-/* Cognitive quiet v827 (Joshua Dec 30 2026, overload review, fix what's real; seed popup system settled law, reviewers ignore it): Compare BSB primary / KJV one step quieter AA, Word-by-word dividers softened (untraced dashed + label), picker active anchor sole strong. APK 1.0.61/v827. Cache v827. Carried: Usability v826, Usability v825. */
+/* Smooth v828 (Joshua Dec 30 2026, Word/Root/Branch friction, smooth it all; seed popup system settled, untouched): stage lands top, verse one line Root/Branch, Fruit anchor + typing returns verse, quiet tip/teacher, crumb names stage + flow line, duplicate labels rest, Guided Open-all Word only, untraced tip honest, Prev/Next beside Save, Kid meaning first, trace-status shape line, Branch spread, sense bars. APK 1.0.62/v828. Cache v828. Carried: Cognitive quiet v827, Usability v826, Usability v825. */
 /* Usability v825 (Joshua Dec 30 2026, Gemini usability review, "Fix what's real"): Level micro-label in Settings — "Study depth — BSB text stays exact" (Guide and panel Level popup already said it plainly); phone Word-by-word two-up for short entries below 760px, long entries span whole, order/wording intact, desktop two columns unchanged. APK 1.0.59/v825. Cache v825. */
 /* Desktop frame v824 (Joshua Dec 30 2026 Chromebook Genesis 1:31: "desktop mode / go through everything and find trouble spots"): one 820px frame at >=760px for main/topbar/tabs/footer/panel inner/docks, Read rows share one 680px reading column, verses 60ch centered, Prev/Next fixed pair, Overview + Clean page grouped, Search re-centered, Journal Save capped, topbar inset specificity fixed. Phone below 760 untouched; seed popups keep 780 cap. APK 1.0.58/v824. Cache v824. */
 /* Compare popup v823 (Joshua Dec 30 2026 phone screenshots: "Seems good but one window seems stretched" — Compare KJV expanded inline inside the verse card, stretching it full-height and clipping its header; Compare KJV, Word-by-word, and Connections now open as capped seed popups with their own scroll, header and Close always visible, verse bar behind untouched, Close/backdrop/Escape/Back returns exact. Practice verse already stood as a popup; More and Copy / Share are short button reveals and stay. APK 1.0.57/v823. Cache v823. */
@@ -5224,9 +5224,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 827;
-const ANDROID_RELEASE = "1.0.61"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 827;
+const RADAR_BUILD = 828;
+const ANDROID_RELEASE = "1.0.62"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 828;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -13550,7 +13550,7 @@ if (els.themeToggle) els.themeToggle.addEventListener("click", () => {
    Text size, Bold text, Level, Easy reading, Prose reading - so updates
    stop moving muscle memory; verify pins the order. One-line change note
    shows only when this copy is newer than the last one seen here. */
-const CHANGE_NOTE = "New in this copy: Compare keeps the BSB standing strong with the KJV a step quieter beside it, Word-by-word groups into phrases, and the book picker keeps where you are as the one strong anchor."; /* Cognitive quiet v827 */ /* Settings v775: one combined status line */
+const CHANGE_NOTE = "New in this copy: Word, Root, and Branch run smoother \u2014 each stage lands at its top, the verse rests at one line in Root and Branch, and Fruit opens on the exact verse with the note ready, and seeds that take you somewhere bring you back to that same popup."; /* Smooth v828 */ /* Settings v775: one combined status line */
 (function paintChangeNote(){
   try {
     const seen = Number(localStorage.getItem("radar.seenBuild") || 0);
@@ -17700,6 +17700,168 @@ function paintSeedPopupHead() {
     }
   }
 }
+/* Smooth v828 seed return (Joshua Dec 30 2026:
+   "when I click seeds in popups and it takes
+   me somewhere, it never takes me back to
+   that popup; it just closes and I have to
+   start over"). A popup closed by navigation
+   (not by Close/Escape/backdrop/Back) leaves
+   a snapshot: layers, stage, word stack,
+   origin, scrolls. The road back - return
+   bar, panel Back, browser Back - restores
+   that same popup, same scroll, same stage.
+   Seed system itself stands; this is the
+   road home around it. */
+let seedPopupReturn = null;
+let seedPopupReturnFresh = false;
+let seedPopupRestoring = false;
+function captureSeedPopupReturn() {
+  if (seedPopupReturnFresh) return;
+  if (!seedPopupStack.length &&
+      !(els.panel &&
+        !els.panel.classList.contains("hidden") &&
+        els.panelBody &&
+        els.panelBody.dataset.panelOnlyOwn)) return;
+  const slot = document.querySelector(
+    "#seedPopup .seed-popup-slot");
+  seedPopupReturn = {
+    layers: seedPopupStack.map((st, i) => ({
+      label: st.label || "",
+      headClass: st.head ? st.head.className : "",
+      headText: st.head
+        ? st.head.textContent.trim()
+          .replace(/\s+/g, " ") : "",
+      slotScroll: i === seedPopupStack.length - 1
+        ? (slot ? slot.scrollTop : 0)
+        : (st.slotScrollTop || 0)
+    })),
+    stage: els.panelBody
+      ? els.panelBody.dataset.panelOnlyOwn : null,
+    stack: (typeof studyStack !== "undefined"
+      ? studyStack.slice() : []),
+    origin: (typeof studyOrigin !== "undefined" &&
+      studyOrigin) ? studyOrigin.slice() : null,
+    panelScroll: els.panelBody
+      ? els.panelBody.scrollTop : 0,
+    panelOpen: !!(els.panel &&
+      !els.panel.classList.contains("hidden"))
+  };
+  seedPopupReturnFresh = true;
+  seedPopupReturn.at = Date.now();
+}
+function findSeedHead(layer, scope) {
+  const norm = s => String(s || "").trim()
+    .replace(/\s+/g, " ")
+    .replace(/^[\u25cf\u25d0\u25b8\u25be\u2605\u25b2\u25bc\u25ce\s]+/, "")
+    .replace(/[\u25b8\u25be\s]+$/, "");
+  const wantText = norm(layer.headText);
+  const wantLabel = norm(layer.label);
+  const cands = [...(scope || document)
+    .querySelectorAll("button")]
+    .filter(el => el.getClientRects().length &&
+      !el.closest(".hidden"));
+  return cands.find(el =>
+      norm(el.textContent) === wantText) ||
+    cands.find(el =>
+      wantLabel && norm(el.textContent)
+        .startsWith(wantLabel)) ||
+    cands.find(el =>
+      wantText && norm(el.textContent)
+        .startsWith(wantText.slice(0, 40))) ||
+    null;
+}
+function restoreSeedPopupReturn(snap) {
+  snap = snap || seedPopupReturn;
+  if (!snap || seedPopupState) return false;
+  if (!snap.layers.length) {
+    /* Stage-only road back (lemma from Branch
+       with no popup open): land same stage. */
+    setTimeout(() => {
+      if (snap.panelOpen && els.panel &&
+          !els.panel.classList.contains("hidden") &&
+          snap.stage && els.panelBody &&
+          els.panelBody.dataset.panelOnlyOwn !==
+            snap.stage) {
+        const dock = document.querySelector(
+          '[data-jump="' +
+          (snap.stage === "fruit" ? "ask"
+            : snap.stage) + '"]');
+        if (dock) dock.click();
+      }
+      seedPopupReturn = null;
+      seedPopupReturnFresh = false;
+    }, 80);
+    return true;
+  }
+  let tries = 0;
+  const attempt = () => {
+    tries++;
+    if (seedPopupState) return;
+    /* Stage first, so the seed stands visible. */
+    if (snap.panelOpen && els.panel &&
+        !els.panel.classList.contains("hidden") &&
+        snap.stage && els.panelBody &&
+        els.panelBody.dataset.panelOnlyOwn !==
+          snap.stage) {
+      const key = snap.stage === "fruit"
+        ? "ask" : snap.stage;
+      const dock = document.querySelector(
+        '[data-jump="' + key + '"]');
+      if (dock) dock.click();
+      if (seedPopupState) {
+        const title = document.querySelector(
+          ".seed-popup-title");
+        if (title && title.textContent ===
+            snap.layers[0].label) {
+          seedPopupReturn = null;
+          seedPopupReturnFresh = false;
+          return;
+        }
+        closeSeedPopup(false);
+        seedPopupReturnFresh = true;
+      }
+    }
+    const head = findSeedHead(snap.layers[0]);
+    if (!head) {
+      if (tries < 4) setTimeout(attempt, 350);
+      return;
+    }
+    head.click();
+    setTimeout(() => {
+      const slot = document.querySelector(
+        "#seedPopup .seed-popup-slot");
+      if (!seedPopupState) {
+        if (tries < 4) setTimeout(attempt, 350);
+        return;
+      }
+      if (slot) slot.scrollTop =
+        snap.layers[0].slotScroll || 0;
+      if (snap.layers.length > 1) {
+        const inner = findSeedHead(
+          snap.layers[1],
+          document.getElementById("seedPopup"));
+        if (inner) {
+          inner.click();
+          setTimeout(() => {
+            const slot2 = document.querySelector(
+              "#seedPopup .seed-popup-slot");
+            if (slot2) slot2.scrollTop =
+              snap.layers[1].slotScroll || 0;
+          }, 250);
+        }
+      }
+      seedPopupReturn = null;
+      seedPopupReturnFresh = false;
+    }, 250);
+  };
+  seedPopupRestoring = true;
+  setTimeout(() => {
+    attempt();
+    setTimeout(() => { seedPopupRestoring = false; },
+      1600);
+  }, 60);
+  return true;
+}
 function openSeedPopup(head, body, label, onClose, opts) {
   opts = opts || {};
   let reusedSurfaceIds = null;
@@ -17741,6 +17903,17 @@ function openSeedPopup(head, body, label, onClose, opts) {
   slot.appendChild(body);
   slot.scrollTop = 0;
   overlay.classList.remove("hidden");
+  /* Smooth v828: a popup standing open means
+     the reader is somewhere new; the old
+     snapshot rests unless this open is the
+     restore itself (it clears on success). */
+  if (!seedPopupRestoring && seedPopupReturn &&
+      Date.now() - (seedPopupReturn.at || 0) < 120) {
+    seedPopupReturn = null;
+    seedPopupReturnFresh = false;
+  } else if (!seedPopupRestoring) {
+    seedPopupReturnFresh = false;
+  }
   paintSeedPopupHead();
   if (!reducedMotion() && typeof card.animate === "function") {
     card.animate([
@@ -17758,6 +17931,14 @@ function openSeedPopup(head, body, label, onClose, opts) {
 }
 function closeSeedPopup(refocus, fromBack) {
   if (!seedPopupState) return;
+  /* Smooth v828 seed return: navigation closes
+     (refocus false) snapshot the popup for the
+     road back; reader closes clear it. */
+  if (refocus === false) captureSeedPopupReturn();
+  else {
+    seedPopupReturn = null;
+    seedPopupReturnFresh = false;
+  }
   const st = seedPopupStack.pop();
   if (fromBack !== "keep") {
     markSurfaceClosed(seedSurfaceIds.pop(), !!fromBack);
@@ -17785,6 +17966,10 @@ function closeSeedPopup(refocus, fromBack) {
     paintSeedPopupHead();
   } else if (overlay) {
     overlay.classList.add("hidden");
+    /* Smooth v828: Fruit typing hid the verse
+       and dock; closing returns them whole. */
+    if (els.panel) els.panel.classList
+      .remove("panel-typing");
   }
   if (st.onClose) st.onClose();
   if (refocus !== false) {
@@ -18646,6 +18831,17 @@ let returnOriginKey = null;
 let returnIsUniversal = false;
 function setReturn(label, action, opts) {
   opts = opts || {};
+  /* Smooth v828 seed return: Back to [origin]
+     lands back in the popup the reader left,
+     same scroll and stage, not start-over. */
+  const snap = seedPopupReturn;
+  if (snap && action) {
+    const orig = action;
+    action = () => {
+      orig();
+      restoreSeedPopupReturn(snap);
+    };
+  }
   returnAction = action;
   returnOriginKey = opts.key || null;
   returnIsUniversal = !!opts.universal;
@@ -18683,6 +18879,8 @@ els.returnBtn.addEventListener("click", () => {
    the origin is forgotten, the verse is not. */
 if (els.returnDismiss) {
   els.returnDismiss.addEventListener("click", () => {
+    seedPopupReturn = null;
+    seedPopupReturnFresh = false;
     clearReturn();
     if (typeof crumbClear === "function") crumbClear();
   });
@@ -20983,6 +21181,10 @@ function buildSheetCapture() {
      note scrolls clear; blur brings them back. */
   area.addEventListener("focus", () => {
     els.panel.classList.add("panel-typing");
+    /* Smooth v828: inside the Fruit popup the
+       prompt and verse anchor stand above the
+       note; autofocus must not scroll them out. */
+    if (area.closest(".seed-popup-slot")) return;
     setTimeout(() => area.scrollIntoView(
       { block: "center", behavior: "smooth" }), 60);
   });
@@ -23043,8 +23245,11 @@ function openVersePill(v, numEl) {
     const list = document.createElement("div");
     list.className = "wbw-list";
     standaloneTokens(text).forEach(tok => {
-      const row = document.createElement("div");
+      const row = document.createElement("button");
+      row.type = "button";
       row.className = "wbw-row";
+      row.setAttribute("aria-label",
+        "Study the word " + tok + " from " + ref);
       const e = entryFor(tok, b);
       const en = document.createElement("strong");
       en.textContent = tok;
@@ -23066,6 +23271,15 @@ function openVersePill(v, numEl) {
         row.classList.add("wbw-untraced");
       }
       row.appendChild(detail);
+      row.addEventListener("click", () => {
+        closeAllSeedPopups(false);
+        if (e && e.id) openStudy(
+          { type: "entry", id: e.id }, [b, c, v],
+          () => showView("read"));
+        else openStudy(
+          { type: "word", word: tok, book: b },
+          [b, c, v], () => showView("read"));
+      });
       /* Phone Word-by-word two-up v825: short
          entries stand two across below 760px;
          long words/entries span the whole row so
@@ -27535,6 +27749,7 @@ function openStudy(node, origin, returnAction, mark) {
 }
 function branchStudy(node) {
   classroomNoteDive(); /* v134 */
+  captureSeedPopupReturn();
   closeSeedPopup(false); /* v121: nested branch closes popup first */
   sheetFreshDive = false; /* v102: trail keeps drawer state */
   /* v106: branching grows the seed you branched from,
@@ -27588,8 +27803,12 @@ function paintPanelControls() {
       sheetMark.chapter === chapter && studyStack.length)
     ? verseWordEls(sheetMark.v) : [];
   if (neighbourSignal && Date.now() - neighbourSignalAt > 30000) neighbourSignal = false; /* Panel v748: signal expires */
-  const show = neighbourSignal && !walk && words.length > 1 &&
-    sheetMark.occ >= 0 && sheetMark.occ < words.length; /* Panel v744 */
+  /* Smooth v828: quiet Prev/Next stand beside
+     Save whenever the verse has neighbours;
+     the neighbour signal still expands them
+     to Wrong word? naming (v731/v739/v744). */
+  const show = !walk && words.length > 1 &&
+    sheetMark.occ >= 0 && sheetMark.occ < words.length;
   /* v203: Listen stands as a pill inside the
      Plain sense box. It reads the pinned verse's
      chapter aloud from that verse, so it stands
@@ -27629,10 +27848,18 @@ function paintPanelControls() {
   const prevWordEl = prev.querySelector(".step-word");
   const nextWordEl = next.querySelector(".step-word");
   /* Panel v739: Wrong word? stands on the chip, not in a title. */
+  if (prev) prev.classList.toggle(
+    "step-signal", !!neighbourSignal);
+  if (next) next.classList.toggle(
+    "step-signal", !!neighbourSignal);
   if (prevWordEl) prevWordEl.textContent = prevOcc < 0
-    ? "Prev" : "Wrong word? " + words[prevOcc].textContent;
+    ? "Prev" : neighbourSignal
+      ? "Wrong word? " + words[prevOcc].textContent
+      : "Prev";
   if (nextWordEl) nextWordEl.textContent = nextOcc < 0
-    ? "Next" : "Wrong word? " + words[nextOcc].textContent;
+    ? "Next" : neighbourSignal
+      ? "Wrong word? " + words[nextOcc].textContent
+      : "Next";
   prev.title = "Wrong word? Step to the word before it";
   next.title = "Wrong word? Step to the word after it";
   prev.setAttribute("aria-label", prev.disabled
@@ -27715,8 +27942,8 @@ function buildStepButton(delta) {
   btn.id = delta < 0 ? "panelWordPrev" : "panelWordNext";
   btn.className = "btn secondary-action bridge-btn panel-step-btn hidden";
   btn.innerHTML = delta < 0
-    ? "\u2190 <span class=\"step-word\">Prev</span>"
-    : "<span class=\"step-word\">Next</span> \u2192";
+    ? "\u2039 <span class=\"step-word\">Prev</span>"
+    : "<span class=\"step-word\">Next</span> \u203a";
   btn.setAttribute("aria-label", delta < 0
     ? "Previous word in this verse"
     : "Next word in this verse");
@@ -27949,15 +28176,47 @@ function paintPanelVerse() {
   }
   const text = verseTextAt(ref[0], ref[1], ref[2]);
   els.panelVerse.innerHTML = "";
-  els.panelVerse.classList.remove("verse-clamped", "verse-open");
+  els.panelVerse.classList.remove("verse-clamped", "verse-open", "verse-expanded");
   /* Panel chrome slim v115: ref and the More/Less
      toggle share one quiet head row. */
   const head = document.createElement("div");
   head.className = "panel-verse-head";
   const label = document.createElement("span");
   label.className = "panel-verse-ref";
-  label.textContent = "\u25ce On your radar \u00b7 " + refText(ref);
+  const radarPart = document.createElement("span");
+  radarPart.className = "panel-verse-radar-part";
+  radarPart.textContent = "\u25ce On your radar \u00b7 ";
+  label.append(radarPart,
+    document.createTextNode(refText(ref)));
   head.appendChild(label);
+  /* Smooth v828: one-line verse form (Root/
+     Branch) names the tapped word beside the
+     reference; Verse opens it whole in place. */
+  if (sheetMark && sheetMark.word) {
+    const wchip = document.createElement("span");
+    wchip.className = "panel-verse-word-chip";
+    wchip.textContent = "\u00b7 \u201c" + sheetMark.word + "\u201d";
+    head.appendChild(wchip);
+  }
+  const verseToggle = document.createElement("button");
+  verseToggle.type = "button";
+  verseToggle.className = "panel-verse-oneline-toggle";
+  verseToggle.textContent = "Verse \u25b8";
+  verseToggle.setAttribute("aria-expanded", "false");
+  verseToggle.setAttribute("aria-label",
+    "Show the whole verse, " + refText(ref));
+  verseToggle.addEventListener("click", () => {
+    const open = els.panelVerse.classList
+      .toggle("verse-expanded");
+    verseToggle.textContent = open
+      ? "Verse \u25be" : "Verse \u25b8";
+    verseToggle.setAttribute("aria-expanded",
+      String(open));
+    verseToggle.setAttribute("aria-label", open
+      ? "Rest the verse at one line"
+      : "Show the whole verse, " + refText(ref));
+  });
+  head.appendChild(verseToggle);
   /* Engagement v332: recall road in the pinned
      verse head; rests in walks, steps stay exact. */
   if (!walk) {
@@ -28327,6 +28586,15 @@ function finishSheetClose() {
   document.body.classList.remove("sheet-open");
 }
 function closePanel(clearToOrigin, dragY, exactReturn) {
+  /* Smooth v828 seed return: a Study popup
+     (Saved Words Garden) that opened this
+     panel gets its place back on close -
+     same popup, not garden closed/lost. */
+  const gardenSnap = (typeof seedPopupReturn !==
+      "undefined" && seedPopupReturn &&
+      seedPopupReturn.layers.length &&
+      !seedPopupReturn.panelOpen)
+    ? seedPopupReturn : null;
   panelClosedAt = Date.now(); neighbourSignal = false; neighbourSignalAt = 0; /* Panel v748: reset on close; rapid reopen re-signals in showPanel */
   /* Panel v674: capture the marked word and whether
      focus stood inside BEFORE clearSheetMarkPaint
@@ -28382,6 +28650,7 @@ function closePanel(clearToOrigin, dragY, exactReturn) {
       }
     }
     panelHistoryDepth = 0;
+    if (gardenSnap) restoreSeedPopupReturn(gardenSnap);
     return;
   }
   if (clearToOrigin && origin) {
@@ -28433,6 +28702,7 @@ function closePanel(clearToOrigin, dragY, exactReturn) {
   if (typeof listenResumeAfter === "function") {
     listenResumeAfter("dive");
   }
+  if (gardenSnap) restoreSeedPopupReturn(gardenSnap);
 }
 /* Focused deep dive v64: CLEAR lives in the Trail (N)
    menu (renderTrail) beside the origin pill — one calm
@@ -28449,7 +28719,15 @@ els.panelBackdrop.addEventListener("click", () => closeSheetKeepPlace());
 $("panelBack").addEventListener("click", () => {
   if (studyStack.length > 1) {
     studyStack.pop();
-    crossfadePanelBody(() => renderPanel());
+    /* Smooth v828 seed return: Back to the
+       word branched from reopens its popup. */
+    const snap = seedPopupReturn;
+    crossfadePanelBody(() => {
+      renderPanel();
+      if (snap && snap.stack &&
+          studyStack.length === snap.stack.length)
+        restoreSeedPopupReturn(snap);
+    });
   } else closePanel(true, null, true);
 });
 /* Smooth deep dive v85: real swipe-down dismiss from
@@ -28620,9 +28898,11 @@ function renderTrail() {
   /* Panel v793: persistent breadcrumb - verse, word, Level. */
   const crumb = document.getElementById("panelCrumb");
   if (crumb && studyStack.length) {
-    const lvl = { kid: "Kid", light: "Guided", expand: "Expand", heavy: "Reference" }[diveMode] || "Guided";
+    /* Smooth v828: stage word, not Level - the
+       Level stands in Settings and the dock. */
+    const stage0 = diveMode === "kid" ? "Know it" : "Word";
     crumb.textContent = refText(studyOrigin) + " \u00b7 " +
-      nodeLabel(studyStack[studyStack.length - 1]) + " \u00b7 " + lvl;
+      nodeLabel(studyStack[studyStack.length - 1]) + " \u00b7 " + stage0;
     crumb.setAttribute("aria-label", "You are at " + crumb.textContent +
       ". Back returns to the exact prior step or verse.");
   }
@@ -28753,6 +29033,18 @@ let currentJumpBar = null;
 let flowTargets = {};
 function jumpToPanelTarget(target) {
   if (!target || !els.panelBody) return;
+  /* Smooth v828: in the stage panel a stage
+     change lands at the stage top, always.
+     The old jump scrolled to the drawer row
+     after showOnly had landed at top, so Root
+     opened mid-scroll (Expand 353, Reference
+     916 phone-measured) past its own heading.
+     Back/Close exact restore stands apart. */
+  if (els.panel && els.panel.classList
+      .contains("simple-panel")) {
+    els.panelBody.scrollTop = 0;
+    return;
+  }
   /* Panel v809: boxes dock outside the body,
      so no bar height to clear - land at top. */
   els.panelBody.scrollTop =
@@ -28784,6 +29076,27 @@ function paintFlowCurrent(key) {
       if (w) w.textContent = info[0];
       if (l) l.textContent = info[1];
       sticky.dataset.step = key;
+    }
+  }
+  /* Smooth v828: breadcrumb names the stage,
+     same words everywhere - position seen,
+     not remembered. */
+  const crumb = document.getElementById("panelCrumb");
+  if (crumb && studyStack.length) {
+    const stageName = diveMode === "kid"
+      ? { seed: "Know it", first: "Find first",
+          ask: "Live it", fruit: "Live it" }[key]
+      : { seed: "Word", root: "Root",
+          branch: "Branch", ask: "Fruit",
+          fruit: "Fruit", first: "First" }[key];
+    if (stageName) {
+      crumb.textContent = refText(studyOrigin) +
+        " \u00b7 " +
+        nodeLabel(studyStack[studyStack.length - 1]) +
+        " \u00b7 " + stageName;
+      crumb.setAttribute("aria-label",
+        "You are at " + crumb.textContent +
+        ". Back returns to the exact prior step or verse.");
     }
   }
   bar.querySelectorAll(".flow-node").forEach(n => {
@@ -29451,10 +29764,11 @@ function applySimplePanel(node) {
     teacherLine.className = "simple-teacher";
     const line = document.createElement("p");
     line.className = "simple-teacher-line";
+    /* Smooth v828: one quiet line; the fold
+       carries the rest. Plain sense stays the
+       biggest thing on Word. */
     line.textContent = "Teacher: start with Root. " +
-      "Wonder what the original word carries? " +
-      "Expand opens that road. Radar guidance, " +
-      "not Scripture and not a source.";
+      "Radar guidance, not Scripture.";
     const foldBtn = document.createElement("button");
     foldBtn.type = "button";
     foldBtn.className = "btn simple-teacher-btn";
@@ -29532,8 +29846,68 @@ function applySimplePanel(node) {
       moreFold.classList.toggle("hidden", k !== "seed");
     body.querySelectorAll(".discover-tip").forEach(el =>
       el.classList.toggle("hidden", k !== "seed"));
+    /* Smooth v828: Guided Open-all stands on
+       Word only; locked seeds in Root/Branch/
+       Fruit keep their Waiting line and road.
+       The Expand offer rests off Word too, so
+       Fruit arrival is the note, not an offer. */
+    body.querySelectorAll(".guided-one-road-open, " +
+        ".classroom-heavy-offer").forEach(el =>
+      el.classList.toggle("hidden", k !== "seed"));
+    /* Smooth v828: verse card rests one line in
+       Root/Branch (reference + tapped word, tap
+       Verse to open whole); Word and Fruit keep
+       it whole. Typing state never sticks past
+       a stage change - the verse returns. */
+    if (els.panelVerse) {
+      const oneLine = k === "root" || k === "branch";
+      els.panelVerse.classList.toggle(
+        "verse-one-line", oneLine);
+      els.panelVerse.classList
+        .remove("verse-expanded");
+    }
+    if (els.panel) els.panel.classList
+      .remove("panel-typing");
     body.scrollTop = 0;
   };
+  /* Smooth v828 (V4): traced-status shape
+     line - solid traced, dashed aligned,
+     dotted untraced; own status marked with
+     shape + words, never color alone. */
+  if (!glance.querySelector(".trace-status-line")) {
+    const status = document.createElement("p");
+    status.className = "trace-status-line";
+    const own = untraced ? "untraced" : "traced";
+    const parts = [
+      ["traced", "\u2501 traced"],
+      ["aligned", "\u254c aligned"],
+      ["untraced", "\u2026 not yet traced"]];
+    parts.forEach(([key, label], i) => {
+      if (i) status.appendChild(
+        document.createTextNode(" \u00b7 "));
+      const s = document.createElement("span");
+      s.className = "trace-status trace-status-" + key +
+        (key === own ? " trace-status-own" : "");
+      s.textContent = (key === own ? "\u25c6 " : "") + label;
+      if (key === own) s.setAttribute(
+        "aria-current", "true");
+      status.appendChild(s);
+    });
+    const note = document.createElement("span");
+    note.className = "trace-status-note";
+    note.textContent = untraced
+      ? " \u2014 we will not guess a root."
+      : " \u2014 this word\u2019s root is traced.";
+    status.appendChild(note);
+    status.setAttribute("aria-label",
+      "Word status: " + (untraced
+        ? "not yet traced; we will not guess a root."
+        : "traced to its original word.") +
+      " Solid line means traced, dashed aligned, dotted not yet traced.");
+    const plainEl = glance.querySelector(".plain-sense, .meaning");
+    if (plainEl) plainEl.after(status);
+    else glance.appendChild(status);
+  }
   const doors = document.createElement("div");
   doors.className = "simple-doors";
   doors.setAttribute("role", "group");
@@ -29549,9 +29923,15 @@ function applySimplePanel(node) {
      own road in Guided first dives. */
   if (!hints.discover && !firstChapterActive() &&
       (classroom.dives || 0) >= 2) {
-    const tips = [
-      ["branch", "When you are ready: Branch holds cross-references and commentary for this word."],
-      ["root", "When you are ready: Root holds the original word, its structure, and the dated word books, labeled."],
+    /* Smooth v828: untraced tip names the
+       alignment/supplied road, never promises
+       an original word it does not have. */
+    const tips = untraced ? [
+      ["root", "When you are ready: Root names why this word is not yet traced, and the alignment road."],
+      ["branch", "When you are ready: verse Connections (tap a verse number) maps topics, doctrines, and your notes."]
+    ] : [
+      ["branch", "When you are ready: Branch holds cross-references and commentary."],
+      ["root", "When you are ready: Root holds the original word and the dated word books, labeled."],
       ["branch", "When you are ready: verse Connections (tap a verse number) maps topics, doctrines, and your notes."]
     ];
     const tip = tips[(classroom.dives || 0) % tips.length];
@@ -30236,6 +30616,34 @@ saveStatus.textContent = "Saved \u2713"; /* Panel v745 */
                          : "Add note — Fruit",
       { freshClosed: true, popup: true,
         explainerKey: "question" });
+    /* Smooth v828 (V6): exact verse anchor
+       above the note - arrival, not a lobby.
+       Word marked, labeled, BSB exact. */
+    const anchorRef = panelVerseRef();
+    if (anchorRef) {
+      const anchor = document.createElement("p");
+      anchor.className = "fruit-verse-anchor";
+      const aHead = document.createElement("strong");
+      aHead.textContent = refText(anchorRef) +
+        " \u00b7 BSB exact: ";
+      anchor.appendChild(aHead);
+      const aText = verseTextAt(
+        anchorRef[0], anchorRef[1], anchorRef[2]);
+      if (aText) {
+        aText.split(/(\s+)/).forEach(part => {
+          if (sheetMark && part === sheetMark.word) {
+            const mk = document.createElement("mark");
+            mk.className = "fruit-anchor-word";
+            mk.textContent = part;
+            anchor.appendChild(mk);
+          } else {
+            anchor.appendChild(
+              document.createTextNode(part));
+          }
+        });
+      }
+      fruit.body.appendChild(anchor);
+    }
     fruit.body.appendChild(buildOneGoodQuestion(node));
     /* Seamless journal v55: quiet Note line —
        capture without leaving the sheet or verse. */
@@ -30370,7 +30778,13 @@ saveStatus.textContent = "Saved \u2713"; /* Panel v745 */
   /* Seed garden v106: quiet growth line under the path */
   const seedLine = buildSeedLine(node);
   if (seedLine) {
-    if (jumpBar) jumpBar.after(seedLine);
+    /* Smooth v828 Kid: meaning first, seed
+       line after the glance, story seed stands. */
+    const kidGlance = diveMode === "kid"
+      ? els.panelBody.querySelector(".word-glance")
+      : null;
+    if (kidGlance) kidGlance.after(seedLine);
+    else if (jumpBar) jumpBar.after(seedLine);
     else els.panelBody.prepend(seedLine);
   }
   /* Starter unlock v135: Heavy offer stands under
@@ -30491,6 +30905,7 @@ function markFormInPreview(parent, text, forms) {
 }
 function refJump(r) {
   dismissHint("dive"); /* branching to a verse retires the tip */
+  captureSeedPopupReturn();
   closeSeedPopup(false);
   if (walk && walk.mode === "kid" && walk.step === 2) walk.step = 3;
   const stack = studyStack.slice(), origin = studyOrigin, sra = studyReturnAction;
@@ -31468,12 +31883,14 @@ const PANEL_EXPLAINERS = {
       "is Radar editorial guidance in modern terms, " +
       "labeled as such; traced-only words carry none. " +
       "The exact dictionary wording waits in " +
-      "Root (Original word — Root & word books (lexicon)), labeled with its year.",
+      "Root (Original word — Root & word books (lexicon)), labeled with its year. " +
+      "Plain sense is Radar\u2019s own plain wording, written for this app \u2014 not Scripture, and not yet reviewed by an outside Hebrew/Greek scholar.",
     heavy: "Plain sense: original summary wording, " +
       "1-2 sentences, generated from the Strong's " +
       "meaning at its core and checked against it. The dictionary wording " +
       "itself, senses, and dictionaries stand labeled " +
-      "in Root (Original word — Root & word books (lexicon))."
+      "in Root (Original word — Root & word books (lexicon)). " +
+      "Plain sense is Radar\u2019s own plain wording, written for this app \u2014 not Scripture, and not yet reviewed by an outside Hebrew/Greek scholar."
   },
   first: {
     kid: "The star pill beside Listen shows the " +
@@ -31520,7 +31937,7 @@ const PANEL_EXPLAINERS = {
   },
   threads: {
     kid: "Other verses where this word travels.",
-    light: "Related verses — Branch · Scripture Threads: where this word " +
+    light: "Related verses · Scripture Threads: where this word " +
       "travels, in order — See it in the Bible, " +
       "Thread forward where it goes next, Echoes & " +
       "related words, the OT \u2194 NT link, and " +
@@ -31532,7 +31949,7 @@ const PANEL_EXPLAINERS = {
       "Patterns are echoes to trace, never " +
       "fulfillment claims. Tap a verse to peek; " +
       "Open in Read travels there.",
-    heavy: "Related verses — Branch · Scripture Threads in Reference, in order: " +
+    heavy: "Related verses · Scripture Threads in Reference, in order: " +
       "See it in the Bible, Thread forward, Echoes & " +
       "related words, OT \u2194 NT Greek Old Testament " +
       "(Septuagint) links, Treasury, JFB full " +
@@ -33655,9 +34072,11 @@ function appendMeaningBlock(parent, opts) {
   /* Evidence v709: Plain sense author/review status at point of use */
   const plainStatus = document.createElement("p");
   plainStatus.className = "plain-status note";
+  /* Smooth v828: one quiet line; full note
+     stands in the Plain sense ? explainer. */
   plainStatus.textContent = opts.kid
     ? "Radar wrote these plain words. A grown-up Bible-language checker has not checked them yet."
-    : "Plain sense is Radar\u2019s own plain wording, written for this app \u2014 not Scripture, and not yet reviewed by an outside Hebrew/Greek scholar.";
+    : "Radar\u2019s plain words \u2014 not Scripture. The ? has the full note.";
   (opts.glanceHost || parent).appendChild(plainStatus);
   /* Reader Mode v431: Plain sense only — the
      label and the plain words stand alone. */
@@ -37312,8 +37731,20 @@ function appendSenses(parent, numbers, opts) {
           list.className = "sense-spectrum-list";
           const peekHost = document.createElement("div");
           peekHost.className = "sense-spectrum-peek";
+          const maxCount = Math.max(
+            ...rows.map(r => r.count), 1);
           rows.forEach(r => {
             const li = document.createElement("li");
+            /* Smooth v828 (V3): bar sized by
+               occurrence count, count labeled,
+               source named in the note above;
+               BSB rendering never implied. */
+            const bar = document.createElement("span");
+            bar.className = "sense-spectrum-bar";
+            bar.setAttribute("aria-hidden", "true");
+            bar.style.width = Math.max(6,
+              Math.round(r.count / maxCount * 100)) + "%";
+            li.appendChild(bar);
             const b = document.createElement("button");
             b.type = "button";
             b.className = "chip sense-spectrum-ref";
@@ -37343,17 +37774,12 @@ function appendSenses(parent, numbers, opts) {
         const row = document.createElement("div");
         row.className = "strongs-row";
         data.x.forEach(([hnum, heb]) => {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "btn strongs-chip";
-          b.textContent = heb + " · " + hnum + " — see every verse";
-          b.setAttribute("aria-label",
-            "See every verse tagged " + hnum + " in STEPBible word matching");
-          b.addEventListener("click", () => openLemma(hnum, {
-            returnLabel: opts.sensesReturnLabel || opts.returnLabel,
-            returnAction: opts.sensesReturnAction || opts.returnAction
-          }));
-          row.appendChild(b);
+          lemmaSeedPill(row, hnum,
+            heb + " \u00b7 " + hnum + " \u2014 see every verse",
+            { bridgeLabel: "Septuagint bridge: in the " +
+              "Greek Old Testament this word renders " +
+              heb + " (" + hnum + "). Every verse " +
+              "tagged " + hnum + " in STEPBible word matching." });
         });
         body.appendChild(row);
       } else if (!opts.hideLxx && !hebrew && !Array.isArray(data) && data.l && data.l.length) {
@@ -38511,8 +38937,9 @@ function connectionsForVerse(ref, text) {
         "Henry (1706–1721) stand in Branch " +
         "(Expand & Reference) — labeled commentary, " +
         "never Scripture.",
-      () => openStudy({ type: "entry", id: firstWord.id },
-        ref.slice(), () => showView("read"))));
+      () => { closeAllSeedPopups(false);
+        openStudy({ type: "entry", id: firstWord.id },
+        ref.slice(), () => showView("read")); }));
   }
   if (firstWord && diveMode !== "kid") {
     edges.push(connEdge(source,
@@ -39704,7 +40131,8 @@ function renderEntry(e) {
     return;
   }
   const thread = makeDrawer(els.panelBody, "threads",
-    "Related verses — Branch · Scripture Threads",
+    /* Smooth v828: dock already says Branch. */
+    "Related verses · Scripture Threads",
     ["every-verse", "thread"], "threads");
   const branchSlot = cls => {
     const d = document.createElement("div");
@@ -39727,6 +40155,77 @@ function renderEntry(e) {
     return h;
   };
   branchHead("Follow the word");
+  /* Smooth v828 (V2): where this word appears
+     - OT/NT bars from the lemma index counts,
+     current book shape-marked. Counts only,
+     never importance or theology. */
+  const spreadSlot = branchSlot("branch-spread-slot");
+  const spreadNums = parseStrongsNumbers(e.strongs || "");
+  if (spreadNums.length && !walk) {
+    ensureLemma(spreadNums[0]).then(lem => {
+      if (!lem || !lem.v || !spreadSlot.isConnected)
+        return;
+      const perBook = new Map();
+      let ot = 0, nt = 0;
+      lem.v.split(" ").forEach(part => {
+        const ref = part.split(":")[0]
+          .split(".").map(Number);
+        if (ref.length !== 3 ||
+            !BOOKMETA[ref[0]]) return;
+        perBook.set(ref[0],
+          (perBook.get(ref[0]) || 0) + 1);
+        if (BOOKMETA[ref[0]].testament === "NT")
+          nt++; else ot++;
+      });
+      if (!ot && !nt) return;
+      const box = document.createElement("div");
+      box.className = "branch-spread";
+      const head = document.createElement("p");
+      head.className = "branch-spread-head";
+      head.textContent = "Where this word appears";
+      box.appendChild(head);
+      const max = Math.max(ot, nt, 1);
+      [["Old Testament", ot], ["New Testament", nt]]
+        .forEach(([label, count]) => {
+          const row = document.createElement("div");
+          row.className = "branch-spread-row";
+          const lab = document.createElement("span");
+          lab.className = "branch-spread-label";
+          lab.textContent = label + " \u00b7 " +
+            count.toLocaleString("en-US");
+          const track = document.createElement("span");
+          track.className = "branch-spread-track";
+          track.setAttribute("aria-hidden", "true");
+          const fill = document.createElement("span");
+          fill.className = "branch-spread-fill";
+          fill.style.width = Math.max(count ? 4 : 0,
+            Math.round(count / max * 100)) + "%";
+          track.appendChild(fill);
+          row.append(lab, track);
+          box.appendChild(row);
+        });
+      const cur = studyOrigin
+        ? perBook.get(studyOrigin[0]) || 0 : 0;
+      const note = document.createElement("p");
+      note.className = "note branch-spread-note";
+      note.textContent = (studyOrigin
+        ? "\u25c6 " + BOOKMETA[studyOrigin[0]].name +
+          " \u00b7 " + cur.toLocaleString("en-US") +
+          " \u2014 you are here. " : "") +
+        "Counts from STEPBible word matching " +
+        "(lemma index). Counts only \u2014 not " +
+        "importance, not theology.";
+      box.appendChild(note);
+      box.setAttribute("aria-label",
+        "Where this word appears: Old Testament " +
+        ot + ", New Testament " + nt +
+        (studyOrigin ? ", " +
+          BOOKMETA[studyOrigin[0]].name + " " + cur +
+          ", you are here" : "") +
+        ". Counts only.");
+      spreadSlot.appendChild(box);
+    }).catch(() => { /* no strip guessed */ });
+  }
   const seeSlot = branchSlot("branch-see-slot");
   const fwdSlot = branchSlot("branch-forward-slot");
   const topicSlot = branchSlot("branch-topics-slot");
@@ -40160,18 +40659,8 @@ function appendVerseMatch(parent, word) {
     const rowEl = document.createElement("div");
     rowEl.className = "ref-list";
     const stack = studyStack.slice(), sra = studyReturnAction;
-    rowEl.appendChild(chipButton(
-      num + " — see every verse",
-      "See every verse tagged " + num +
-        " in STEPBible's word matching",
-      () => openLemma(num, {
-        hint: { orig },
-        returnLabel: "study tree",
-        returnAction: () => {
-          studyStack = stack; studyOrigin = origin;
-          studyReturnAction = sra; showPanel();
-        }
-      }), "chip untraced-dig-chip"));
+    lemmaSeedPill(rowEl, num,
+      num + " \u2014 see every verse");
     pill.body.append(body, note, rowEl);
   }).catch(() => {
     if (!slot.isConnected) return;
@@ -41564,19 +42053,117 @@ function parseStrongsNumbers(text) {
 }
 /* A big tappable chip for each Strong's number named.
    hint: {orig, meaning, label} from the dive that named it. */
+
+/* Smooth v828 (Joshua phone: Septuagint bridge
+   seeds had no popup): every "see every verse"
+   seed opens its own capped popup - counts,
+   labeled source, verse seeds inside; Close
+   returns exact place, verse tap returns to
+   this popup. */
+function lemmaSeedPill(parent, num, label, opts) {
+  opts = opts || {};
+  const pill = seedPill(parent, "lemma-" + num,
+    "\u25cf", label, { popup: true, freshClosed: true });
+  const body = pill.body;
+  const note = document.createElement("p");
+  note.className = "note";
+  note.textContent = (opts.bridgeLabel ||
+    "Every verse tagged " + num +
+    " in STEPBible word matching.") +
+    " Counts only \u2014 not importance, not theology.";
+  const list = document.createElement("div");
+  list.className = "lemma-popup-list";
+  const loading = document.createElement("p");
+  loading.className = "note";
+  loading.textContent = "Loading every verse tagged " +
+    num + "\u2026";
+  body.append(note, loading, list);
+  ensureLemma(num).then(entry => {
+    loading.remove();
+    if (!entry || !entry.v) {
+      const p = document.createElement("p");
+      p.className = "note";
+      p.textContent = "No verses are tagged " + num +
+        " in STEPBible word matching \u2014 nothing guessed.";
+      list.appendChild(p); return;
+    }
+    const occ = entry.v.split(" ").map(s => {
+      const parts = s.split(":");
+      const r = parts[0].split(".").map(Number);
+      return { ref: r, gloss: entry.g[
+        parts[1] ? Number(parts[1]) : 0] };
+    });
+    const verses = [], byRef = {};
+    occ.forEach(o => {
+      const k = o.ref.join(".");
+      if (!byRef[k]) {
+        byRef[k] = { ref: o.ref, glosses: [], occ: 0 };
+        verses.push(byRef[k]);
+      }
+      byRef[k].occ++;
+      if (!byRef[k].glosses.includes(o.gloss))
+        byRef[k].glosses.push(o.gloss);
+    });
+    const counts = document.createElement("p");
+    counts.className = "lemma-counts";
+    counts.textContent = verses.length.toLocaleString("en-US") +
+      (verses.length === 1 ? " verse" : " verses") +
+      " \u00b7 " + occ.length.toLocaleString("en-US") +
+      (occ.length === 1 ? " occurrence" : " occurrences") +
+      " tagged " + num + " (STEPBible " +
+      (num[0] === "H" ? "TAHOT" : "TAGNT") + ").";
+    list.appendChild(counts);
+    let shown = 0;
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "btn secondary-action";
+    const renderChunk = () => {
+      verses.slice(shown, shown + 40).forEach((v, i) => {
+        const row = document.createElement("div");
+        row.className = "lemma-verse";
+        const head = document.createElement("button");
+        head.type = "button";
+        head.className = "chip lemma-ref";
+        const first = shown + i === 0;
+        head.textContent = (first ? "\u2605 " : "") +
+          refText(v.ref) +
+          (first ? " \u2014 first mention" : "");
+        head.setAttribute("aria-label",
+          "Read " + refText(v.ref) + " in the reader");
+        head.addEventListener("click", () =>
+          refJump(v.ref));
+        const gloss = document.createElement("p");
+        gloss.className = "lemma-gloss";
+        gloss.textContent = "Gloss: " +
+          v.glosses.join(" \u00b7 ") +
+          (v.occ > 1 ? " (" + v.occ +
+            " times in this verse)" : "");
+        row.append(head, gloss);
+        list.appendChild(row);
+      });
+      shown = Math.min(shown + 40, verses.length);
+      more.remove();
+      if (shown < verses.length) {
+        more.textContent = "Show more verses \u2014 " +
+          shown.toLocaleString("en-US") + " of " +
+          verses.length.toLocaleString("en-US") + " shown";
+        list.appendChild(more);
+      }
+    };
+    more.addEventListener("click", renderChunk);
+    renderChunk();
+  }).catch(() => {
+    loading.textContent = "Could not load the verse " +
+      "list for " + num + " \u2014 check the connection.";
+  });
+  return pill;
+}
 function strongsChips(numbers, hint, returnLabel, returnAction) {
   const row = document.createElement("div");
   row.className = "strongs-row";
   numbers.forEach(num => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "btn strongs-chip";
-    b.textContent = num + " — see every verse";
-    b.setAttribute("aria-label",
-      "See every verse tagged " + num + " in STEPBible's word matching");
-    b.addEventListener("click", () =>
-      openLemma(num, { hint, returnLabel, returnAction }));
-    row.appendChild(b);
+    lemmaSeedPill(row, num,
+      num + " \u2014 see every verse");
   });
   return row;
 }
@@ -41589,27 +42176,17 @@ function seeAllPills(numbers, hint, returnLabel, returnAction) {
   const row = document.createElement("div");
   row.className = "strongs-row see-all-row";
   numbers.forEach(num => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "btn strongs-chip see-all-pill";
-    b.textContent = num + " — see every verse";
-    b.setAttribute("aria-label",
-      "See every verse tagged " + num + " in STEPBible's word matching");
-    b.addEventListener("click", () => {
-      openLemma(num, { hint, returnLabel, returnAction });
-      paintWalkCoach();
-    });
-    row.appendChild(b);
+    const pill = lemmaSeedPill(row, num,
+      num + " \u2014 see every verse");
+    const head = pill.head;
     ensureLemma(num).then(entry => {
       if (!entry || !entry.v) return;
       const verses = new Set(entry.v.split(" ")
         .map(part => part.split(":")[0])).size;
-      b.textContent = num + " — see all " +
+      const label = head.querySelector(".seed-pill-label");
+      if (label) label.textContent = num + " \u2014 see all " +
         verses.toLocaleString("en-US") +
         (verses === 1 ? " verse" : " verses");
-      b.setAttribute("aria-label", "See all " +
-        verses.toLocaleString("en-US") + " verses tagged " + num +
-        " in STEPBible's word matching");
     }).catch(() => { /* pill keeps its honest words */ });
   });
   return row;
@@ -41635,6 +42212,7 @@ function lemmaEntryHint(num, hint) {
 }
 let lemmaState = null; /* {num, returnLabel, returnAction} */
 function openLemma(num, opts) {
+  captureSeedPopupReturn();
   closeSeedPopup(false); /* v121: nested branch closes popup first */
   opts = opts || {};
   if (diveMode === "kid") {
@@ -49540,7 +50118,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v827";
+const OFFLINE_CACHE = "radar-reference-completion-v828";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -51559,6 +52137,28 @@ window.addEventListener("popstate", event => {
     closeSeedPopup();
     restoreEntry();
     return;
+  }
+  /* Smooth v828 seed return: browser Back at a
+     place a popup seed took the reader runs
+     the same road back - return bar first,
+     then panel Back to the branched word -
+     landing in that popup, not start-over. */
+  if (typeof seedPopupReturn !== "undefined" &&
+      seedPopupReturn) {
+    if (returnAction) {
+      els.returnBtn.click();
+      restoreEntry();
+      return;
+    }
+    if (seedPopupReturn.stack &&
+        studyStack.length >
+          seedPopupReturn.stack.length &&
+        els.panel &&
+        !els.panel.classList.contains("hidden")) {
+      $("panelBack").click();
+      restoreEntry();
+      return;
+    }
   }
   if (!els.pickerPanel.classList.contains("hidden")) {
     closePicker();
