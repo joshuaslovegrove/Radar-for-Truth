@@ -1,8 +1,9 @@
-/* Navigation v797 (Joshua Dec 29 2026, navigation concern): Study duplicate jump row removed - doors are the one entrance. APK 1.0.36/v802. Cache v797. */
-/* Navigation v798 (Joshua Dec 29 2026, navigation concern): Guide duplicate Mission door removed - one Mission entrance. APK 1.0.36/v802. Cache v798. */
-/* Navigation v799 (Joshua Dec 29 2026, navigation concern): one road back - Back to everywhere, Return retired. APK 1.0.36/v802. Cache v799. */
-/* Navigation v800 (Joshua Dec 29 2026, navigation concern): same words - Save to Journal everywhere, Save and note retired. APK 1.0.36/v802. Cache v800. */
-/* Navigation v801 (Joshua Dec 29 2026, navigation concern): place roads use tab words - Tap a word in Read, Write in Journal. APK 1.0.36/v802. Cache v801. */
+/* Settings v803 (Joshua Dec 29 2026): build paragraph behind a Build button - Settings opens clean, tap Build for change and version info. APK 1.0.37/v803. Cache v803. */
+/* Navigation v797 (Joshua Dec 29 2026, navigation concern): Study duplicate jump row removed - doors are the one entrance. APK 1.0.37/v803. Cache v797. */
+/* Navigation v798 (Joshua Dec 29 2026, navigation concern): Guide duplicate Mission door removed - one Mission entrance. APK 1.0.37/v803. Cache v798. */
+/* Navigation v799 (Joshua Dec 29 2026, navigation concern): one road back - Back to everywhere, Return retired. APK 1.0.37/v803. Cache v799. */
+/* Navigation v800 (Joshua Dec 29 2026, navigation concern): same words - Save to Journal everywhere, Save and note retired. APK 1.0.37/v803. Cache v800. */
+/* Navigation v801 (Joshua Dec 29 2026, navigation concern): place roads use tab words - Tap a word in Read, Write in Journal. APK 1.0.37/v803. Cache v801. */
 /* Navigation v802 (Joshua Dec 29 2026, navigation concern): navigation audit pinned in verify - doors, back words, save words counted. APK 1.0.36/v802. Cache v802. */
 /* Panel v788 (Joshua Dec 29 2026, fresh three, ChatGPT top 3 job 1): panel budget counts every visible control instance, duplicates included - what the reader sees is what counts. APK 1.0.35/v796. Cache v788. */
 /* Panel v789 (Joshua Dec 29 2026, fresh three, ChatGPT top 3 job 2): door destinations plain action first - see the original word, see related verses, live it and save a note; metaphor second. APK 1.0.35/v796. Cache v789. */
@@ -5200,9 +5201,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 802;
-const ANDROID_RELEASE = "1.0.36"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 802;
+const RADAR_BUILD = 803;
+const ANDROID_RELEASE = "1.0.37"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 803;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -5214,6 +5215,19 @@ function copyBuildNote() {
     : "This copy: Web v" + RADAR_BUILD + ". Android " + ANDROID_RELEASE + " carries Web v" + ANDROID_WEB_BUILD + " \u2014 the same build, no skew. Scripture and your place are unaffected.";
 }
 if (settingsBuildNoteEl) settingsBuildNoteEl.textContent = copyBuildNote();
+/* Settings v803: Build button opens the build paragraph. */
+function setSettingsBuildInfo(open) {
+  const btn = document.getElementById("settingsBuildBtn");
+  const info = document.getElementById("settingsBuildInfo");
+  if (!btn || !info) return;
+  info.classList.toggle("hidden", !open);
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
+}
+const settingsBuildBtnEl = document.getElementById("settingsBuildBtn");
+if (settingsBuildBtnEl) settingsBuildBtnEl.addEventListener("click", () => {
+  const info = document.getElementById("settingsBuildInfo");
+  setSettingsBuildInfo(!!info && info.classList.contains("hidden"));
+});
 /* Guide v776: build note one home - Settings only. */
 try {
   document.querySelectorAll(".aa-version")
@@ -13567,7 +13581,7 @@ if (els.themeToggle) els.themeToggle.addEventListener("click", () => {
    Text size, Bold text, Level, Easy reading, Prose reading - so updates
    stop moving muscle memory; verify pins the order. One-line change note
    shows only when this copy is newer than the last one seen here. */
-const CHANGE_NOTE = "New in this copy: fewer doors, one Back road, same words everywhere."; /* Navigation v802 */ /* Settings v775: one combined status line */
+const CHANGE_NOTE = "New in this copy: build details behind the Build button."; /* Settings v803 */ /* Settings v775: one combined status line */
 (function paintChangeNote(){
   try {
     const seen = Number(localStorage.getItem("radar.seenBuild") || 0);
@@ -13963,7 +13977,7 @@ function openSettingsAt(which) {
     ? (document.getElementById("installAppBtn") ||
        document.getElementById("downloadAllBtn"))
     : which === "build"
-    ? document.getElementById("settingsBuildNote")
+    ? document.getElementById("settingsBuildBtn")
     : which === "backup"
     ? document.getElementById("exportBackupBtn")
     : which === "listen"
@@ -13984,6 +13998,7 @@ function openSettingsAt(which) {
        which !== "build" && which !== "listen"))
     setSettingsAdvanced(true);
   if (which === "listen") setSettingsMore(true);
+  if (which === "build") setSettingsBuildInfo(true); /* Settings v803 */
   if (seedFor[which]) openSettingsSeed(seedFor[which]);
   if (target) {
     target.scrollIntoView({ block: "center" });
@@ -49620,7 +49635,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v802";
+const OFFLINE_CACHE = "radar-reference-completion-v803";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

@@ -8256,3 +8256,7 @@ html[data-easy="on"] .study-jump{min-height:48px}
 .chapter-nav #readingTierBtn{min-height:48px;flex:1 1 160px}
 /* Guide v792 level lines */
 .level-lines li{margin:4px 0}
+
+/* Settings v803: Build button opens build info. */
+.settings-build-btn{min-height:48px;padding:10px 22px;margin:4px 0 8px}
+.settings-build-info{margin:0 0 8px}

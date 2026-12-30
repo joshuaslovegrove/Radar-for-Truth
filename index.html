@@ -104,8 +104,11 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
            the panel. Close returns to the seed exact;
            Settings underneath never scrolls. Every
            control keeps its id and handler. -->
-      <p class="note hidden" id="changeNote" role="status"></p>
-      <p class="note" id="settingsBuildNote">This copy: Web v802. Android 1.0.36 carries Web v802 — the same build, no skew. Scripture and your place are unaffected.</p>
+      <button id="settingsBuildBtn" class="btn secondary-action settings-build-btn" type="button" aria-expanded="false" aria-controls="settingsBuildInfo">Build</button>
+      <div id="settingsBuildInfo" class="settings-build-info hidden">
+        <p class="note hidden" id="changeNote" role="status"></p>
+        <p class="note" id="settingsBuildNote">This copy: Web v803. Android 1.0.37 carries Web v803 — the same build, no skew. Scripture and your place are unaffected.</p>
+      </div>
       <p class="settings-group-head">Everyday reading — text size and Level first</p> <!-- Settings v790/v796 -->
       <div id="settingsReadingBody" class="settings-reading-open settings-core" role="group" aria-label="Reading settings">
         <!-- Settings compact v362 (Joshua Dec 26 2026,
