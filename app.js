@@ -1,16 +1,16 @@
-/* Guided info circles pilot v856 (Joshua Dec 31 2026: little info circles, especially Guided, Teacher popup with visual aid): small i beside Word/Root/Branch/Fruit dock, Level pill, Compare KJV pill — Guided (light) only, no other Levels; capped seed popup, Teacher name, one derived visual (shapes+labels, never color alone), one plain line, Close exact; no wall. APK 1.0.89/v856. Cache v856. */
-/* Bloat21 v855 (Joshua Dec 31 2026 Fix what's real, two witnesses): Foundations host named Fill-in foundations inside Guided Trails + Guide stale copy fixed (Reading view roads, passphrase not PIN, Guides & Threads in Study list, Prose roads); troubleshooting fold cut (facts at point of use); Prose skip label short, full name in aria-label; Journal locks pointer merges into Backup bottom (seed/body cut); one Journal .md export, filtered-aware; Reminders standard switch row at Backup bottom; Theme label repeat cut; Listen Stop first, Sleep for continuous play quiet note; Share merges Send-to-device; Expand Picture one seed (concrete + root background labeled); sense spectrum behind one seed; search local strip behind one toggle with count; empty-recipient mailto cut; Guide install one road via Settings Offline. Bold text stands top core (vision access). Spotlight/lemma chip/breadcrumb/Reader view/Guide doors/Word Walks/Read-with verified standing. APK 1.0.88/v855. Cache v856. */
-/* Bloat29+34 v854 (Joshua Dec 31 2026 Fix what's real, two witnesses): schematic map, share capsule level/word, Thread canvas door, Save-path recorder, lemma root chip, Right-now chips (aliases in Topics search), Go-deeper footer, Guide More/Topics one fold, Read-with toggle (prompts fold), print one pill, Reader merge into Reading view Plain sense only, subset plans behind More plans, graph+filters rest (edge list whole), word-fade dead code cut, orphan Foundations copy, Prose strip button cut (skip link stands), duplicate Check newer in Sources cut, troubleshooting+diagnostic one fold, reminder toggle into Backup info, Quick Export duplicate cut, scrubber into Reading page, Classroom fold, display variants beside Reading view. Spotlight/Auditor/Word Walks verified already rested/inside Sources/Guide More. Guides shelf stands separate from Ebooks (Joshua shelf). APK 1.0.87/v854. Cache v856. */
-/* Bloat v853 (Joshua Dec 31 2026 Fix what's real): txt/guided wizard/dual export/intermediate packs cut; Test merged into import preview; Guide Levels quiet fold, display fold; Collections+Garden one fold, legacy collections/garden data + backup import untouched; Plain sense/Classroom rest, not cut. APK 1.0.86/v853. Cache v856. */
-/* First reader v852 (Joshua Dec 31 2026): step 3 names Fruit; Done coach carries Share + Install decision doors after value; search placeholder names a verse example. APK 1.0.86/v852. Cache v856. */
-/* Scroll v851: Scroll vs Pages cut, continuous scroll only, scrubber stands, Pages setting migrates. Cache v856. */
-/* Reading view v850: grammar shapes Reference only; Clean page+Study marks merge into Reading view Standard/Study marks/Distraction-free, settings migrated. Cache v856. */
-/* Cut v849: Screen PIN/portable zip/auto-save retired; device lock+passphrase, Export json/md, imports stand. Cache v856. */
+/* Guided info circles pilot removed v857 (Joshua Dec 31 2026: "I made things worse. Too much clutter." / Remove the pilot): v855 behavior restored, other fixes kept, zero info circles in every Level. APK 1.0.90/v857. Cache v857. */
+/* Bloat21 v855 (Joshua Dec 31 2026 Fix what's real, two witnesses): Foundations host named Fill-in foundations inside Guided Trails + Guide stale copy fixed (Reading view roads, passphrase not PIN, Guides & Threads in Study list, Prose roads); troubleshooting fold cut (facts at point of use); Prose skip label short, full name in aria-label; Journal locks pointer merges into Backup bottom (seed/body cut); one Journal .md export, filtered-aware; Reminders standard switch row at Backup bottom; Theme label repeat cut; Listen Stop first, Sleep for continuous play quiet note; Share merges Send-to-device; Expand Picture one seed (concrete + root background labeled); sense spectrum behind one seed; search local strip behind one toggle with count; empty-recipient mailto cut; Guide install one road via Settings Offline. Bold text stands top core (vision access). Spotlight/lemma chip/breadcrumb/Reader view/Guide doors/Word Walks/Read-with verified standing. APK 1.0.88/v855. Cache v857. */
+/* Bloat29+34 v854 (Joshua Dec 31 2026 Fix what's real, two witnesses): schematic map, share capsule level/word, Thread canvas door, Save-path recorder, lemma root chip, Right-now chips (aliases in Topics search), Go-deeper footer, Guide More/Topics one fold, Read-with toggle (prompts fold), print one pill, Reader merge into Reading view Plain sense only, subset plans behind More plans, graph+filters rest (edge list whole), word-fade dead code cut, orphan Foundations copy, Prose strip button cut (skip link stands), duplicate Check newer in Sources cut, troubleshooting+diagnostic one fold, reminder toggle into Backup info, Quick Export duplicate cut, scrubber into Reading page, Classroom fold, display variants beside Reading view. Spotlight/Auditor/Word Walks verified already rested/inside Sources/Guide More. Guides shelf stands separate from Ebooks (Joshua shelf). APK 1.0.87/v854. Cache v857. */
+/* Bloat v853 (Joshua Dec 31 2026 Fix what's real): txt/guided wizard/dual export/intermediate packs cut; Test merged into import preview; Guide Levels quiet fold, display fold; Collections+Garden one fold, legacy collections/garden data + backup import untouched; Plain sense/Classroom rest, not cut. APK 1.0.86/v853. Cache v857. */
+/* First reader v852 (Joshua Dec 31 2026): step 3 names Fruit; Done coach carries Share + Install decision doors after value; search placeholder names a verse example. APK 1.0.86/v852. Cache v857. */
+/* Scroll v851: Scroll vs Pages cut, continuous scroll only, scrubber stands, Pages setting migrates. Cache v857. */
+/* Reading view v850: grammar shapes Reference only; Clean page+Study marks merge into Reading view Standard/Study marks/Distraction-free, settings migrated. Cache v857. */
+/* Cut v849: Screen PIN/portable zip/auto-save retired; device lock+passphrase, Export json/md, imports stand. Cache v857. */
 /* Merge v848 (Joshua Dec 31 2026): Personal Foundations 10 fill-ins fold into Guided Trails, Topics category removed; 3-Minute Quiet Read is featured starter trail inside Guided Trails, same engine, no separate entry. Content/progress preserved (radar.foundations, radar.guidedTrails unchanged). APK 1.0.82/v848. Cache v848. */
-/* First-run banners v847 (Joshua Dec 31 2026): initial screen prioritizes Start reading / Take a 30-second Word Walk; Install pill+whisper and Prose legend rest until coach/walk done or Start reading chosen, value before install ask. Top Prose skip-link (screen reader) and Settings install road stand. APK 1.0.81/v847. Cache v856. */
-/* Share stubs v846 (Joshua Dec 31 2026): dist/<book>/<chapter>/ stubs all 1,189 chapters, curated verse config, exact BSB OG/Twitter, noscript, ?verse redirect, generic 404. APK 1.0.80/v846. Cache v856. */
-/* Perf audit v845 (Joshua Yes, some spots laggy): coalesce async chapter re-renders, cache book validation, search scan prefilter + time-sliced index, long-chapter anchor re-land (content-visibility weighed, rested). Scripture whole in DOM, never virtualized. APK 1.0.79/v845. Cache v856. */
-/* Definition first v844 (Joshua Dec 31 2026 Yes + "Don't need wall of text"): aligned definition plain first under Not yet traced badge, one quiet line, explanation rest in alignment seed. APK 1.0.78/v844. Cache v856. */
+/* First-run banners v847 (Joshua Dec 31 2026): initial screen prioritizes Start reading / Take a 30-second Word Walk; Install pill+whisper and Prose legend rest until coach/walk done or Start reading chosen, value before install ask. Top Prose skip-link (screen reader) and Settings install road stand. APK 1.0.81/v847. Cache v857. */
+/* Share stubs v846 (Joshua Dec 31 2026): dist/<book>/<chapter>/ stubs all 1,189 chapters, curated verse config, exact BSB OG/Twitter, noscript, ?verse redirect, generic 404. APK 1.0.80/v846. Cache v857. */
+/* Perf audit v845 (Joshua Yes, some spots laggy): coalesce async chapter re-renders, cache book validation, search scan prefilter + time-sliced index, long-chapter anchor re-land (content-visibility weighed, rested). Scripture whole in DOM, never virtualized. APK 1.0.79/v845. Cache v857. */
+/* Definition first v844 (Joshua Dec 31 2026 Yes + "Don't need wall of text"): aligned definition plain first under Not yet traced badge, one quiet line, explanation rest in alignment seed. APK 1.0.78/v844. Cache v857. */
 /* Aligned definition plain v843 (Joshua Dec 31 2026 screenshot Acts 17:5 formed Expand: Word stage said no meaning shown, alignment seed buried in Root, heading clipped): aligned definition stands plain in Word stage, copy names it, glance heading clear room. APK 1.0.77/v843. Cache v843. */
 /* Aligned definitions v842 (Joshua Dec 31 2026 tapped Show aligned definitions): untraced aligned words show original + STEPBible gloss + Strong definition inside existing alignment seed, labeled aligned in this verse not form-traced, phrase whole per occurrence; Kid rests, supplied/no-alignment honest. APK 1.0.76/v842. Cache v842. */
 /* First stage v841 (Joshua Dec 31 2026 screenshot, Acts 17:11 eagerness Guided, "seems untraced words do that"): untraced dock Word/First/Fruit - showOnly("first") hid glance and every door (no door keyed first), blank body. First now shows the Root door behind its First mention popup; dock tap opens that popup; Close lands on honest untraced content. Swept Guided/Expand/Reference/Kid. APK 1.0.75/v841. Cache v841. */
@@ -5255,9 +5255,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 856;
-const ANDROID_RELEASE = "1.0.89"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 856;
+const RADAR_BUILD = 857;
+const ANDROID_RELEASE = "1.0.90"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 857;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -11891,7 +11891,7 @@ const els = {};
 ["placePillBtn","pickerPanel","pickerTitle","pickerBody","pickerQuick",
  "pickerBack","pickerCancel","pickerFilterForm","pickerFilterInput","pickerFilterStatus","bookNote","overviewToggle","contextCard","chapterHeading","chapterListenBtn","verses",
  "panel","panelBackdrop","panelBody","panelFoot","panelVerse","panelJumpDock","panelTrail","panelTrailBtn",
- "panelDepthPill","panelLevelInfo",
+ "panelDepthPill",
  "panelDrag",
  "portionBar","journalRef","journalText",
  "journalList","journalStatus","themeToggle","boldTextToggle","fontSizeValue","settingsAdvancedBtn","settingsAdvancedBody","studyMarksToggle","readersViewToggle","readerModeToggle","proseModeToggle","marksLegend","aaBtn","aaPopover","aaClose",
@@ -13040,16 +13040,6 @@ function paintPanelModeSwitch() {
   pill.title = walk
     ? "Level switch rests during the walk"
     : "Level: " + MODE_LABELS[diveMode];
-  /* Guided info circles v856: Level i stands
-     in Guided only, rests with the pill. */
-  if (els.panelLevelInfo) {
-    els.panelLevelInfo.classList.toggle("hidden",
-      !!guarded || !!walk || diveMode !== "light");
-  }
-}
-if (els.panelLevelInfo) {
-  els.panelLevelInfo.addEventListener("click", () =>
-    openGuidedInfo(els.panelLevelInfo, "level"));
 }
 if (els.panelDepthPill) {
   els.panelDepthPill.addEventListener("click", () => {
@@ -19882,10 +19872,6 @@ function seedPill(parent, key, glyph, label, opts) {
     panelExpandablePills.push({ key, head, body, setInlineAll });
   }
   row.appendChild(head);
-  if (opts.infoKey) {
-    const info = guidedInfoCircle(opts.infoKey);
-    if (info) row.appendChild(info);
-  }
   if (opts.explainerKey) {
     appendExplainer(row, opts.explainerKey,
       "What " + label + " is and how it works");
@@ -24561,113 +24547,6 @@ function kjvProvenanceSeed() {
   return btn;
 }
 
-/* Guided info circles pilot v856: Teacher in a
-   capped popup, one visual, one plain line.
-   Guided only — Kid/Expand/Reference untouched. */
-const GUIDED_INFO = {
-  word: { title: "Teacher — Word", name: "Word",
-    line: "Word is what this word means, in plain English.",
-    visual: [["\u25cf","Word"],["\u25bc","Root"],["\u25b2","Branch"],["\u25ce","Fruit"]], here: 0 },
-  root: { title: "Teacher — Root", name: "Root",
-    line: "Root digs to the original Hebrew or Greek word.",
-    visual: [["\u25cf","Word"],["\u25bc","Root"],["\u25b2","Branch"],["\u25ce","Fruit"]], here: 1 },
-  branch: { title: "Teacher — Branch", name: "Branch",
-    line: "Branch follows this word through other verses.",
-    visual: [["\u25cf","Word"],["\u25bc","Root"],["\u25b2","Branch"],["\u25ce","Fruit"]], here: 2 },
-  fruit: { title: "Teacher — Fruit", name: "Fruit",
-    line: "Fruit is where it lands in your life — note and save.",
-    visual: [["\u25cf","Word"],["\u25bc","Root"],["\u25b2","Branch"],["\u25ce","Fruit"]], here: 3 },
-  level: { title: "Teacher — Level", name: "Level",
-    line: "Level is how deep you dig — the BSB words never change.",
-    visual: [["1","Kid"],["2","Guided"],["3","Expand"],["4","Reference"]], here: 1 },
-  compare: { title: "Teacher — Compare KJV", name: "Compare KJV",
-    line: "BSB stays home; the King James stands beside it, labeled.",
-    visual: [["\u2302","BSB home"],["\u00b7","beside"],["KJV","King James"]], here: 0 },
-  certainty: { title: "Teacher — Certainty", name: "Certainty",
-    line: "Certainty tells how sure the trace to the original word is.",
-    visual: [["?","Not sure"],["\u25d0","Partly sure"],["\u25cf","Sure"]], here: 2 },
-  starter: { title: "Teacher — Starter layer", name: "Starter layer",
-    line: "Starter means a first tracing — enough to start, deeper waits in Expand.",
-    visual: [["1","Starter"],["2","Expand"],["3","Reference"]], here: 0 },
-  key: { title: "Teacher — Key word", name: "Key word",
-    line: "A key word carries weight in the verse — worth digging.",
-    visual: [["\u25cf","Word"],["\u2605","Key word"],["\u25bc","Root"]], here: 1 },
-  forms: { title: "Teacher — English forms", name: "English forms",
-    line: "English forms counts how often this English word stands in the BSB.",
-    visual: [["kingdom","form"],["\u00d7","count"],["NT","where"]], here: 1 },
-  count: { title: "Teacher — Why this count?", name: "Why this count?",
-    line: "The count names its basis plainly — exact forms, standing on their own.",
-    visual: [["form","counted"],["-","hyphen rests"],["\u2605","first"]], here: 0 },
-  shortdef: { title: "Teacher — Short definition", name: "Short definition",
-    line: "Strong's short definition is an old starting gloss, not the whole meaning.",
-    visual: [["1890s","Strong's"],["\u2192","starting point"],["today","Plain sense"]], here: 1 },
-  senses: { title: "Teacher — Senses", name: "Senses",
-    line: "Senses is the dictionary list of ways the word is used — the verse picks the fit.",
-    visual: [["1","sense"],["2","sense"],["\u2713","verse picks"]], here: 2 }
-};
-function openGuidedInfo(btn, key) {
-  const info = GUIDED_INFO[key];
-  if (!info || diveMode !== "light") return;
-  const body = document.createElement("div");
-  body.className = "teacher-info";
-  const who = document.createElement("p");
-  who.className = "teacher-info-who";
-  who.textContent = "Teacher";
-  const visual = document.createElement("div");
-  visual.className = "teacher-info-visual";
-  visual.setAttribute("role", "img");
-  visual.setAttribute("aria-label",
-    info.visual.map(v => v[1]).join(", then ") +
-    " — you are at " + info.visual[info.here][1]);
-  info.visual.forEach((v, i) => {
-    if (i) {
-      const arrow = document.createElement("span");
-      arrow.className = "teacher-info-arrow";
-      arrow.setAttribute("aria-hidden", "true");
-      arrow.textContent = "\u2192";
-      visual.appendChild(arrow);
-    }
-    const chip = document.createElement("span");
-    chip.className = "teacher-info-chip" +
-      (i === info.here ? " teacher-info-here" : "");
-    const g = document.createElement("span");
-    g.setAttribute("aria-hidden", "true");
-    g.textContent = v[0] + " ";
-    chip.append(g, document.createTextNode(v[1]));
-    if (i === info.here) {
-      const here = document.createElement("span");
-      here.className = "teacher-info-here-label";
-      here.textContent = " \u2014 here";
-      chip.appendChild(here);
-    }
-    visual.appendChild(chip);
-  });
-  const line = document.createElement("p");
-  line.className = "teacher-info-line";
-  line.textContent = info.line;
-  body.append(who, visual, line);
-  btn.setAttribute("aria-expanded", "true");
-  const ok = openSeedPopup(btn, body, info.title,
-    () => btn.setAttribute("aria-expanded", "false"));
-  if (!ok) btn.setAttribute("aria-expanded", "false");
-}
-function guidedInfoCircle(key) {
-  if (diveMode !== "light" || !GUIDED_INFO[key]) return null;
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "info-circle";
-  btn.dataset.infoKey = key;
-  btn.textContent = "i";
-  btn.setAttribute("aria-haspopup", "dialog");
-  btn.setAttribute("aria-expanded", "false");
-  btn.setAttribute("aria-label",
-    "Teacher: what is " + GUIDED_INFO[key].name + "?");
-  btn.addEventListener("click", e => {
-    e.stopPropagation();
-    openGuidedInfo(btn, key);
-  });
-  return btn;
-}
 /* v833 Plain sense Compare KJV pill (Joshua:
    "Plain sense need a Compare KJV pill"): the
    Word stage carries its own Compare seed for
@@ -24694,12 +24573,7 @@ function compareKjvSeed(origin) {
     "Compare the King James Version beside the BSB for " + ref);
   btn.addEventListener("click", () =>
     openCompareKJV(null, b, c, v, ref, btn));
-  const info = guidedInfoCircle("compare");
-  if (!info) return btn;
-  const row = document.createElement("span");
-  row.className = "compare-kjv-row";
-  row.append(btn, info);
-  return row;
+  return btn;
 }
 function openCompareKJV(pill, b, c, v, ref, btn) {
   /* Compare popup v823 (Joshua Dec 30 2026:
@@ -30811,37 +30685,6 @@ function addFlowNode(key, glyph, label, sub, aria, action,
   }
   btn.dataset.ariaBase = aria;
   btn.setAttribute("aria-label", aria);
-  /* Guided info circles v856: small i at the
-     node's corner, Guided only. Span, never a
-     nested button; tap opens Teacher, stage
-     underneath never moves. */
-  const infoKey = { seed: "word", root: "root",
-    branch: "branch", ask: "fruit" }[key];
-  if (infoKey && diveMode === "light") {
-    const info = document.createElement("span");
-    info.className = "info-circle info-circle-dock";
-    info.dataset.infoKey = infoKey;
-    info.textContent = "i";
-    info.setAttribute("role", "button");
-    info.setAttribute("tabindex", "0");
-    info.setAttribute("aria-haspopup", "dialog");
-    info.setAttribute("aria-expanded", "false");
-    info.setAttribute("aria-label",
-      "Teacher: what is " + GUIDED_INFO[infoKey].name + "?");
-    const openInfo = e => {
-      e.stopPropagation();
-      e.preventDefault();
-      openGuidedInfo(info, infoKey);
-    };
-    info.addEventListener("click", openInfo);
-    ["touchstart","touchend","mousedown"].forEach(t =>
-      info.addEventListener(t, e => e.stopPropagation(),
-        { passive: true }));
-    info.addEventListener("keydown", e => {
-      if (e.key === "Enter" || e.key === " ") openInfo(e);
-    });
-    btn.appendChild(info);
-  }
   btn.addEventListener("click", () => {
     paintFlowCurrent(key);
     if (studyStack.length) {
@@ -31709,7 +31552,6 @@ function applySimplePanel(node) {
     glance.after(jumpBarEl);
     if (teacherLine) jumpBarEl.after(teacherLine);
     jumpBarEl.addEventListener("click", ev => {
-      if (ev.target.closest(".info-circle")) return;
       const btn = ev.target.closest(".flow-node");
       if (!btn) return;
       const key = btn.dataset.jump === "ask"
@@ -35897,10 +35739,6 @@ function appendMeaningBlock(parent, opts) {
           ? "Why this count? Teacher explains"
           : "Why this count?",
         opts.facts, "count-basis-pill");
-      if (guidedRoot) {
-        const info = guidedInfoCircle("count");
-        if (info) countPillRow.appendChild(info);
-      }
       drawer.appendChild(countPillRow);
     }
     if (guidedRoot) {
@@ -35926,8 +35764,6 @@ function appendMeaningBlock(parent, opts) {
         "in layman terms");
       door.addEventListener("click", () =>
         setDiveMode("expand", { explicit: true }));
-      const sensesInfo = guidedInfoCircle("senses");
-      if (sensesInfo) heldLists.appendChild(sensesInfo);
       drawer.append(heldLists, door);
     }
     /* Concrete picture v334: Guided Root view,
@@ -35948,7 +35784,7 @@ function appendMeaningBlock(parent, opts) {
             " — starting gloss, not the whole meaning"
           : "Short definition \u00b7 Strong's " +
             (hebrew ? "Hebrew (1894)" : "Greek (1890)"),
-        { freshClosed: true, popup: true, infoKey: "shortdef",
+        { freshClosed: true, popup: true,
           forceOpen: !!walk && walk.mode !== "heavy" });
       const glossLabel = document.createElement("p");
       glossLabel.className = "strongs-label muted-gloss-label";
@@ -41433,19 +41269,8 @@ function renderEntry(e) {
   kind.className = "badge";
   kind.textContent = e.kind === "name" ? "Name or title" : "Key word";
   badges.appendChild(cert);
-  if (diveMode === "light") {
-    const certInfo = guidedInfoCircle("certainty");
-    if (certInfo) badges.appendChild(certInfo);
-    badges.appendChild(layer);
-    const starterInfo = guidedInfoCircle("starter");
-    if (starterInfo) badges.appendChild(starterInfo);
-    badges.appendChild(kind);
-    const keyInfo = guidedInfoCircle("key");
-    if (keyInfo) badges.appendChild(keyInfo);
-  } else {
-    appendMicroTip(badges, "What the Certainty label means", CERTAINTY_TIP, "certainty");
-    badges.append(layer, kind);
-  }
+  appendMicroTip(badges, "What the Certainty label means", CERTAINTY_TIP, "certainty");
+  badges.append(layer, kind);
   const scopeName = e.scope === "Genesis" ? "Genesis"
     : e.scope === "OT" ? "the Old Testament" : "the New Testament";
   /* Orphan-pointer sweep v220: the count stands with
@@ -41461,8 +41286,6 @@ function renderEntry(e) {
     Number(e.count).toLocaleString("en-US") + "\u00d7 in " +
     scopeName;
   countLine.appendChild(countPill);
-  const formsInfo = guidedInfoCircle("forms");
-  if (formsInfo) countLine.appendChild(formsInfo);
   const facts = document.createElement("p");
   facts.className = "dive-facts";
   /* Count basis stated plainly and truly (v76, Dec 24 audit
@@ -51747,7 +51570,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v856";
+const OFFLINE_CACHE = "radar-reference-completion-v857";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
