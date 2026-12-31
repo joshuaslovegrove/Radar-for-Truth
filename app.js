@@ -1,8 +1,9 @@
+/* Cut v849: Screen PIN/portable zip/auto-save retired; device lock+passphrase, Export json/md, imports stand. Cache v849. */
 /* Merge v848 (Joshua Dec 31 2026): Personal Foundations 10 fill-ins fold into Guided Trails, Topics category removed; 3-Minute Quiet Read is featured starter trail inside Guided Trails, same engine, no separate entry. Content/progress preserved (radar.foundations, radar.guidedTrails unchanged). APK 1.0.82/v848. Cache v848. */
-/* First-run banners v847 (Joshua Dec 31 2026): initial screen prioritizes Start reading / Take a 30-second Word Walk; Install pill+whisper and Prose legend rest until coach/walk done or Start reading chosen, value before install ask. Top Prose skip-link (screen reader) and Settings install road stand. APK 1.0.81/v847. Cache v848. */
-/* Share stubs v846 (Joshua Dec 31 2026): dist/<book>/<chapter>/ stubs all 1,189 chapters, curated verse config, exact BSB OG/Twitter, noscript, ?verse redirect, generic 404. APK 1.0.80/v846. Cache v848. */
-/* Perf audit v845 (Joshua Yes, some spots laggy): coalesce async chapter re-renders, cache book validation, search scan prefilter + time-sliced index, long-chapter anchor re-land (content-visibility weighed, rested). Scripture whole in DOM, never virtualized. APK 1.0.79/v845. Cache v848. */
-/* Definition first v844 (Joshua Dec 31 2026 Yes + "Don't need wall of text"): aligned definition plain first under Not yet traced badge, one quiet line, explanation rest in alignment seed. APK 1.0.78/v844. Cache v848. */
+/* First-run banners v847 (Joshua Dec 31 2026): initial screen prioritizes Start reading / Take a 30-second Word Walk; Install pill+whisper and Prose legend rest until coach/walk done or Start reading chosen, value before install ask. Top Prose skip-link (screen reader) and Settings install road stand. APK 1.0.81/v847. Cache v849. */
+/* Share stubs v846 (Joshua Dec 31 2026): dist/<book>/<chapter>/ stubs all 1,189 chapters, curated verse config, exact BSB OG/Twitter, noscript, ?verse redirect, generic 404. APK 1.0.80/v846. Cache v849. */
+/* Perf audit v845 (Joshua Yes, some spots laggy): coalesce async chapter re-renders, cache book validation, search scan prefilter + time-sliced index, long-chapter anchor re-land (content-visibility weighed, rested). Scripture whole in DOM, never virtualized. APK 1.0.79/v845. Cache v849. */
+/* Definition first v844 (Joshua Dec 31 2026 Yes + "Don't need wall of text"): aligned definition plain first under Not yet traced badge, one quiet line, explanation rest in alignment seed. APK 1.0.78/v844. Cache v849. */
 /* Aligned definition plain v843 (Joshua Dec 31 2026 screenshot Acts 17:5 formed Expand: Word stage said no meaning shown, alignment seed buried in Root, heading clipped): aligned definition stands plain in Word stage, copy names it, glance heading clear room. APK 1.0.77/v843. Cache v843. */
 /* Aligned definitions v842 (Joshua Dec 31 2026 tapped Show aligned definitions): untraced aligned words show original + STEPBible gloss + Strong definition inside existing alignment seed, labeled aligned in this verse not form-traced, phrase whole per occurrence; Kid rests, supplied/no-alignment honest. APK 1.0.76/v842. Cache v842. */
 /* First stage v841 (Joshua Dec 31 2026 screenshot, Acts 17:11 eagerness Guided, "seems untraced words do that"): untraced dock Word/First/Fruit - showOnly("first") hid glance and every door (no door keyed first), blank body. First now shows the Root door behind its First mention popup; dock tap opens that popup; Close lands on honest untraced content. Swept Guided/Expand/Reference/Kid. APK 1.0.75/v841. Cache v841. */
@@ -5247,9 +5248,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 848;
-const ANDROID_RELEASE = "1.0.82"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 848;
+const RADAR_BUILD = 849;
+const ANDROID_RELEASE = "1.0.83"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 849;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -13864,7 +13865,7 @@ function setSettingsAdvanced(open) {
   const [restoreSeed,restoreBody]=mk("Restore or test",
     "Import a file, or test one first");
   const [moreSeed,moreBody]=mk("More & info",
-    "Recovery sheet · auto-save · secrets");
+    "Recovery sheet · secrets");
   const grid=document.createElement("div");
   grid.className="settings-seeds-grid backup-roads";
   grid.setAttribute("role","group");
@@ -14379,7 +14380,7 @@ const SETTINGS_SEEDS = [
   ["wordpanel", "settingsAdvancedBtn", "settingsAdvancedBody",
    "Word Panel & Marks \u2014 theme, marks and writing"],
   ["journal", "settingsJournalSeed", "settingsJournalBody",
-   "Journal & Locks — PIN and passphrase"],
+   "Journal & Locks — device lock + passphrase"],
   ["listen", "settingsListenSeed", "settingsListenBody",
    "Listen — voice and speed"],
   ["backup", "settingsBackupSeed", "settingsBackupBody",
@@ -14445,22 +14446,19 @@ function paintSettingsSeeds() {
   let journalOpen = false;
   try { journalOpen = !!journalCryptoCache; } catch (e) {}
   set("settingsJournalStatus",
-    "PIN " + (pinOn ? "on" : "off") + " \u00b7 " +
+    "Device lock + passphrase \u00b7 " +
     (passOn
       ? "encrypted \u00b7 " +
         (journalOpen ? "Unlocked" : "Locked")
       : "unencrypted"));
   let autoOn = false;
-  try { autoOn = !!autoSaveHandle; } catch (e) {}
   const healthEl = document.getElementById("settingsLastBackup");
   if (healthEl) {
     const shortHealth = healthEl.textContent
       .replace(/^\u25d0\s*/,"")
       .replace(/ \u00b7 [Rr]estore untested/,"");
-    set("settingsBackupStatus", shortHealth +
-      " \u00b7 Auto-save " + (autoOn ? "on" : "off"));
-    set("settingsBackupStatusTop", shortHealth +
-      " \u00b7 Auto-save " + (autoOn ? "on" : "off"));
+    set("settingsBackupStatus", shortHealth);
+    set("settingsBackupStatusTop", shortHealth);
   }
   set("settingsSourcesStatus",
     "BSB \u00b7 public domain / CC BY");
@@ -16950,7 +16948,7 @@ function buildStudyPopupBody(seed) {
     intro.textContent = kid
       ? "Start with Quiet Read, then a verse, a word, a question at every stop."
       : "Quiet Read first, then verse, word, question at every stop. Fill-in foundations walk here too.";
-    /* Merge v848: Quiet Read featured starter trail,
+    /* Merge v849: Quiet Read featured starter trail,
        same engine, no separate entry. */
     const featured = studyPopupGroup(body,
       "Featured starter trail");
@@ -16997,7 +16995,7 @@ function buildStudyPopupBody(seed) {
         !!guidedTrailOpen && guidedTrailOpen.id === trail.id,
         { preview: true }));
     });
-    /* Merge v848: Personal Foundations 10 fill-ins
+    /* Merge v849: Personal Foundations 10 fill-ins
        fold in here; progress rides radar.foundations
        unchanged, worksheet engine untouched. */
     const foundations = studyPopupGroup(body,
@@ -17751,7 +17749,7 @@ function renderGuidedTrailList(box) {
     list.appendChild(btn);
   }
   card.appendChild(list);
-  /* Merge v848: featured starter + fill-in trails
+  /* Merge v849: featured starter + fill-in trails
      stand on the trails list too, same engines. */
   const featuredH = document.createElement("h3");
   featuredH.textContent = "Featured starter trail";
@@ -44960,14 +44958,8 @@ async function writeAutoSaveFile() {
     }
   }
 }
-function queueAutoSave() {
-  /* Plain saves stand committed already; encrypted
-     saves ping from queueJournalCryptoWrite once
-     the sealed journal lands (v620). */
-  if (!journalEncryptionOn()) broadcastAutoSavePing();
-  if (autoSaveHandle) writeAutoSaveFile();
-}
-(function setupAutoSave() {
+function queueAutoSave() { /* v849 retired */ }
+(function setupAutoSave() { /* v849: clear handle/intent, no writes */ try { store.set("autoSaveEncryptWanted", false); } catch(e){} try { autoSaveIdb("delete"); } catch(e){} return;
   const pick = document.getElementById(
     "autoSavePickBtn");
   const off = document.getElementById(
@@ -45272,10 +45264,10 @@ async function journalPinHash(salt, pin) {
   }
   return "fnv" + h1.toString(16) + h2.toString(16);
 }
+/* Cut v849: Screen PIN retired. Any old PIN record is removed on sight; journal entries and passphrase sealing untouched. Device lock + Journal Passphrase stand. */
 function journalLockedNow() {
-  if (journalEncryptionOn() && !journalCryptoCache)
-    return true;
-  return !!journalLockRecord() && !journalUnlocked;
+  try { if (localStorage.getItem(JOURNAL_LOCK_KEY)) localStorage.removeItem(JOURNAL_LOCK_KEY); } catch (e) {}
+  return journalEncryptionOn() && !journalCryptoCache;
 }
 function paintJournalLock() {
   const view = document.getElementById("view-journal");
@@ -45291,8 +45283,7 @@ function paintJournalLock() {
     state.textContent = journalEncryptionOn()
       ? "Journal encrypted \u00b7 " +
         (journalCryptoCache ? "Unlocked" : "Locked")
-      : rec ? "PIN on \u00b7 Journal unencrypted"
-      : "PIN off \u00b7 Journal unencrypted";
+      : "Device lock + passphrase \u00b7 Journal unencrypted";
   }
   const encSet = document.getElementById("journalEncryptSet");
   const encRemove =
@@ -45305,14 +45296,7 @@ function paintJournalLock() {
     !journalEncryptionOn() || !journalCryptoCache);
   if (encChange) encChange.classList.toggle("hidden",
     !journalEncryptionOn() || !journalCryptoCache);
-  const setBtn = document.getElementById("journalLockSet");
-  const nowBtn = document.getElementById("journalLockNow");
-  const removeBtn = document.getElementById("journalLockRemove");
-  if (setBtn) setBtn.textContent = rec
-    ? "Lock screen with a PIN — change"
-    : "Lock screen with a PIN — set";
-  if (nowBtn) nowBtn.classList.toggle("hidden", !rec);
-  if (removeBtn) removeBtn.classList.toggle("hidden", !rec);
+
   if (locked || journalLockMode !== "unlock") {
     const title = document.getElementById("journalLockTitle");
     const note = document.getElementById("journalLockNote");
@@ -45334,11 +45318,7 @@ function paintJournalLock() {
       document.getElementById("journalLockConfirmLabel");
     const confirmInput =
       document.getElementById("journalLockConfirm");
-    const passphraseMode =
-      journalLockMode === "encrypt-set" ||
-      journalLockMode === "encrypt-change" ||
-      (journalLockMode === "unlock" &&
-       journalEncryptionOn());
+    const passphraseMode = true; /* v849 passphrase only */
     if (pinInput) {
       pinInput.inputMode = passphraseMode ? "text" : "numeric";
       pinInput.maxLength = passphraseMode ? 128 : 8;
@@ -50410,8 +50390,6 @@ function setupBackup() {
       if (noteEl) noteEl.textContent =
         scope === "journal"
           ? "Journal copy only (.md), plain readable — no restore road."
-          : scope === "zip"
-          ? "Portable archive (.zip), plain readable — forever copies."
           : protection === "locked"
           ? "Full backup, password-locked. The password cannot be recovered — no reset."
           : "Full backup, unencrypted — store it private, outside the browser.";
@@ -50436,7 +50414,6 @@ function setupBackup() {
     const go = $("guidedExportBtn");
     if (go) go.addEventListener("click", () => {
       if (scope === "journal") { $("exportJournalBtn").click(); return; }
-      if (scope === "zip") { $("archiveZipBtn").click(); return; }
       if (protection === "locked") {
         const pw = $("backupPassword");
         if (!pw || !pw.value || pw.value.length < 8) {
@@ -51853,7 +51830,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v848";
+const OFFLINE_CACHE = "radar-reference-completion-v849";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

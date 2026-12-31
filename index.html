@@ -106,7 +106,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
            control keeps its id and handler. -->
       <div id="settingsBuildInfo" class="settings-build-info hidden">
         <p class="note hidden" id="changeNote" role="status"></p>
-        <p class="note" id="settingsBuildNote">This copy: Web v848. Android 1.0.82 carries Web v848 — the same build, no skew. Scripture and your place are unaffected.</p>
+        <p class="note" id="settingsBuildNote">This copy: Web v849. Android 1.0.83 carries Web v849 — the same build, no skew. Scripture and your place are unaffected.</p>
       </div>
       <p class="settings-group-head">Everyday reading — text size and Level first</p> <!-- Settings v790/v796 -->
       <div id="settingsReadingBody" class="settings-reading-open settings-core" role="group" aria-label="Reading settings">
@@ -242,7 +242,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       </div>
       </div>
       <div class="settings-seeds settings-summary-rows" role="group" aria-label="Journal and locks section">
-        <button id="settingsJournalSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Journal &amp; Locks</strong><span id="settingsJournalStatus">PIN off · Journal unencrypted</span></button>
+        <button id="settingsJournalSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Journal &amp; Locks</strong><span id="settingsJournalStatus">Device lock + passphrase</span></button>
       </div>
       <div id="backupReminder" class="backup-reminder hidden">
         <span id="backupReminderText"></span>
@@ -264,7 +264,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         </div>
       </div><div id="aaSettingsOffline" class="settings-popup-bodies">
       <div id="settingsJournalBody" class="settings-popup-body hidden">
-        <p class="note" id="settingsJournalLockNote">PIN is a screen lock only. A journal passphrase seals the journal on this device. Neither unlocks the other, and neither opens a backup file.</p>
+        <p class="note" id="settingsJournalLockNote">Your device lock guards the screen; a journal passphrase seals the journal on this device. Neither opens a backup file. Screen PIN retired — any old PIN was removed, journal untouched.</p>
         <button id="settingsJournalOpenBtn" class="btn primary aa-full" type="button">Open Journal locks</button>
         <p class="note">Lock controls live in Journal ••• — one home, no duplicate switches here.</p>
       </div>
@@ -301,7 +301,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <p class="note" id="settingsLastBackup" role="status">◐ Never backed up · restore untested</p>
         <div class="backup-info-row">
           <button id="backupInfoBtn" class="btn secondary-action backup-info-btn" type="button" aria-expanded="false" aria-controls="backupInfo">Backup info</button>
-          <button id="secretsInfoBtn" class="btn secondary-action backup-info-btn" type="button" aria-expanded="false" aria-controls="threeSecretMap">Three secrets info</button>
+          <button id="secretsInfoBtn" class="btn secondary-action backup-info-btn" type="button" aria-expanded="false" aria-controls="threeSecretMap">Two secrets info</button>
           <button id="backupRemindersToggle" class="btn secondary-action" type="button" aria-pressed="true">Reminders on ✓</button>
         </div>
         <div class="guided-export" id="guidedExport">
@@ -310,8 +310,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
           <div class="aa-row guided-export-row" role="group" aria-label="Guided export scope">
             <button class="btn aa-third guided-scope-btn primary" type="button" data-guided-scope="full" aria-pressed="true">Full .json</button>
             <button class="btn aa-third guided-scope-btn" type="button" data-guided-scope="journal" aria-pressed="false">Journal .md</button>
-            <button class="btn aa-third guided-scope-btn" type="button" data-guided-scope="zip" aria-pressed="false">Portable .zip</button>
-          </div>
+                      </div>
           <p class="note"><strong>Step 2 · Protection</strong></p>
           <div class="aa-row guided-export-row" role="group" aria-label="Guided export protection">
             <button class="btn aa-half guided-protection-btn primary" type="button" data-guided-protection="plain" aria-pressed="true">Unencrypted — store outside browser</button>
@@ -328,14 +327,14 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <p class="note"><strong>★ Export backup file</strong> — place, journal, plans, settings; unencrypted — store private, outside browser.</p>
         <details class="honesty-fold"><summary>Why?</summary>
           <p class="note">Store it outside the browser. Plain file is readable — keep it private.</p>
-          <p class="note">Encrypted file needs its password. No password, no open. PIN is only a screen lock.</p>
+          <p class="note">Encrypted file needs its password. No password, no open.</p>
+          <p class="note">Screen PIN, portable .zip, and auto-save retired quietly: device lock + journal passphrase guard here, Export .json/.md stands, and old backups still import.</p>
           <p class="note">New phone: Import → Merge. Notes are never duplicated.</p>
-          <p class="note">Auto-save overwrites one file you pick, only with your permission. iPhone: Share / Export.</p>
+          
         </details>
         </div>
         <div class="note three-secret-map hidden" id="threeSecretMap">
-          <strong>Three secrets, three jobs:</strong>
-          <span class="secret-row"><strong>Screen PIN</strong><span>Lock only — hides the journal on screen.</span><span>Can unlock the others? No.</span></span>
+          <strong>Two secrets, two jobs:</strong>
           <span class="secret-row"><strong>Journal passphrase</strong><span>Seals the journal on this device.</span><span>Can unlock the others? No.</span></span>
           <span class="secret-row"><strong>Backup password</strong><span>Locks the exported file only.</span><span>Can unlock the others? No.</span></span>
           <span class="secret-line">No reset. Keep each secret apart from the file — password manager or recovery sheet.</span>
@@ -366,28 +365,20 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
           <div class="backup-row">
             <button id="sendDeviceBtn" class="btn" type="button">Send to another device</button>
           </div>
-          <div class="backup-row" id="autoSaveRow">
-            <button id="autoSavePickBtn" class="btn" type="button">Pick auto-save file</button>
-            <button id="autoSaveOffBtn" class="btn secondary-action hidden" type="button">Turn auto-save off</button>
-            <button id="autoSaveFlushBtn" class="btn secondary-action hidden" type="button">Flush auto-save now</button>
-            <label class="note"><input id="autoSaveEncrypt" type="checkbox"> Encrypt auto-save with the backup password above (kept only while this tab stands open, never stored)</label>
-            <span class="note" id="autoSaveStatus" role="status"></span>
-          </div>
           <div class="backup-row">
             <span class="backup-row-label">Journal copy only — no restore:</span>
             <button id="exportJournalBtn" class="btn" type="button" aria-label="Export journal (.md)">Export (.md)</button>
             <button id="shareJournalBtn" class="btn hidden" type="button" aria-label="Share journal file">Share</button>
           </div>
           <div class="backup-row">
-            <span class="backup-row-label">Forever copies:</span>
-            <button id="archiveZipBtn" class="btn secondary-action" type="button">Download portable archive (.zip)</button>
-            <button id="dualBackupBtn" class="btn secondary-action" type="button">Backup + readable copy</button>
+            <span class="backup-row-label">Readable copy:</span>
+                        <button id="dualBackupBtn" class="btn secondary-action" type="button">Backup + readable copy</button>
             <span class="note" id="archiveStatus" role="status"></span>
           </div>
         </div>
         <input id="importBackupFile" type="file" accept=".json,application/json" class="hidden" aria-label="Choose a Radar backup file to import">
         <div id="importDecrypt" class="hidden">
-          <p class="note" id="importDecryptNote" role="status">This backup is encrypted. Enter its <strong>backup password</strong> — the one set when the file was made. Your journal PIN and journal passphrase will not open it. Nothing here is touched until you confirm the import after.</p>
+          <p class="note" id="importDecryptNote" role="status">This backup is encrypted. Enter its <strong>backup password</strong> — the one set when the file was made. Your journal passphrase will not open it. Nothing here is touched until you confirm the import after.</p>
           <div class="backup-row">
             <input id="importPassword" name="radar-backup-password-import" type="password" autocomplete="current-password" placeholder="Backup password" aria-label="Encrypted backup password">
             <button id="importUnlockBtn" class="btn primary" type="button">Unlock backup</button>
@@ -521,7 +512,7 @@ What happened, or what I wish for:</textarea>
           <p class="note"><strong>Android app:</strong> update over the top — never uninstall first. If Android blocks the file, allow that source once, install, then turn it back off.</p>
           <p class="note"><strong>iPhone / iPad:</strong> export a backup in Safari before Add to Home Screen; the home-screen copy keeps its own journal.</p>
           <p class="note"><strong>Email:</strong> no public address is published here. Use the address where Joshua shared Radar, or copy the starter and paste it there.</p>
-          <p class="note">Never attach your journal, backup file, password, PIN, passphrase, or a child's name.</p>
+          <p class="note">Never attach your journal, backup file, password, passphrase, or a child's name.</p>
         </details>
         <p class="note">The diagnostic bundle names this build and where it runs, your current verse, your Level, and a device line — no journal, saved words, or notes. Nothing is sent; you choose where to paste it. Backup round-trip is machine-checked: an encrypted backup made to the published format opens with its password in the standalone decryptor and refuses a wrong password.</p>
         <a id="requestMailBtn" class="btn aa-full request-link" href="mailto:?subject=Radar%20for%20Truth%20request">✉ Email it instead — starter filled in</a>
@@ -1066,8 +1057,7 @@ What happened, or what I wish for:</textarea>
             you start carries what you chose to send. The .json
             backup is plain readable — anyone with the file can
             read or import it — so store it somewhere private.
-            PIN = screen lock, not encryption; journal
-            encryption uses a passphrase (Guide → Backup).
+            Device lock guards the screen; journal encryption uses a passphrase (Guide → Backup).
             Files are kept once opened, or all
             at once with Core Bible &amp; Guided (about 11 MB) or Full Reference Library — Download All (about 123 MB) in Settings → Offline, which asks the
             browser to keep them. Kept is not
@@ -1411,7 +1401,7 @@ What happened, or what I wish for:</textarea>
           <span class="study-door-state">Open ▸</span>
         </button>
         <div id="studyDoor-begin" class="study-door-body hidden">
-      <!-- Merge v848: Quiet Read is the featured starter inside Guided Trails, no separate entry. -->
+      <!-- Merge v849: Quiet Read is the featured starter inside Guided Trails, no separate entry. -->
       <!-- Next step v138: one clear card atop Study —
            Continue Reading when a plan is truly
            started, else Continue / saved return /
@@ -1820,9 +1810,6 @@ What happened, or what I wish for:</textarea>
             <button id="journalShareMd" class="btn secondary-action hidden" type="button" role="menuitem">Share journal</button>
             <button id="journalExportBackup" class="btn secondary-action" type="button" role="menuitem">Keep a copy — restore on a new phone (.json)</button>
             <p class="journal-overflow-head" aria-hidden="true">Locks</p>
-            <button id="journalLockSet" class="btn secondary-action" type="button" role="menuitem">Lock screen with a PIN — set</button>
-            <button id="journalLockNow" class="btn secondary-action hidden" type="button" role="menuitem">Lock screen now (PIN)</button>
-            <button id="journalLockRemove" class="btn secondary-action hidden" type="button" role="menuitem">Remove screen-lock PIN</button>
             <button id="journalEncryptSet" class="btn secondary-action" type="button" role="menuitem">Encrypt journal on this device (protects the words)</button>
             <button id="journalEncryptChange" class="btn secondary-action hidden" type="button" role="menuitem">Change journal passphrase</button>
             <button id="journalEncryptRemove" class="btn secondary-action hidden" type="button" role="menuitem">Remove journal encryption</button>
@@ -1847,10 +1834,6 @@ What happened, or what I wish for:</textarea>
            Save dock sticks in keyboard range;
            Journal Guide pill stands in flow at
            the end, never covering Save. -->
-      <div id="journalAutoSavePaused" class="journal-backup-milestone hidden" role="status">
-        <span>Auto-save paused — encrypted auto-save is on, but no backup password stands in this tab, so nothing plain was written and the disk backup may be behind. Enter the backup password in Settings → Backup and tick Encrypt auto-save to resume.</span>
-        <button id="journalAutoSavePausedOpen" class="btn primary" type="button">Open Backup</button>
-      </div>
       <div class="journal-mode-pills" role="group" aria-label="Writing mode: note or check-in">
         <button id="journalModeNote" class="btn segment selected" type="button"
           aria-pressed="true">✓ Note</button>
@@ -2194,7 +2177,7 @@ What happened, or what I wish for:</textarea>
           <p>Saved words grow in Study's garden. Time away costs nothing.</p></section>
         <section class="guide-chunk"><h4>7 · Study &amp; Settings</h4>
           <p>Study: one next step, then Topics · Trails · Plans · Doctrine · Concordance · Ebooks (The Pilgrim's Progress · All of Grace). Pills open choices. Garden rests last. Search finds an ebook by title or author; its text is searched once the book stands loaded here, or tap Index ebooks for Search in the results (sizes named first) to load both books on your tap and search again. Once a book stands loaded, its curated key-word glosses also stand in Search, labeled Ebook glossary (not Scripture). In Ebooks, chapters are seeds where a book has chapters and parts are seeds where it does not; introductions stand as seeds too, and the reading text opens part by part in popups — less scrolling, no wall of text. Key words here, references here, bookmarks, and About this book stand as seeds — tap one for its own popup, Close back exact; each paragraph carries one Paragraph seed for bookmark and note. Long chapters: Settings → Word Panel &amp; Marks seed → Reading page seed → Chapter scrubber puts a thumb bar in Read. Screen readers: Prose reading stands in Settings with the reading switches (not behind a seed) and on the first-run line — plain text, no button stop per word.</p>
-          <details class="faq-details"><summary id="guide-auto-save">Auto-save file — plain or encrypted?</summary><p class="note">Settings → Backup → Pick auto-save file overwrites one .json file after every journal save. Plain auto-save warns before the first overwrite — anyone with that file can read it. Tick Encrypt auto-save with a backup password typed above and the file seals instead; the password stands only in this tab's memory, never stored, and locking the journal or closing the tab forgets it — auto-save then skips rather than write plain, and Journal names auto-save paused with an Open Backup road until you enter the backup password again. If another Radar tab saves the journal while this tab holds the backup password, this tab hears a wordless same-device ping, fresh-reads the sealed journal, and flushes the encrypted file — the password itself never leaves this tab.</p></details>
+          <details class="faq-details"><summary id="guide-auto-save">Export backup — .json or .md?</summary><p class="note">Settings → Backup → Export .json (full restore) or Journal .md (readable copy). Screen PIN, portable .zip, and auto-save retired: your device lock guards the screen, a journal passphrase seals the journal, and old backups still import.</p></details>
           <details class="faq-details"><summary id="guide-aligned-more">A word stands more than once in the verse</summary><p class="note">When the Berean translators' alignment matches a word's occurrences to different original words, Radar claims no single root. The In this verse card lists each occurrence in order with its own root to dig, or tap the exact word in the verse. Nothing is guessed.</p></details>
           <details class="faq-details"><summary id="guide-screen-reader">Screen reader? Prose reading</summary><p class="note">Prose reading turns word buttons into plain text — no button stop per word. Turn it on at the very top of the page beside Skip to Scripture, on the first-run line, or in Settings with the reading switches (not behind a seed). Off returns tap-any-word reading. <strong>Alt+P</strong> toggles it mid-chapter without losing your verse. Your choice is kept on this device. Honest limit: automated checks guard the announcement road, focus return, and labels, but real TalkBack, NVDA, and VoiceOver testing has not been done yet — reports from screen-reader users are welcome through Make a request. Until a person runs it on a real device, we do not call it passed.</p></details>
           <p>Press <strong>?</strong> anytime outside a text box to open Keyboard shortcuts. Radar selection · Scripture quoted exactly. Settings: switches, then pills.</p></section>
