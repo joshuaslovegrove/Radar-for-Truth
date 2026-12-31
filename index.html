@@ -49,7 +49,7 @@ var u=document.querySelector('meta[property="og:url"]');if(u)u.setAttribute('con
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to Scripture</a>
-<button id="topProseBtn" class="skip-link prose-skip" type="button" aria-pressed="false" aria-keyshortcuts="Alt+P">Prose reading — plain text for screen readers, no button per word</button>
+<button id="topProseBtn" class="skip-link prose-skip" type="button" aria-pressed="false" aria-keyshortcuts="Alt+P" aria-label="Prose reading — plain text for screen readers, no button per word">Prose reading</button>
 <noscript><p class="noscript-note">This static page cannot read link parameters without JavaScript — GitHub Pages serves the same shell for every shared link. Matthew 6:33 (exact BSB) stands below. Chapter share pages stand in the <a href="sitemap.xml">chapter index</a>.</p></noscript>
 <script>/* Smooth switch v247: Trail arrival paints guarded from
    the first frame — no flash of tabs/Settings before app.js. */
@@ -106,7 +106,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
            control keeps its id and handler. -->
       <div id="settingsBuildInfo" class="settings-build-info hidden">
         <p class="note hidden" id="changeNote" role="status"></p>
-        <p class="note" id="settingsBuildNote">This copy: Web v854. Android 1.0.86 carries Web v854 — the same build, no skew. Scripture and your place are unaffected.</p>
+        <p class="note" id="settingsBuildNote">This copy: Web v855. Android 1.0.88 carries Web v855 — the same build, no skew. Scripture and your place are unaffected.</p>
       </div>
       <p class="settings-group-head">Everyday reading — text size and Level first</p> <!-- Settings v790/v796 -->
       <div id="settingsReadingBody" class="settings-reading-open settings-core" role="group" aria-label="Reading settings">
@@ -215,8 +215,8 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="journalPromptToggle" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="journalPromptToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
       </div>
       <div class="settings-switch-row">
-        <details class="display-fold"><summary>Theme variants — OLED · sepia · e-ink</summary><span class="settings-switch-label hidden" id="displayThemeLabel">Display <span class="settings-effect">OLED · sepia · e-ink</span></span>
-        <div class="aa-row display-theme-row" role="group" aria-labelledby="displayThemeLabel">
+        <details class="display-fold"><summary>Theme variants — OLED · sepia · e-ink</summary>
+        <div class="aa-row display-theme-row" role="group" aria-label="Theme variants">
           <button class="btn display-theme-btn" type="button" data-display-theme="standard" aria-pressed="true">Standard</button>
           <button class="btn display-theme-btn" type="button" data-display-theme="oled" aria-pressed="false">OLED</button>
           <button class="btn display-theme-btn" type="button" data-display-theme="sepia" aria-pressed="false">Sepia</button>
@@ -232,9 +232,6 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="hapticsToggle" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="hapticsToggleLabel"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
       </div>
       </div>
-      </div>
-      <div class="settings-seeds settings-summary-rows" role="group" aria-label="Journal and locks section">
-        <button id="settingsJournalSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Journal &amp; Locks</strong><span id="settingsJournalStatus">Device lock + passphrase</span></button>
       </div>
       <div id="backupReminder" class="backup-reminder hidden">
         <span id="backupReminderText"></span>
@@ -255,11 +252,6 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline Library &amp; Install</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
         </div>
       </div><div id="aaSettingsOffline" class="settings-popup-bodies">
-      <div id="settingsJournalBody" class="settings-popup-body hidden">
-        <p class="note" id="settingsJournalLockNote">Your device lock guards the screen; a journal passphrase seals the journal on this device. Neither opens a backup file. Screen PIN retired — any old PIN was removed, journal untouched.</p>
-        <button id="settingsJournalOpenBtn" class="btn primary aa-full" type="button">Open Journal locks</button>
-        <p class="note">Lock controls live in Journal ••• — one home, no duplicate switches here.</p>
-      </div>
       <div id="settingsListenBody" class="settings-popup-body hidden">
       <p class="aa-label" id="aaVoiceLabel">Listen voice</p>
       <select id="listenVoice" class="btn aa-full" aria-labelledby="aaVoiceLabel">
@@ -275,16 +267,17 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button class="btn aa-half settings-speed-btn" type="button" data-settings-speed="normal" aria-pressed="true">Normal</button>
         <button class="btn aa-half settings-speed-btn" type="button" data-settings-speed="faster" aria-pressed="false">Faster</button>
       </div>
-      <p class="aa-label" id="aaSleepLabel">Sleep timer</p>
+      <div class="settings-switch-row">
+        <span class="settings-switch-label" id="listenStopAfterSwitchLabel">Stop after chapter</span>
+        <button id="listenStopAfterSwitch" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="listenStopAfterSwitchLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
+      </div>
+      <p class="aa-label" id="aaSleepLabel">Sleep timer <span class="settings-effect">for continuous play</span></p>
       <div class="aa-row settings-sleep-row" role="group" aria-labelledby="aaSleepLabel">
         <button class="btn aa-half settings-sleep-btn selected" type="button" data-sleep="0" aria-pressed="true">Off</button>
         <button class="btn aa-half settings-sleep-btn" type="button" data-sleep="15" aria-pressed="false">15m</button>
         <button class="btn aa-half settings-sleep-btn" type="button" data-sleep="30" aria-pressed="false">30m</button>
       </div>
-      <div class="settings-switch-row">
-        <span class="settings-switch-label" id="listenStopAfterSwitchLabel">Stop after chapter</span>
-        <button id="listenStopAfterSwitch" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="listenStopAfterSwitchLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
-      </div>
+      <p class="aa-note hidden" id="listenSleepNote">Stop after chapter is on — the sleep timer matters when listening continues past the chapter.</p>
       </div>
       <div id="settingsBackupBody" class="settings-popup-body hidden">
         <!-- Minimalist cleanup v325: one calm
@@ -296,8 +289,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
           <button id="secretsInfoBtn" class="btn secondary-action backup-info-btn" type="button" aria-expanded="false" aria-controls="threeSecretMap">Two secrets info</button>
         </div>
         <div id="backupInfo" class="backup-info hidden">
-        <p class="note"><button id="backupRemindersToggle" class="btn secondary-action" type="button" aria-pressed="true">Reminders on ✓</button></p>
-        <p class="note"><strong>★ Export backup file</strong> — place, journal, plans, settings; unencrypted — store private, outside browser.</p>
+        <p class="note"><strong>★ Export backup file</strong> — place, journal, plans, settings; unencrypted — store private, outside browser. <strong>Share / send to another device</strong> sends that same file (AirDrop, Nearby Share, email, or Drive); on the other device: Settings → Backup → Import → Merge. Matching notes count once, never duplicated. No account, no cloud copy kept by Radar.</p>
         <details class="honesty-fold"><summary>Why?</summary>
           <p class="note">Store it outside the browser. Plain file is readable — keep it private.</p>
           <p class="note">Encrypted file needs its password. No password, no open.</p>
@@ -316,7 +308,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
           <div class="backup-row">
             <span class="backup-row-label">★ Make a backup — one file, everything:</span>
             <button id="exportBackupBtn" class="btn primary" type="button" aria-label="Export backup file">Export backup file</button>
-            <button id="shareBackupBtn" class="btn hidden" type="button" aria-label="Share app backup file">Share</button>
+            <button id="shareBackupBtn" class="btn hidden" type="button" aria-label="Share backup file — send to another device">Share / send to another device</button>
             <button id="recoverySheetBtn" class="btn secondary-action" type="button" aria-label="Make a printable recovery sheet">Recovery sheet</button>
           </div>
           <div class="backup-row backup-danger">
@@ -333,9 +325,6 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
             <input id="backupPasswordHint" type="text" maxlength="120" autocomplete="off" placeholder="Optional password hint (visible to anyone with the file)" aria-label="Optional backup password hint, visible to anyone with the file">
             <p class="note hint-warning hidden" id="backupHintWarning" role="status">This hint is plain in the file — anyone with the file can read it. Never put the password itself, or anything close to it, in the hint.</p>
             <label class="note recovery-confirm"><input id="recoverySheetConfirm" type="checkbox"> I saved or printed the recovery sheet (or keep the password in a password manager) — without the password this file cannot be opened.</label>
-          </div>
-          <div class="backup-row">
-            <button id="sendDeviceBtn" class="btn" type="button">Send to another device</button>
           </div>
           <div class="backup-row">
             <span class="backup-row-label">Journal copy only — no restore:</span>
@@ -362,6 +351,12 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
           </div>
         </div>
         <p id="backupStatus" class="note" role="status"></p>
+        <p class="note" id="settingsJournalLockNote">Journal locks: <span id="settingsJournalStatus">Device lock + passphrase</span>. Your device lock guards the screen; a journal passphrase seals the journal on this device. Neither opens a backup file. Screen PIN retired — any old PIN was removed, journal untouched. Lock controls live in Journal ••• — one home.</p>
+        <button id="settingsJournalOpenBtn" class="btn aa-full" type="button">Open Journal locks</button>
+        <div class="settings-switch-row">
+          <span class="settings-switch-label" id="backupRemindersLabel">Backup reminders <span class="settings-effect">quiet, only at milestones</span></span>
+          <button id="backupRemindersToggle" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="backupRemindersLabel"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
+        </div>
       </div>
       <div id="settingsOfflineBody" class="settings-popup-body hidden">
       <div class="offline-actions">
@@ -471,18 +466,7 @@ Phone or computer:
 What happened, or what I wish for:</textarea>
         <button id="requestCopyBtn" class="btn primary aa-full" type="button">Copy request starter</button>
         <button id="diagnosticCopyBtn" class="btn aa-full" type="button">Copy diagnostic bundle (3 lines, no journal)</button>
-        <details class="honesty-fold request-troubleshooting" id="requestTroubleshooting"><summary>Show troubleshooting</summary>
-          <p class="note"><strong>Android app:</strong> update over the top — never uninstall first. If Android blocks the file, allow that source once, install, then turn it back off.</p>
-          <p class="note"><strong>iPhone / iPad:</strong> export a backup in Safari before Add to Home Screen; the home-screen copy keeps its own journal.</p>
-          <p class="note"><strong>Email:</strong> no public address is published here. Use the address where Joshua shared Radar, or copy the starter and paste it there.</p>
-          <p class="note">Never attach your journal, backup file, password, passphrase, or a child's name.</p>
-        <p class="note">The diagnostic bundle names this build and where it runs, your current verse, your Level, and a device line — no journal, saved words, or notes. Nothing is sent; you choose where to paste it. Backup round-trip is machine-checked: an encrypted backup made to the published format opens with its password in the standalone decryptor and refuses a wrong password.</p>
-        </details>
-        <a id="requestMailBtn" class="btn aa-full request-link" href="mailto:?subject=Radar%20for%20Truth%20request">✉ Email it instead — starter filled in</a>
-        <details class="honesty-fold">
-          <summary>About Email it instead</summary>
-          <p class="note">Email opens your own mail app with the starter, app version, and current verse filled in. Add Joshua's address where he shared Radar, fill in your words, and send. Nothing is sent by Radar itself.</p>
-        </details>
+        <p class="note">No public email address is published here — copy the starter and paste it where Joshua shared Radar. Never attach your journal, backup file, password, passphrase, or a child's name. The diagnostic bundle names build, place, Level, and device — no journal; nothing is sent.</p>
         <p class="note" id="requestCopyStatus" role="status"></p>
         <a id="requestGithubBtn" class="btn aa-full request-link" href="https://github.com/joshuaslovegrove/Radar-for-Truth/issues/new/choose" target="_blank" rel="noopener">Open Radar request forms on GitHub (details pre-filled)</a>
         <a class="btn aa-full request-link" href="https://github.com/joshuaslovegrove/Adventure-Bible-Trail-/issues/new/choose" target="_blank" rel="noopener">Adventure Bible Trail requests</a>
@@ -506,8 +490,9 @@ What happened, or what I wish for:</textarea>
             the BSB in Compare KJV, labeled wherever it
             stands — a second familiar voice, never the
             reading text, never blended.</li>
-          <li>Clean page and Plain sense only present the
-            exact same BSB text — clean reading only,
+          <li>Reading view (Standard, Study marks,
+            Distraction-free, Plain sense only) presents the
+            exact same BSB text — presentation only,
             no second Bible bundled. Provenance register: every source names its edition, license, and attribution in ATTRIBUTION.md — public-domain and openly licensed (CC BY 4.0 / CC0) material are never presented as the same thing, and independent Hebrew/Greek scholarly review is still outstanding.</li>
         </ul></details>
         <details class="honesty-fold methodology-fold">
@@ -741,10 +726,10 @@ What happened, or what I wish for:</textarea>
             Word-by-word stands as original-language
             work plus the Reference Original order ribbon
             (STEPBible, below).</li>
-          <li><strong>Clean page:</strong> the Berean
-            Reader's Bible presentation on Radar's exact
-            BSB words — verse numbers and editorial
-            headings rested, no second text bundled,
+          <li><strong>Reading view:</strong> Standard, Study
+            marks, Distraction-free, and Plain sense only
+            present Radar's exact BSB words — marks and
+            chrome rested or shown, no second text bundled,
             nothing altered.</li>
           <li><strong>Lexicons &amp; Meanings:</strong> Strong's
             Hebrew (1894) &amp; Greek (1890) Dictionaries, public
@@ -1655,7 +1640,7 @@ What happened, or what I wish for:</textarea>
     </div>
     <div class="study-section hidden" id="study-section-foundations">
       <button id="studyFold-foundations" class="fold-head study-fold-head" type="button"
-        aria-expanded="false" aria-controls="studyBody-foundations">▸ Personal Foundations</button>
+        aria-expanded="false" aria-controls="studyBody-foundations">▸ Fill-in foundations — inside Guided Trails</button>
       <div id="studyBody-foundations" class="fold-body study-body hidden">
     <div class="card">
       <h2>Fill-in foundations — inside Guided Trails</h2>
@@ -1767,7 +1752,6 @@ What happened, or what I wish for:</textarea>
             aria-label="Journal export">
             <p class="journal-overflow-head" aria-hidden="true">Exports</p>
             <button id="journalExportMd" class="btn secondary-action" type="button" role="menuitem">Keep a copy — readable (.md)</button>
-            <button id="journalExportMatching" class="btn secondary-action hidden" type="button" role="menuitem">Export matching entries (.md)</button>
             <button id="journalShareMd" class="btn secondary-action hidden" type="button" role="menuitem">Share journal</button>
             <button id="journalExportBackup" class="btn secondary-action" type="button" role="menuitem">Keep a copy — restore on a new phone (.json)</button>
             <p class="journal-overflow-head" aria-hidden="true">Locks</p>
@@ -1843,9 +1827,9 @@ What happened, or what I wish for:</textarea>
           backed up</span></p>
         <details class="honesty-fold journal-privacy-fold">
           <summary>Learn more</summary>
-          <p class="note">Saved on this device. PIN = screen
-            lock, not encryption (Guide → Backup holds the
-            whole). If you tap
+          <p class="note">Saved on this device. Device lock guards the
+            screen; a journal passphrase seals the journal
+            (Guide → Backup holds the whole). If you tap
             🎙 Speak, the browser's dictation may send your voice
             to the browser maker's service to make text; Radar
             stores no audio, and you can type instead. An exported
@@ -2081,8 +2065,8 @@ What happened, or what I wish for:</textarea>
         <p class="note" data-bulletized="1">• <strong>Verses the BSB leaves blank.</strong> Sixteen verses stand blank in the BSB because the earliest manuscripts do not carry them. The KJV carries them, and Compare KJV says so plainly instead of hiding the difference.</p>
         <p class="note" data-bulletized="1">• <strong>Psalm titles.</strong> Where the KJV carries a title above a psalm, Compare KJV shows it labeled above verse 1 — never counted as a verse.</p>
         <p class="note" data-bulletized="1">• <strong>Word-by-word.</strong> Each English word with the Hebrew or Greek behind it. In Reference, a word study's <strong>Original order · word structure (morphology)</strong> shows the verse in original word order with each word's grammar. Untraced words say so plainly — nothing guessed.</p>
-        <p class="note" data-bulletized="1">• <strong>Plain sense only.</strong> Settings → Word Panel &amp; Marks seed → Word panel seed → Plain sense only: a clean page (no verse numbers, headings, or study marks), and tapping a word shows the word and its Plain sense only — no Strong's, Root, or Save foot. Untraced words still say so plainly, never guessed. Turn it off and Kid · Guided · Expand · Reference returns whole.</p>
-        <p class="note" data-bulletized="1">• <strong>Companion · Clean page.</strong> The Berean Reader's Bible idea on Radar's exact BSB words: Settings → Word Panel &amp; Marks seed → Reading page seed → Clean page rests verse numbers, editorial headings, and surrounding chrome for distraction-free clean reading; place, Prev/Next, Listen, Settings, and the eye exit stand. Every word still taps; tap the eye to exit and bring everything back.</p>
+        <p class="note" data-bulletized="1">• <strong>Plain sense only.</strong> One Reading view choice (Settings → Word Panel &amp; Marks seed → Reading page seed → Reading view): Distraction-free page, and tapping a word shows the word and its Plain sense only — no Strong's, Root, or Save foot. Untraced words still say so plainly, never guessed. Choose Standard and Kid · Guided · Expand · Reference returns whole.</p>
+        <p class="note" data-bulletized="1">• <strong>Distraction-free.</strong> The Berean Reader's Bible idea on Radar's exact BSB words: Settings → Word Panel &amp; Marks seed → Reading page seed → Reading view → Distraction-free rests verse numbers, editorial headings, and surrounding chrome; place, Prev/Next, Listen, Settings, and the eye exit stand. Every word still taps; tap the eye to exit and bring everything back.</p>
       </details>
       <details class="faq-details">
         <summary id="guide-connections">How do connections work?</summary>
@@ -2092,7 +2076,7 @@ What happened, or what I wish for:</textarea>
         <p class="note" data-bulletized="1">• <strong>▲ Historical reference</strong> — a dated dictionary or commentary (Easton 1897, Smith 1884, Jamieson-Fausset-Brown 1871, Henry 1706–1721), background, never Scripture.</p>
         <p class="note" data-bulletized="1">• <strong>◐ Editorial association</strong> — Radar chose to carry these together (a topic's verses, a hinge word). Judgment, labeled as judgment.</p>
         <p class="note" data-bulletized="1">• <strong>✎ Your note</strong> — your own Journal words mention it. On this device only; a locked journal contributes nothing.</p>
-        <p class="note" data-bulletized="1">Search is universal: Scripture, words, Strong's numbers, people and places (exact Easton/Smith headwords), topics, doctrines, trails (foundations inside), the ebook shelf, your saved words and notes stand in one results list, each chip labeled. Commentary search covers only commentary already loaded on this device — Radar never downloads megabytes just to search them. Family relations are never guessed. Radar does not include a counterargument list because it has no labeled source for one.</p>
+        <p class="note" data-bulletized="1">Search is universal: Scripture, words, Strong's numbers, people and places (exact Easton/Smith headwords), topics, doctrines, trails (fill-in foundations inside Guided Trails), Guides &amp; Threads, the ebook shelf, your saved words and notes stand in one results list, each chip labeled. Commentary search covers only commentary already loaded on this device — Radar never downloads megabytes just to search them. Family relations are never guessed. Radar does not include a counterargument list because it has no labeled source for one.</p>
       </details>
       <details class="faq-details">
         <summary>What will Radar never do?</summary>
@@ -2124,7 +2108,7 @@ What happened, or what I wish for:</textarea>
           <p>Study marks (Settings → Word Panel &amp; Marks seed → Reading page seed): solid underline means traced, dashed means aligned in this verse, faint dots mean not yet traced. Marks off, the page reads clean and every word still taps.</p>
           <p>Scripture stands in exact BSB words, never rewritten. Editorial headings are labeled, not Scripture.</p>
           <p><strong>Kid</strong> is its own level — goal: retell the story, then Check it in Scripture. <strong>Guided</strong> is the teacher — goal: learn the tools, about 10–15% of what Reference holds for a word, teaching how to use the resources. <strong>Expand</strong> is simple study in layman terms, about 50% of that same whole — goal: study one word whole, Root, Branch, and Fruit. <strong>Reference</strong> is the complete deep word study, the whole those percents measure against — goal: trace the evidence yourself. Doors opened show plain in Settings.</p>
-          <p><strong>Search</strong> quotes exact BSB; a word, phrase, reference, or Strong's number (H2617) finds it. <strong>Study</strong> arrangements carry a quiet ◐ line; verses stay exact, no streaks or scores. <strong>Journal</strong> saves on this device only — PIN and encryption stand in Journal ••• (Guide → Backup).</p></section>
+          <p><strong>Search</strong> quotes exact BSB; a word, phrase, reference, or Strong's number (H2617) finds it. <strong>Study</strong> arrangements carry a quiet ◐ line; verses stay exact, no streaks or scores. <strong>Journal</strong> saves on this device only — device lock guards the screen, a journal passphrase seals the journal in Journal ••• (Guide → Backup).</p></section>
         <section class="guide-chunk"><h4>4 · Root — original word</h4>
           <p>Original word, English-form count (not original-word occurrences), then Senses, Strong's, lexicon, Easton, Smith, and labeled dictionary pieces in order.</p>
           <p>Sources and years labeled. Untraced means not guessed.</p></section>
@@ -2135,10 +2119,10 @@ What happened, or what I wish for:</textarea>
           <p>Write a line if you like. <strong>Save to Journal</strong> saves word + note together. References become links.</p>
           <p>Saved words grow in Study's garden. Time away costs nothing.</p></section>
         <section class="guide-chunk"><h4>7 · Study &amp; Settings</h4>
-          <p>Study: one next step, then Topics · Trails · Plans · Doctrine · Concordance · Ebooks (The Pilgrim's Progress · All of Grace). Pills open choices. Garden rests last. Search finds an ebook by title or author; its text is searched once the book stands loaded here, or tap Index ebooks for Search in the results (sizes named first) to load both books on your tap and search again. Once a book stands loaded, its curated key-word glosses also stand in Search, labeled Ebook glossary (not Scripture). In Ebooks, chapters are seeds where a book has chapters and parts are seeds where it does not; introductions stand as seeds too, and the reading text opens part by part in popups — less scrolling, no wall of text. Key words here, references here, bookmarks, and About this book stand as seeds — tap one for its own popup, Close back exact; each paragraph carries one Paragraph seed for bookmark and note. Long chapters: Settings → Word Panel &amp; Marks seed → Reading page seed → Chapter scrubber puts a thumb bar in Read. Screen readers: Prose reading stands in Settings with the reading switches (not behind a seed) and on the first-run line — plain text, no button stop per word.</p>
+          <p>Study: one next step, then Topics · Guided Trails (fill-in foundations inside) · Plans · Doctrine · Concordance · Library — Guides &amp; Threads (Joshua's BSB studies) and Ebooks (The Pilgrim's Progress · All of Grace). Pills open choices. Garden rests last. Search finds an ebook by title or author; its text is searched once the book stands loaded here, or tap Index ebooks for Search in the results (sizes named first) to load both books on your tap and search again. Once a book stands loaded, its curated key-word glosses also stand in Search, labeled Ebook glossary (not Scripture). In Ebooks, chapters are seeds where a book has chapters and parts are seeds where it does not; introductions stand as seeds too, and the reading text opens part by part in popups — less scrolling, no wall of text. Key words here, references here, bookmarks, and About this book stand as seeds — tap one for its own popup, Close back exact; each paragraph carries one Paragraph seed for bookmark and note. Long chapters: Settings → Word Panel &amp; Marks seed → Reading page seed → Chapter scrubber puts a thumb bar in Read. Screen readers: Prose reading stands at the very top beside Skip to Scripture, in Settings with the reading switches (not behind a seed), and on Alt+P — plain text, no button stop per word.</p>
           <details class="faq-details"><summary id="guide-auto-save">Export backup — .json or .md?</summary><p class="note">Settings → Backup → Export .json (full restore) or Journal .md (readable copy). Screen PIN, portable .zip, and auto-save retired: your device lock guards the screen, a journal passphrase seals the journal, and old backups still import.</p></details>
           <details class="faq-details"><summary id="guide-aligned-more">A word stands more than once in the verse</summary><p class="note">When the Berean translators' alignment matches a word's occurrences to different original words, Radar claims no single root. The In this verse card lists each occurrence in order with its own root to dig, or tap the exact word in the verse. Nothing is guessed.</p></details>
-          <details class="faq-details"><summary id="guide-screen-reader">Screen reader? Prose reading</summary><p class="note">Prose reading turns word buttons into plain text — no button stop per word. Turn it on at the very top of the page beside Skip to Scripture, on the first-run line, or in Settings with the reading switches (not behind a seed). Off returns tap-any-word reading. <strong>Alt+P</strong> toggles it mid-chapter without losing your verse. Your choice is kept on this device. Honest limit: automated checks guard the announcement road, focus return, and labels, but real TalkBack, NVDA, and VoiceOver testing has not been done yet — reports from screen-reader users are welcome through Make a request. Until a person runs it on a real device, we do not call it passed.</p></details>
+          <details class="faq-details"><summary id="guide-screen-reader">Screen reader? Prose reading</summary><p class="note">Prose reading turns word buttons into plain text — no button stop per word. Turn it on at the very top of the page beside Skip to Scripture, or in Settings with the reading switches (not behind a seed). Off returns tap-any-word reading. <strong>Alt+P</strong> toggles it mid-chapter without losing your verse. Your choice is kept on this device. Honest limit: automated checks guard the announcement road, focus return, and labels, but real TalkBack, NVDA, and VoiceOver testing has not been done yet — reports from screen-reader users are welcome through Make a request. Until a person runs it on a real device, we do not call it passed.</p></details>
           <p>Press <strong>?</strong> anytime outside a text box to open Keyboard shortcuts. Radar selection · Scripture quoted exactly. Settings: switches, then pills.</p></section>
       </div>
       </div>
@@ -2614,9 +2598,7 @@ What happened, or what I wish for:</textarea>
           your own password stands beside the plain file. That file is plain readable:
           anyone who has it can read your journal or import it,
           so treat it like the journal itself and store it
-          somewhere private. An optional journal PIN lock hides the journal on screen (not encryption), so anyone
-          who opens Radar on this device, in this same
-          browser, can read the journal here too. Encrypt
+          somewhere private. Your device lock guards the screen. Encrypt
           journal on this device (Journal •••) protects the
           words themselves with a passphrase; without it
           nobody opens them, not even Radar, and there is
@@ -2688,8 +2670,7 @@ What happened, or what I wish for:</textarea>
           the app's own phone storage, where clearing browser data
           cannot reach them, and there are no download choices to
           make — the whole library is simply there. Download it yourself in
-          <strong>Settings → Offline → Android app</strong>, or tap
-          below. Android will ask you to allow installs from your
+          <strong>Settings → Offline → Android app</strong> — one install road. Android will ask you to allow installs from your
           browser or Files once — the steps there walk it, including
           turning that allowance back off. Updating is the same
           download installed over the top; never uninstall first, so
@@ -2700,7 +2681,7 @@ What happened, or what I wish for:</textarea>
           prepared but not yet published; Google Play is planned when
           funds allow — no account or tracking either way.</p>
         <p class="apk-update-callout"><strong>Update, don't uninstall</strong> — install over the old app so your journal and place stay. Coming from the oldest installed copy (1.0.18 or 1.0.19) works the same way: download the newest .apk, tap Install over the top, then open Radar and check your journal and place are still there. If anything looks missing, do not uninstall — export a backup if you can and make a request first.</p>
-        <a class="btn primary request-link" href="https://github.com/joshuaslovegrove/Radar-for-Truth/releases/latest/download/Radar-for-Truth.apk" download>⬇ Download the Android app (.apk)</a>
+        <button class="btn primary guide-install-btn" type="button" data-settings-link="offline" aria-label="Install app — open in Settings, Offline">Install in Settings → Offline</button>
       </details>
       <details class="faq-details">
         <summary id="guide-request">How do I make a request or report a problem?</summary>

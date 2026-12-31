@@ -1,14 +1,15 @@
-/* Bloat29+34 v854 (Joshua Dec 31 2026 Fix what's real, two witnesses): schematic map, share capsule level/word, Thread canvas door, Save-path recorder, lemma root chip, Right-now chips (aliases in Topics search), Go-deeper footer, Guide More/Topics one fold, Read-with toggle (prompts fold), print one pill, Reader merge into Reading view Plain sense only, subset plans behind More plans, graph+filters rest (edge list whole), word-fade dead code cut, orphan Foundations copy, Prose strip button cut (skip link stands), duplicate Check newer in Sources cut, troubleshooting+diagnostic one fold, reminder toggle into Backup info, Quick Export duplicate cut, scrubber into Reading page, Classroom fold, display variants beside Reading view. Spotlight/Auditor/Word Walks verified already rested/inside Sources/Guide More. Guides shelf stands separate from Ebooks (Joshua shelf). APK 1.0.87/v854. Cache v854. */
-/* Bloat v853 (Joshua Dec 31 2026 Fix what's real): txt/guided wizard/dual export/intermediate packs cut; Test merged into import preview; Guide Levels quiet fold, display fold; Collections+Garden one fold, legacy collections/garden data + backup import untouched; Plain sense/Classroom rest, not cut. APK 1.0.86/v853. Cache v854. */
-/* First reader v852 (Joshua Dec 31 2026): step 3 names Fruit; Done coach carries Share + Install decision doors after value; search placeholder names a verse example. APK 1.0.86/v852. Cache v854. */
-/* Scroll v851: Scroll vs Pages cut, continuous scroll only, scrubber stands, Pages setting migrates. Cache v854. */
-/* Reading view v850: grammar shapes Reference only; Clean page+Study marks merge into Reading view Standard/Study marks/Distraction-free, settings migrated. Cache v854. */
-/* Cut v849: Screen PIN/portable zip/auto-save retired; device lock+passphrase, Export json/md, imports stand. Cache v854. */
+/* Bloat21 v855 (Joshua Dec 31 2026 Fix what's real, two witnesses): Foundations host named Fill-in foundations inside Guided Trails + Guide stale copy fixed (Reading view roads, passphrase not PIN, Guides & Threads in Study list, Prose roads); troubleshooting fold cut (facts at point of use); Prose skip label short, full name in aria-label; Journal locks pointer merges into Backup bottom (seed/body cut); one Journal .md export, filtered-aware; Reminders standard switch row at Backup bottom; Theme label repeat cut; Listen Stop first, Sleep for continuous play quiet note; Share merges Send-to-device; Expand Picture one seed (concrete + root background labeled); sense spectrum behind one seed; search local strip behind one toggle with count; empty-recipient mailto cut; Guide install one road via Settings Offline. Bold text stands top core (vision access). Spotlight/lemma chip/breadcrumb/Reader view/Guide doors/Word Walks/Read-with verified standing. APK 1.0.88/v855. Cache v855. */
+/* Bloat29+34 v854 (Joshua Dec 31 2026 Fix what's real, two witnesses): schematic map, share capsule level/word, Thread canvas door, Save-path recorder, lemma root chip, Right-now chips (aliases in Topics search), Go-deeper footer, Guide More/Topics one fold, Read-with toggle (prompts fold), print one pill, Reader merge into Reading view Plain sense only, subset plans behind More plans, graph+filters rest (edge list whole), word-fade dead code cut, orphan Foundations copy, Prose strip button cut (skip link stands), duplicate Check newer in Sources cut, troubleshooting+diagnostic one fold, reminder toggle into Backup info, Quick Export duplicate cut, scrubber into Reading page, Classroom fold, display variants beside Reading view. Spotlight/Auditor/Word Walks verified already rested/inside Sources/Guide More. Guides shelf stands separate from Ebooks (Joshua shelf). APK 1.0.87/v854. Cache v855. */
+/* Bloat v853 (Joshua Dec 31 2026 Fix what's real): txt/guided wizard/dual export/intermediate packs cut; Test merged into import preview; Guide Levels quiet fold, display fold; Collections+Garden one fold, legacy collections/garden data + backup import untouched; Plain sense/Classroom rest, not cut. APK 1.0.86/v853. Cache v855. */
+/* First reader v852 (Joshua Dec 31 2026): step 3 names Fruit; Done coach carries Share + Install decision doors after value; search placeholder names a verse example. APK 1.0.86/v852. Cache v855. */
+/* Scroll v851: Scroll vs Pages cut, continuous scroll only, scrubber stands, Pages setting migrates. Cache v855. */
+/* Reading view v850: grammar shapes Reference only; Clean page+Study marks merge into Reading view Standard/Study marks/Distraction-free, settings migrated. Cache v855. */
+/* Cut v849: Screen PIN/portable zip/auto-save retired; device lock+passphrase, Export json/md, imports stand. Cache v855. */
 /* Merge v848 (Joshua Dec 31 2026): Personal Foundations 10 fill-ins fold into Guided Trails, Topics category removed; 3-Minute Quiet Read is featured starter trail inside Guided Trails, same engine, no separate entry. Content/progress preserved (radar.foundations, radar.guidedTrails unchanged). APK 1.0.82/v848. Cache v848. */
-/* First-run banners v847 (Joshua Dec 31 2026): initial screen prioritizes Start reading / Take a 30-second Word Walk; Install pill+whisper and Prose legend rest until coach/walk done or Start reading chosen, value before install ask. Top Prose skip-link (screen reader) and Settings install road stand. APK 1.0.81/v847. Cache v854. */
-/* Share stubs v846 (Joshua Dec 31 2026): dist/<book>/<chapter>/ stubs all 1,189 chapters, curated verse config, exact BSB OG/Twitter, noscript, ?verse redirect, generic 404. APK 1.0.80/v846. Cache v854. */
-/* Perf audit v845 (Joshua Yes, some spots laggy): coalesce async chapter re-renders, cache book validation, search scan prefilter + time-sliced index, long-chapter anchor re-land (content-visibility weighed, rested). Scripture whole in DOM, never virtualized. APK 1.0.79/v845. Cache v854. */
-/* Definition first v844 (Joshua Dec 31 2026 Yes + "Don't need wall of text"): aligned definition plain first under Not yet traced badge, one quiet line, explanation rest in alignment seed. APK 1.0.78/v844. Cache v854. */
+/* First-run banners v847 (Joshua Dec 31 2026): initial screen prioritizes Start reading / Take a 30-second Word Walk; Install pill+whisper and Prose legend rest until coach/walk done or Start reading chosen, value before install ask. Top Prose skip-link (screen reader) and Settings install road stand. APK 1.0.81/v847. Cache v855. */
+/* Share stubs v846 (Joshua Dec 31 2026): dist/<book>/<chapter>/ stubs all 1,189 chapters, curated verse config, exact BSB OG/Twitter, noscript, ?verse redirect, generic 404. APK 1.0.80/v846. Cache v855. */
+/* Perf audit v845 (Joshua Yes, some spots laggy): coalesce async chapter re-renders, cache book validation, search scan prefilter + time-sliced index, long-chapter anchor re-land (content-visibility weighed, rested). Scripture whole in DOM, never virtualized. APK 1.0.79/v845. Cache v855. */
+/* Definition first v844 (Joshua Dec 31 2026 Yes + "Don't need wall of text"): aligned definition plain first under Not yet traced badge, one quiet line, explanation rest in alignment seed. APK 1.0.78/v844. Cache v855. */
 /* Aligned definition plain v843 (Joshua Dec 31 2026 screenshot Acts 17:5 formed Expand: Word stage said no meaning shown, alignment seed buried in Root, heading clipped): aligned definition stands plain in Word stage, copy names it, glance heading clear room. APK 1.0.77/v843. Cache v843. */
 /* Aligned definitions v842 (Joshua Dec 31 2026 tapped Show aligned definitions): untraced aligned words show original + STEPBible gloss + Strong definition inside existing alignment seed, labeled aligned in this verse not form-traced, phrase whole per occurrence; Kid rests, supplied/no-alignment honest. APK 1.0.76/v842. Cache v842. */
 /* First stage v841 (Joshua Dec 31 2026 screenshot, Acts 17:11 eagerness Guided, "seems untraced words do that"): untraced dock Word/First/Fruit - showOnly("first") hid glance and every door (no door keyed first), blank body. First now shows the Root door behind its First mention popup; dock tap opens that popup; Close lands on honest untraced content. Swept Guided/Expand/Reference/Kid. APK 1.0.75/v841. Cache v841. */
@@ -5253,9 +5254,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 854;
-const ANDROID_RELEASE = "1.0.86"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 854;
+const RADAR_BUILD = 855;
+const ANDROID_RELEASE = "1.0.88"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 855;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -10333,13 +10334,8 @@ function paintLastBackup() {
   set("settingsBackupStatusTop", health);
   const tog = document.getElementById(
     "backupRemindersToggle");
-  if (tog) {
-    const on = backupSafetyState().reminders;
-    tog.textContent = on
-      ? "Reminders on \u2713" : "Reminders off";
-    tog.setAttribute("aria-pressed",
-      on ? "true" : "false");
-  }
+  if (tog) paintSwitch(tog,
+    backupSafetyState().reminders);
 }
 function savedItemsSinceExport() {
   const s = backupSafetyState();
@@ -12655,8 +12651,10 @@ function applyProseMode() {
   if (topProse) {
     topProse.setAttribute("aria-pressed", proseMode ? "true" : "false");
     topProse.textContent = proseMode
+      ? "Prose reading on" : "Prose reading";
+    topProse.setAttribute("aria-label", proseMode
       ? "Prose reading on \u2014 plain text, no button per word. Tap for word-by-word"
-      : "Prose reading \u2014 plain text for screen readers, no button per word";
+      : "Prose reading \u2014 plain text for screen readers, no button per word");
   }
   store.set("proseMode", proseMode);
   if (typeof renderChapter === "function" &&
@@ -14414,8 +14412,6 @@ function paintSwitch(btn, on) {
 const SETTINGS_SEEDS = [
   ["wordpanel", "settingsAdvancedBtn", "settingsAdvancedBody",
    "Word Panel & Marks \u2014 theme, marks and writing"],
-  ["journal", "settingsJournalSeed", "settingsJournalBody",
-   "Journal & Locks — device lock + passphrase"],
   ["listen", "settingsListenSeed", "settingsListenBody",
    "Listen — voice and speed"],
   ["backup", "settingsBackupSeed", "settingsBackupBody",
@@ -14594,6 +14590,8 @@ document.querySelectorAll(".settings-speed-btn")
     listenStopAfter = !listenStopAfter;
     store.set("listenStopAfter", listenStopAfter);
     paintSwitch(sw, listenStopAfter);
+    if (typeof paintListenSleep === "function")
+      paintListenSleep();
     if (typeof paintListen === "function") paintListen();
   });
 })();
@@ -14752,7 +14750,7 @@ function renderStudySection(id) {
 }
 const STUDY_LABELS = { plans: "Reading Plans",
   doctrine: "Follow the Doctrine",
-  foundations: "Personal Foundations", topics: "Topics",
+  foundations: "Fill-in foundations", topics: "Topics",
   trails: "Guided Trails" };
 let studyOpenSection = null;
 /* Study seeds: seed -> sections it holds. */
@@ -17034,7 +17032,7 @@ function buildStudyPopupBody(seed) {
        fold in here; progress rides radar.foundations
        unchanged, worksheet engine untouched. */
     const foundations = studyPopupGroup(body,
-      "Fill-in trails \u2014 Personal Foundations");
+      "Fill-in foundations \u2014 inside Guided Trails");
     const fProgress = foundationsProgress();
     let fComplete = 0, fQuestions = 0;
     FOUNDATIONS.forEach(ws => {
@@ -17798,7 +17796,7 @@ function renderGuidedTrailList(box) {
     openQuietRead(quietBtn));
   const fillH = document.createElement("h3");
   fillH.textContent =
-    "Fill-in trails \u2014 Personal Foundations";
+    "Fill-in foundations \u2014 inside Guided Trails";
   const fillList = document.createElement("div");
   fillList.className = "guided-trail-list";
   const fProg = foundationsProgress();
@@ -23317,6 +23315,10 @@ function paintListenSleep() {
     btn.setAttribute("aria-pressed", on ? "true" : "false");
     btn.classList.toggle("selected", on);
   });
+  const note = document.getElementById("listenSleepNote");
+  if (note) note.classList.toggle("hidden",
+    !(typeof listenStopAfter !== "undefined" &&
+      listenStopAfter));
 }
 /* Screen Wake Lock v329: held only while playing so the
    screen does not suspend speech mid-chapter; released
@@ -26769,7 +26771,7 @@ function paintStudyNext() {
   if (quick) {
     const label = quick.kind === "topic"
       ? "Topics: " + quick.name
-      : "Personal Foundations " + quick.name;
+      : "Fill-in foundations " + quick.name;
     show("Quick start — " + label + " \u2192",
       "Quick start for today: " + label + ". Open it.",
       () => {
@@ -27097,7 +27099,7 @@ function paintChapterBridge(texts) {
     btn.addEventListener("click", () =>
       openHingeDive(target.item, origin));
   } else {
-    btn.textContent = "Dig deeper: Personal Foundations #" +
+    btn.textContent = "Dig deeper: Fill-in foundations #" +
       target.sheet.n + " — " + target.sheet.title + " →";
     btn.setAttribute("aria-label", "Dig deeper: Personal " +
       "Foundations number " + target.sheet.n + ", " +
@@ -35806,14 +35808,19 @@ function appendMeaningBlock(parent, opts) {
       Object.assign({}, opts, { inlineSenses: true,
         /* Heavy shows the Septuagint links in-sheet */
         hideLxx: diveMode === "light" }));
+    /* Bloat21 v855: one Picture seed in Expand —
+       concrete ancient-world text and root
+       background together, labels kept distinct. */
+    let pictureHost = null;
     if (diveMode === "expand" && !walk) {
       const concreteHost = document.createElement("div");
       if (appendConcretePicture(concreteHost, opts)) {
-        const concretePill = seedPill(drawer,
-          "concrete-picture", "\u25cf",
-          "Concrete picture — the ancient world",
-          { freshClosed: true, popup: true });
-        concretePill.body.appendChild(concreteHost);
+        pictureHost = document.createElement("div");
+        const ch = document.createElement("p");
+        ch.className = "strongs-label";
+        ch.textContent =
+          "Concrete picture \u2014 the ancient world";
+        pictureHost.append(ch, concreteHost);
       }
     }
     /* Easton + Smith dictionary entries for this English
@@ -35843,15 +35850,41 @@ function appendMeaningBlock(parent, opts) {
         drawer.appendChild(dictHost);
       }
     }
-    rootPictureTexts(opts.strongs).forEach((text, i) => {
-      const rp = document.createElement("p");
-      rp.className = "root-picture";
-      rp.textContent = text;
-      if (i === 0) {
-        appendMicroTip(rp, "What the Root picture guard means", ROOT_TIP, "rootpicture");
+    const rootTextsHere = rootPictureTexts(opts.strongs);
+    if (diveMode === "expand" && !walk &&
+        (pictureHost || rootTextsHere.length)) {
+      const picPill = seedPill(drawer, "picture",
+        "\u25cf",
+        "Picture \u2014 ancient world & root background",
+        { freshClosed: true, popup: true });
+      if (pictureHost) picPill.body.appendChild(pictureHost);
+      if (rootTextsHere.length) {
+        const rh = document.createElement("p");
+        rh.className = "strongs-label";
+        rh.textContent =
+          "Root picture \u2014 background, not the meaning";
+        picPill.body.appendChild(rh);
+        rootTextsHere.forEach((text, i) => {
+          const rp = document.createElement("p");
+          rp.className = "root-picture";
+          rp.textContent = text;
+          if (i === 0) {
+            appendMicroTip(rp, "What the Root picture guard means", ROOT_TIP, "rootpicture");
+          }
+          picPill.body.appendChild(rp);
+        });
       }
-      drawer.appendChild(rp);
-    });
+    } else {
+      rootTextsHere.forEach((text, i) => {
+        const rp = document.createElement("p");
+        rp.className = "root-picture";
+        rp.textContent = text;
+        if (i === 0) {
+          appendMicroTip(rp, "What the Root picture guard means", ROOT_TIP, "rootpicture");
+        }
+        drawer.appendChild(rp);
+      });
+    }
     return;
   }
   /* Lemma view, natural order v309: plain and facts
@@ -35880,7 +35913,7 @@ function appendMeaningBlock(parent, opts) {
   const rootTexts = rootPictureTexts(opts.strongs);
   if (rootTexts.length) {
     const drawer = makeDrawer(opts.rootHost || parent,
-      "root", "Root picture — background, not the meaning");
+      "root", "Picture \u2014 root background, not the meaning");
     rootTexts.forEach((text, i) => {
       const rp = document.createElement("p");
       rp.className = "root-picture";
@@ -39177,8 +39210,13 @@ function appendSenses(parent, numbers, opts) {
             li.appendChild(b);
             list.appendChild(li);
           });
-          specSlot.append(head, pointsPill(
-            "About this spectrum", intro), list, peekHost);
+          /* Bloat21 v855: spectrum behind one seed;
+             basis + counts-not-fit warning inside. */
+          const specBody = document.createElement("div");
+          specBody.append(intro, list, peekHost);
+          specSlot.appendChild(pointsPill(
+            "Sense spectrum \u2014 what meanings are possible?",
+            specBody));
         }).catch(() => { /* senses stand; no spectrum guessed */ });
       }
       if (!opts.hideLxx && !hebrew && !Array.isArray(data) && data.x && data.x.length) {
@@ -39867,7 +39905,7 @@ function localMatchStrip(query) {
     .forEach(sheet => {
       if ((sheet.title + " " + (sheet.point || ""))
           .toLowerCase().includes(q)) {
-        chips.push(["\u25c6 Foundations: " + sheet.title,
+        chips.push(["\u25c6 Fill-in trail: " + sheet.title,
           "editorial", () => {
             showView("foundations");
             openWorksheet(sheet.id);
@@ -40018,10 +40056,23 @@ function localMatchStrip(query) {
     ? EBOOKS.filter(b => !window[b.global]) : [];
   const div = document.createElement("div");
   div.className = "search-result search-local-strip";
-  const label = document.createElement("p");
-  label.className = "note";
-  label.textContent = "Also here — connected:";
+  /* Bloat21 v855: connected chips behind one
+     toggle with count; kinds + exact returns
+     stand inside. */
+  const label = document.createElement("button");
+  label.type = "button";
+  label.className = "chip local-strip-toggle";
+  label.textContent = "Also here \u2014 connected";
+  label.setAttribute("aria-expanded", "false");
   div.appendChild(label);
+  const fold = document.createElement("div");
+  fold.className = "local-strip-fold hidden";
+  div.appendChild(fold);
+  label.addEventListener("click", () => {
+    const open = fold.classList.toggle("hidden") === false;
+    label.setAttribute("aria-expanded",
+      open ? "true" : "false");
+  });
   const row = document.createElement("div");
   row.className = "ref-list pill-wrap";
   const paintChips = () => {
@@ -40053,9 +40104,18 @@ function localMatchStrip(query) {
     });
     div.classList.toggle("hidden",
       !chips.length && !coldEbooks.length);
+    const total = chips.length +
+      (coldEbooks.length && diveMode !== "kid" ? 1 : 0);
+    label.textContent = "Also here \u2014 connected (" +
+      total + ")";
+    label.setAttribute("aria-label",
+      "Also here \u2014 connected, " + total +
+      " labeled roads. Tap to " +
+      (fold.classList.contains("hidden")
+        ? "show" : "hide") + " them");
   };
   paintChips();
-  div.appendChild(row);
+  fold.appendChild(row);
   if (coldEbooks.length && diveMode !== "kid") {
     const totalKb = coldEbooks.reduce((sum, b) =>
       sum + (parseInt(b.sizeLabel.replace(/[^0-9]/g, ""),
@@ -40091,7 +40151,7 @@ function localMatchStrip(query) {
           "claimed searched.";
       });
     });
-    div.appendChild(idxBtn);
+    fold.appendChild(idxBtn);
   }
   /* People & places: exact Easton/Smith headword
      only, checked async so search never waits. */
@@ -40157,7 +40217,7 @@ const CONN_KINDS = {
   trail: "\u27a4 Guided Trail",
   plan: "\u25a6 Reading plan",
   journal: "\u270e Journal", ebook: "\u25a5 Ebook",
-  foundations: "\u25c6 Foundations"
+  foundations: "\u25c6 Fill-in trail"
 };
 function connNode(kind, id, label) {
   return { kind, id: String(id), label };
@@ -47422,7 +47482,7 @@ function buildHingeHub(item) {
     t => "Topic: " + t.name,
     t => { showView("topics");
       if (topicOpeners[t.id]) topicOpeners[t.id](true, true); });
-  addGroup("Personal Foundations", data.sheets,
+  addGroup("Fill-in foundations", data.sheets,
     s => "Foundations #" + s.n + " — " + s.title,
     s => { showView("foundations"); openWorksheet(s.id); });
   return wrap;
@@ -47958,7 +48018,7 @@ function foundationsRefLabel(ref) {
 }
 function foundationsReturn(ws, qn) {
   return {
-    label: "Personal Foundations — worksheet " + ws.n +
+    label: "Fill-in foundations — worksheet " + ws.n +
       ", question " + qn,
     action: () => showView("foundations")
   };
@@ -48020,7 +48080,7 @@ function appendFoundationsText(parent, text, ctx) {
       jumpToRef([idx, ch, v], {
         endV,
         returnLabel: ctx.returnLabel ||
-          "Personal Foundations",
+          "Fill-in foundations",
         returnAction: withScrollRestore(ctx.returnAction ||
           (() => showView("foundations"))),
         originKey: "personal-foundations"
@@ -48082,7 +48142,7 @@ function openWorksheet(id) {
   const wsTrack = FOUNDATIONS.find(w => w.id === id);
   if (wsTrack && typeof trackStudy === "function") {
     trackStudy("foundations",
-      "Personal Foundations #" + wsTrack.n, { id });
+      "Fill-in foundations #" + wsTrack.n, { id });
   }
   renderFoundations();
   const detail = els.foundationsDetail;
@@ -48127,14 +48187,14 @@ function renderFoundationsDetail() {
   const point = document.createElement("p");
   point.className = "f-point";
   appendFoundationsText(point, ws.point, {
-    returnLabel: "Personal Foundations — worksheet " + ws.n,
+    returnLabel: "Fill-in foundations — worksheet " + ws.n,
     returnAction: () => showView("foundations")
   });
   card.append(h, point);
   ws.intro.forEach(text => {
     const p = document.createElement("p");
     appendFoundationsText(p, text, {
-      returnLabel: "Personal Foundations — worksheet " + ws.n,
+      returnLabel: "Fill-in foundations — worksheet " + ws.n,
       returnAction: () => showView("foundations")
     });
     card.appendChild(p);
@@ -48154,7 +48214,7 @@ function renderFoundationsDetail() {
   ws.dig.forEach(text => {
     const p = document.createElement("p");
     appendFoundationsText(p, text, {
-      returnLabel: "Personal Foundations — worksheet " + ws.n + ", dig deeper",
+      returnLabel: "Fill-in foundations — worksheet " + ws.n + ", dig deeper",
       returnAction: () => showView("foundations")
     });
     card.appendChild(p);
@@ -48170,7 +48230,7 @@ function renderFoundationsDetail() {
     const p = document.createElement("p");
     p.className = "f-closing";
     appendFoundationsText(p, text, {
-      returnLabel: "Personal Foundations — worksheet " + ws.n,
+      returnLabel: "Fill-in foundations — worksheet " + ws.n,
       returnAction: () => showView("foundations")
     });
     card.appendChild(p);
@@ -48419,7 +48479,7 @@ function renderFoundationsReflect(ws, text, i) {
   div.className = "f-reflect";
   const p = document.createElement("p");
   appendFoundationsText(p, text, {
-    returnLabel: "Personal Foundations — worksheet " + ws.n + ", reflect",
+    returnLabel: "Fill-in foundations — worksheet " + ws.n + ", reflect",
     returnAction: () => showView("foundations")
   });
   const area = document.createElement("textarea");
@@ -50151,29 +50211,12 @@ function setupBackup() {
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
     const shareBtn = $("shareBackupBtn");
     if (shareBtn) {
-      shareBtn.textContent = "Share to Files / iCloud";
+      shareBtn.textContent = "Share / send to Files / iCloud";
       shareBtn.setAttribute("aria-label",
         "Share app backup to Files or iCloud");
     }
   }
-  const sendDeviceBtn = $("sendDeviceBtn");
-  if (sendDeviceBtn) sendDeviceBtn.addEventListener(
-    "click", () => {
-      const shareBtn = $("shareBackupBtn");
-      if (canShareFiles() && shareBtn &&
-          !shareBtn.classList.contains("hidden")) {
-        shareBtn.click();
-      } else {
-        $("exportBackupBtn").click();
-      }
-      say("Send that backup file to your other " +
-        "device (AirDrop, Nearby Share, email, or " +
-        "Drive), then there: Settings \u2192 Backup " +
-        "\u2192 Import \u2192 Merge (keep both). " +
-        "Matching notes are counted once, never " +
-        "duplicated. No account, no cloud copy " +
-        "kept by Radar.");
-    });
+  /* Bloat21 v855: Share merges Send-to-device. */
   try {
     const importNotice =
       sessionStorage.getItem("radarImportNotice");
@@ -50799,36 +50842,56 @@ function setupBackup() {
     });
   });
   paintJournalLock();
-  /* Privacy v625: Export matching entries stands
-     in Journal More only while a filter stands,
-     count on the button, locked journal no road. */
+  /* Bloat21 v855: one Journal .md export,
+     filtered-aware. Filter standing: label names
+     matching count, file names filter+count, rest
+     stays out. No filter: readable whole copy.
+     Locked journal: no road. Plain warning +
+     recovery check stand (Privacy v625). */
+  const journalMdLocked = () =>
+    (typeof journalLockedNow === "function" &&
+      journalLockedNow()) ||
+    (journalEncryptionOn() && !journalCryptoCache);
   const paintJournalMatchingExport = () => {
-    const btn = $("journalExportMatching");
+    const btn = $("journalExportMd");
     if (!btn) return;
     const q = (typeof journalFilter === "string"
       ? journalFilter : "").trim();
-    const locked = (typeof journalLockedNow ===
-      "function" && journalLockedNow()) ||
-      (journalEncryptionOn() && !journalCryptoCache);
+    const locked = journalMdLocked();
     const count = q && !locked
       ? journalEntries().filter(e =>
           journalEntryMatches(e, q)).length : 0;
-    btn.classList.toggle("hidden", !q || locked);
+    btn.classList.toggle("hidden", locked);
     btn.textContent = armedPlainExport.has(btn.id)
-      ? "Tap again \u2014 plain readable, matching " +
-        count + (count === 1 ? " entry" : " entries")
-      : "Export matching entries (.md) \u2014 " +
-        count + (count === 1 ? " entry" : " entries");
+      ? "Tap again \u2014 plain readable" +
+        (q ? ", matching " + count +
+          (count === 1 ? " entry" : " entries") : "")
+      : q
+        ? "Keep a copy \u2014 matching entries (.md) \u2014 " +
+          count + (count === 1 ? " entry" : " entries")
+        : "Keep a copy \u2014 readable (.md)";
   };
-  const journalMenuMatching = $("journalExportMatching");
-  if (journalMenuMatching) {
-    journalMenuMatching.addEventListener("click", async () => {
+  const journalMenuExport = $("journalExportMd");
+  if (journalMenuExport) {
+    journalMenuExport.addEventListener("click", async () => {
       closeJournalOverflow();
       if (exportBusy) return;
+      if (journalMdLocked()) {
+        if (els.journalStatus) els.journalStatus.textContent =
+          "Journal is locked \u2014 unlock it first; no copy was made.";
+        return;
+      }
       const q = (typeof journalFilter === "string"
         ? journalFilter : "").trim();
-      if (!q) return;
-      if (!plainExportArmed(journalMenuMatching)) {
+      if (!q) {
+        $("exportJournalBtn").click();
+        if (els.journalStatus) {
+          els.journalStatus.textContent =
+            "Journal export started \u2014 checking recovery first.";
+        }
+        return;
+      }
+      if (!plainExportArmed(journalMenuExport)) {
         paintJournalMatchingExport();
         return;
       }
@@ -50866,17 +50929,6 @@ function setupBackup() {
       } finally {
         exportBusy = false;
         paintJournalMatchingExport();
-      }
-    });
-  }
-  const journalMenuExport = $("journalExportMd");
-  if (journalMenuExport) {
-    journalMenuExport.addEventListener("click", () => {
-      closeJournalOverflow();
-      $("exportJournalBtn").click();
-      if (els.journalStatus) {
-        els.journalStatus.textContent =
-          "Journal export started \u2014 checking recovery first.";
       }
     });
   }
@@ -51515,7 +51567,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v854";
+const OFFLINE_CACHE = "radar-reference-completion-v855";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -55102,7 +55154,6 @@ setupGuideStartChoices();
   const btn = document.getElementById("requestCopyBtn");
   const box = document.getElementById("requestStarter");
   const status = document.getElementById("requestCopyStatus");
-  const mailBtn = document.getElementById("requestMailBtn");
   const levelName = () => ({ kid: "Kid", light: "Guided",
     expand: "Expand", heavy: "Reference" })[
     typeof diveMode !== "undefined" ? diveMode : ""] ||
@@ -55192,13 +55243,7 @@ setupGuideStartChoices();
         encodeURIComponent(requestBody());
     });
   });
-  if (mailBtn) {
-    mailBtn.addEventListener("click", () => {
-      mailBtn.href = "mailto:?subject=" +
-        encodeURIComponent("Radar for Truth request") +
-        "&body=" + encodeURIComponent(requestBody());
-    });
-  }
+  /* Bloat21 v855: empty-recipient mailto cut; Copy starter + GitHub stand. */
   if (!btn || !box) return;
   btn.addEventListener("click", async () => {
     try {

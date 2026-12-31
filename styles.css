@@ -9232,3 +9232,7 @@ body{overflow-x:clip}
 body.first-run-value #installPillBtn,
 body.first-run-value #installWhisper,
 body.first-run-value #marksLegend{display:none !important}
+
+/* Bloat21 v855: local strip toggle + fold. */
+.local-strip-toggle{margin:4px 0}
+.local-strip-fold{margin-top:6px}
