@@ -1,4 +1,4 @@
-/* Guides & Threads shelf v836: PDFs lazy, Full offline only. Cache v838. */
+/* Guide seeds v839: all 108 guides read by seeds, lazy per-guide data, Full offline only. Cache v839. */
 /* Root more door v833: Expand Root ends More roots in Reference; Guided Root More roots in Expand. Cache v835. */
 /* Guide beside Build v831: Guide in Settings head row, tab-bar clear room. Cache v831. */
 /* Study seeds v829: Study doors open capped popups, less scrolling. Cache v829. */
@@ -1037,7 +1037,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v838";
+const CACHE = "radar-reference-completion-v839";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1117,7 +1117,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 838 });
+          build: 839 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });

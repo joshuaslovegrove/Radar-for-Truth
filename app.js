@@ -1,3 +1,4 @@
+/* Guide seeds v839 (Joshua Dec 31 2026 "Seed all 108 guides"): every Guides & Threads guide read by seeds - lazy per-guide data, section seeds, passage + inline verse seeds exact BSB Open in Read Back exact, Print whole stands. APK 1.0.73/v839. Cache v839. */
 /* Guide seeds pilot v838 (Joshua Dec 31 2026 draft): The Talents read by seeds - 7 section seeds, verse seed exact BSB, Open in Read Back exact, Print whole stands. APK 1.0.72/v838. Cache v838. */
 /* Guides category tap v837 (Joshua Dec 30 2026 11:43 PM phone: Guides categories visible, tapping would not enter - swap onClose refilled stack, study tap bounced to categories; rest swapped-out onClose during swap, Close walks back exact; popup slot flex min-height 0 so path/intro never overlap at large text): category -> study -> Open/Print -> Close exact. APK 1.0.71/v837. Cache v837. */
 /* Guides & Threads shelf v836: 108 Joshua BSB guides in Study Library, category/study seeds, Open PDF + Print, lazy, Full offline only. APK 1.0.70/v836. Cache v836. */
@@ -5234,9 +5235,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 838;
-const ANDROID_RELEASE = "1.0.72"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 838;
+const RADAR_BUILD = 839;
+const ANDROID_RELEASE = "1.0.73"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 839;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -14331,7 +14332,7 @@ const SETTINGS_SEEDS = [
   ["backup", "settingsBackupSeed", "settingsBackupBody",
    "Backup & Portability — export and import"],
   ["offline", "settingsOfflineSeed", "settingsOfflineBody",
-   "Offline Library & Install — Core (about 11 MB) / Full (about 121 MB)"],
+   "Offline Library & Install — Core (about 11 MB) / Full (about 123 MB)"],
   ["sources", "settingsSourcesSeed", "settingsSourcesBody",
    "Sources, Audit & Requests"],
   ["request", "settingsRequestSeed", "settingsRequestBody",
@@ -16379,33 +16380,72 @@ const GUIDE_SHELF = [
 ["Standalone & Kit", "House Built on the Word", "data/guides/study-house-built-on-the-word-bsb.pdf.b64", 71, 177],
 ["Standalone & Kit", "New Believer Kit (Print)", "data/guides/new-believer-kit-print-bsb.pdf.b64", 37, 114]
 ].map(r => ({ cat: r[0], title: r[1], file: r[2], pages: r[3], kb: r[4] }));
-/* Guide seeds pilot v838 (Joshua Dec 31 2026 "Ok do a draft"): one guide, The Talents, read by seeds. Sections extracted from Joshua's PDF; his words labeled beside Scripture, verse seed shows exact BSB from the app text (checked against PDF quotes), Open in Read with Back exact. Print whole stands. Draft only - other 107 guides stay PDF shelf until Joshua judges the feel. */
-const GUIDE_PILOT_TALENTS = [{"title": "Introduction", "ref": null, "body": "The parable of the talents is the Lord's own picture of stewardship. A master going on a journey hands his money to his servants — different amounts, on purpose — and then he goes away. What the servants do while he is gone is the whole story. Jesus told this parable to teach us what He expects in the days of His absence: not that we guard what He gave us in fear, but that we put it to work for Him. Over five days we will walk through the parable piece by piece — the giving, the reckoning, the servant who buried his talent, the sober ending — and then hear Peter tell us what our own gifts are for. We will not soften the hard parts; Jesus did not. But we will also see the master's gladness over servants who simply used what was in their hand.", "think": [], "step": "", "prayer": ""}, {"title": "Day 1 — Each According to His Own Ability", "ref": ["Matthew", 25, 15, 17], "body": "The master did not give every servant the same amount, and the difference was not favouritism. He gave to each according to his own ability — he knew his servants, and he fitted the trust to the man. That alone should end our habit of comparing trusts. The servant with two talents was not a lesser servant; he was a servant with a different measure. And notice what the first two servants did: they went at once and put the money to work, and in time it doubled. They were not handed a miracle; they were handed capital and time, and they used both. Stewardship works the same way now. God gives different people different measures — of money, of strength, of skill, of years — and He is not confused about who got what. He fitted your trust to you. The question is never, \"Why did he get five and I get two?\" The question is, \"Am I putting what I actually have to work for the Master, while there is time?\"", "think": ["What \"talents\" — money, skills, time, influence — has God actually placed in your hand?", "How much time do you spend comparing your measure with someone else's?"], "step": "Write down the main things God has entrusted to you, and thank Him for the measure He chose.", "prayer": "Lord, You fitted my trust to my ability. Keep me from comparing, and set me to work with what I have."}, {"title": "Day 2 — The Reckoning", "ref": ["Matthew", 25, 19, 21], "body": "\"After a long time\" — stewardship is a long obedience, not a weekend project. The master was gone long enough for the work to bear fruit, long enough for habits to set, long enough for servants to forget he might come back. But he did come back, and he settled accounts with them. Every steward should let that settle in: there will be an accounting. It is not a threat hanging over us; it is simply the nature of trust. What was given will be asked about. And see how the first servant reports. He does not strut; he almost sounds glad and surprised — \"Master, you entrusted me with five talents. See, I have gained five more.\" He remembers whose money it was, even in the moment of success. The master's answer is pure gladness: Well done; more trust; and best of all, enter into my joy. The reckoning, for the faithful, is not a day to dread. It is the day the long work is seen, named, and celebrated by the Master Himself.", "think": ["Do you live as if an accounting is coming, or as if the Master were never returning?", "What would you want to be able to say to Him about what He gave you?"], "step": "Look at one entrusted thing — your week's hours, for instance — and ask, \"Is this working for the Master, or just passing?\"", "prayer": "Lord, You will return and settle accounts with Your servants. Help me work today in a way I will be glad to report."}, {"title": "Day 3 — The Servant Who Buried It", "ref": ["Matthew", 25, 24, 28], "body": "Now the hard part of the parable, and we will not skip it. The one-talent servant did not steal the money or waste it on pleasure. He buried it, and returned it intact. By some measures he looks careful. But his master calls him wicked and lazy, and the reason is in the servant's own words: \"I was afraid.\" His view of his master was twisted — he pictured a hard, grasping man — and that wrong picture produced a fearful, do-nothing stewardship. The master answers him on his own terms: even if you believed that of me, the money should at least have gone to the bankers and earned something. In other words, there was no level of effort too small to count — but doing nothing counted for nothing. Here is the lesson for us: fear is not humility, and burying a gift is not keeping it safe. A talent unused does not honour the Master; it accuses Him. Whatever God has put in your hand — even if it feels like the smallest share — He expects it in the ground of real life, working, not wrapped in a cloth of excuses.", "think": ["Is there a gift or duty you have \"buried\" out of fear — of failing, or of what people would say?", "What is your smallest next step to put it to work?"], "step": "Take one small, real action today with something you have been holding back — a call, an offer of help, a first attempt.", "prayer": "Lord, forgive my fearful hiding. Give me courage to put what You gave me to work, however small it seems."}, {"title": "Day 4 — Taken Away", "ref": ["Matthew", 25, 29, 30], "body": "Jesus ends the parable with words we should read slowly and honestly. The pattern of His kingdom is that use brings increase and neglect brings loss: the servant who put his talent to work received more; the servant who hid his lost even the one he had, and was thrown out as worthless. This is a solemn ending, and it is meant to be. Stewardship is not a game with no stakes; how we treat the Master's trust matters eternally. We should not twist these verses into a promise that God makes faithful people rich in money — the parable is about the kingdom, the Master's return, and judgment, not about investment returns. What it does teach, plainly, is that God takes our stewardship seriously, and so must we. Gifts grow by use or wither by hiding — in money, in skill, in mercy, in every part of life. The man who practises his gift finds it stronger; the man who buries it finds, at last, that he has nothing to show. Let the seriousness of this ending do its proper work: not panic, but resolve. Use what you have, for the Master who gave it.", "think": ["Which of your gifts is growing by use, and which is withering by neglect?", "How does the seriousness of this ending change the way you treat ordinary trusts?"], "step": "Choose the most neglected gift on your list from Day 1 and use it once today, however simply.", "prayer": "Lord, keep me from being a worthless servant. Stir me to use, for You, everything You have given."}, {"title": "Day 5 — Gifts Are for Serving", "ref": ["1 Peter", 4, 10, 10], "body": "Peter brings the parable home to the church. Each of you — not a gifted few — has received a gift, and every gift has a direction: use it to serve one another. God's gifts were never meant to terminate on us. They pass through our hands to other people, and in the passing we are called good stewards of the manifold grace of God. Manifold means many-sided, many-coloured: God's grace comes in more shapes than we can count — a listening ear, a strong back, a spare room, a way with words, a steady income, a talent for fixing what is broken. One person's gift does not look like another's, and that is by design. The church is a household full of stewards, each handling a different piece of the Master's grace for the good of the rest. So the final word of this study is simple: your gift is not mainly about you. It is God's grace addressed to somebody else, delivered by your hands. Find who it is for, and do not keep it buried.", "think": ["What gift of yours most clearly exists for other people's good?", "Who around you might God intend to reach through what He gave you?"], "step": "Use one gift today deliberately for somebody else — serve, encourage, fix, feed, or listen — and expect nothing back.", "prayer": "Father, make me a good steward of Your many-sided grace. Show me who my gifts are for."}, {"title": "Closing", "ref": null, "body": "The Master is still away, and His servants are still at work — that is the age we live in. He fitted your trust to your ability, He will return and settle accounts in gladness with the faithful, and He takes buried gifts seriously. Whatever is in your hand today, put it to work for Him and for people. That is the whole parable, and it is enough.", "think": [], "step": "", "prayer": ""}];
-function guidePilotVersePopup(btn, sec) {
-  const [book, ch, a, b] = sec.ref;
+/* Guide seeds v839 (Joshua Dec 31 2026 "Seed all
+   108 guides", after the Talents pilot "Yes I
+   like it"): all 108 guides read by seeds. Lazy
+   per-guide data files (data/guide-seeds/), section
+   seeds extracted from Joshua's PDFs, his words
+   labeled beside Scripture never Scripture itself;
+   passage-heading and reliable inline references
+   are verse seeds showing exact BSB from the app
+   text, Open in Read with Back exact. Quoted
+   passage blocks rest where the verse seed carries
+   exact BSB. Print whole stands. Print-form pages
+   (New Believer journal/tracker/book map) name
+   the PDF road plainly. */
+function guideSeedSlug(g) {
+  return g.file.split("/").pop().replace(".pdf.b64", "");
+}
+function guideSeedFile(g) {
+  return "data/guide-seeds/" + guideSeedSlug(g) + ".js";
+}
+function loadGuideSeeds(g) {
+  const slug = guideSeedSlug(g);
+  const have = window.RADAR_GUIDE_SEEDS &&
+    window.RADAR_GUIDE_SEEDS[slug];
+  if (have && Array.isArray(have.sections)) {
+    return Promise.resolve(have);
+  }
+  return loadShard(guideSeedFile(g)).then(() => {
+    const data = window.RADAR_GUIDE_SEEDS &&
+      window.RADAR_GUIDE_SEEDS[slug];
+    if (!data || !Array.isArray(data.sections) ||
+        !data.sections.length) {
+      throw new Error("empty guide seed file");
+    }
+    return data;
+  });
+}
+function guideRefLabel(ref) {
+  const [book, ch, a, ch2, b] = ref;
+  if (ch === ch2 && a === b) return book + " " + ch + ":" + a;
+  if (ch === ch2) return book + " " + ch + ":" + a + "–" + b;
+  return book + " " + ch + ":" + a + "–" + ch2 + ":" + b;
+}
+function guideVersePopup(btn, g, ref) {
+  const [book, ch, a, ch2, b] = ref;
   const idx = BOOKMETA.findIndex(x => x.name === book);
-  const label = book + " " + ch + ":" + a + (b > a ? "\u2013" + b : "");
+  const label = guideRefLabel(ref);
   const body = document.createElement("div");
-  body.className = "study-seed-popup-body guide-pilot-verse";
+  body.className = "study-seed-popup-body guide-seed-verse";
   const intro = document.createElement("p");
   intro.className = "study-popup-intro";
-  intro.textContent = "Exact BSB text. Joshua's study quotes this passage; the words below are Scripture itself.";
+  intro.textContent = "Exact BSB text. Joshua's study points to this passage; the words below are Scripture itself.";
   body.appendChild(intro);
   const p = document.createElement("p");
-  p.className = "ref-preview guide-pilot-verse-text";
-  p.textContent = "Loading verse\u2026";
+  p.className = "ref-preview guide-seed-verse-text";
+  p.textContent = "Loading verse…";
   body.appendChild(p);
   const read = document.createElement("button");
-  read.type = "button"; read.className = "btn primary guide-pilot-read";
-  read.textContent = "Open in Read \u00b7 " + label;
+  read.type = "button"; read.className = "btn primary guide-seed-read";
+  read.textContent = "Open in Read · " + label;
   read.addEventListener("click", () => {
-    /* Guide pilot: keep the exact popup layers
-       (verse over Library, onClose chain to
-       section, Talents, category, Guides) so
-       Back reopens this verse popup whole. */
+    /* Keep exact popup layers so Back reopens
+       this verse popup whole. */
     const layers = seedPopupStack.slice();
-    jumpToRef([idx, ch, a], { endV: b,
-      returnLabel: "The Talents",
+    jumpToRef([idx, ch, a], {
+      endV: ch === ch2 ? b : a,
+      returnLabel: g.title,
       returnAction: () => {
         showView("study");
         layers.forEach((st, i) =>
@@ -16416,57 +16456,76 @@ function guidePilotVersePopup(btn, sec) {
   body.appendChild(read);
   ensureBook(idx).then(() => {
     const bk = window.RADAR_BOOKS[book];
-    const verses = bk && bk.chapters[ch - 1] &&
-      bk.chapters[ch - 1].slice(a - 1, b);
-    p.textContent = verses && verses.length
+    const verses = [];
+    if (bk) {
+      for (let c = ch; c <= ch2; c++) {
+        const chap = bk.chapters[c - 1] || [];
+        const from = c === ch ? a - 1 : 0;
+        const to = c === ch2 ? b : chap.length;
+        verses.push(...chap.slice(from, to));
+      }
+    }
+    p.textContent = verses.length
       ? verses.join(" ") : "Verse text could not be loaded.";
   }).catch(() => {
-    p.textContent = "Verse text could not be loaded \u2014 Open in Read still tries.";
+    p.textContent = "Verse text could not be loaded — Open in Read still tries.";
   });
-  openNestedStudyPopup(btn, body, label + " \u2014 exact BSB");
+  openNestedStudyPopup(btn, body, label + " — exact BSB");
 }
-function guidePilotSectionPopup(btn, sec) {
+function guideSectionPopup(btn, g, sec) {
   const body = document.createElement("div");
-  body.className = "study-seed-popup-body guide-pilot-section";
+  body.className = "study-seed-popup-body guide-seed-section";
   const intro = document.createElement("p");
   intro.className = "study-popup-intro";
-  intro.textContent = "Joshua Lovegrove's words, beside Scripture \u2014 never Scripture itself. Draft seed reading of The Talents; Print keeps the whole guide.";
+  intro.textContent = "Joshua Lovegrove's words, beside Scripture — never Scripture itself. Print keeps the whole guide.";
   body.appendChild(intro);
-  if (sec.ref) {
-    const list = studyPopupGroup(body, "The passage");
-    const [book, ch, a, b] = sec.ref;
-    list.appendChild(studyPopupChoice(
-      book + " " + ch + ":" + a + (b > a ? "\u2013" + b : ""),
-      "", "Exact BSB \u00b7 Open in Read inside",
-      vbtn => guidePilotVersePopup(vbtn, sec),
-      false, { preview: true }));
-  }
-  const p = document.createElement("p");
-  p.className = "guide-pilot-body";
-  p.textContent = sec.body;
-  body.appendChild(p);
-  if (sec.think && sec.think.length) {
-    const h = document.createElement("h3");
-    h.className = "study-popup-group"; h.textContent = "Think on this";
-    body.appendChild(h);
-    const ul = document.createElement("ul");
-    sec.think.forEach(q => {
-      const li = document.createElement("li");
-      li.textContent = q; ul.appendChild(li);
+  const addRefs = (refs, label) => {
+    if (!refs || !refs.length) return;
+    const list = studyPopupGroup(body, label);
+    refs.forEach(ref => list.appendChild(studyPopupChoice(
+      guideRefLabel(ref), "", "Exact BSB · Open in Read inside",
+      vbtn => guideVersePopup(vbtn, g, ref),
+      false, { preview: true })));
+  };
+  addRefs(sec.r, "The passage");
+  (sec.p || []).forEach(para => {
+    if (para.startsWith("## ")) {
+      const h = document.createElement("h3");
+      h.className = "study-popup-group";
+      h.textContent = para.slice(3);
+      body.appendChild(h);
+    } else {
+      const p = document.createElement("p");
+      p.className = "guide-seed-body";
+      p.textContent = para;
+      body.appendChild(p);
+    }
+  });
+  addRefs(sec.i, "References in this section");
+  openNestedStudyPopup(btn, body, sec.t + " — " + g.title);
+}
+function guideSeedsPopup(btn, g) {
+  const body = document.createElement("div");
+  body.className = "study-seed-popup-body guide-seeds-body";
+  const intro = document.createElement("p");
+  intro.className = "study-popup-intro";
+  intro.textContent = "Loading sections…";
+  body.appendChild(intro);
+  openNestedStudyPopup(btn, body, g.title + " — read by seeds");
+  loadGuideSeeds(g).then(data => {
+    intro.textContent = data.sections.length +
+      " sections · Joshua's words beside Scripture. Tap a section; verse seeds inside show exact BSB.";
+    const list = studyPopupGroup(body, "Sections");
+    data.sections.forEach(sec => {
+      const refs = (sec.r || []).map(guideRefLabel).join(" · ");
+      list.appendChild(studyPopupChoice(
+        sec.t, "", refs || "Joshua's words",
+        sbtn => guideSectionPopup(sbtn, g, sec),
+        false, { preview: true }));
     });
-    body.appendChild(ul);
-  }
-  [["Today's step", sec.step], ["Prayer", sec.prayer]]
-    .forEach(([label, text]) => {
-      if (!text) return;
-      const q = document.createElement("p");
-      q.className = "guide-pilot-step";
-      const s = document.createElement("strong");
-      s.textContent = label + ": ";
-      q.append(s, document.createTextNode(text));
-      body.appendChild(q);
-    });
-  openNestedStudyPopup(btn, body, sec.title + " \u2014 The Talents");
+  }).catch(() => {
+    intro.textContent = "Sections could not be loaded. Open PDF and Print still stand in the guide popup.";
+  });
 }
 function guideStudyPopup(btn, g) {
   const body = document.createElement("div");
@@ -16487,21 +16546,15 @@ function guideStudyPopup(btn, g) {
   print.textContent = "Print";
   print.addEventListener("click", () => printGuidePdf(g));
   body.appendChild(print);
-  if (g.file.includes("the-talents")) {
-    const pilot = studyPopupGroup(body,
-      "Read by seeds \u2014 draft");
-    GUIDE_PILOT_TALENTS.forEach(sec =>
-      pilot.appendChild(studyPopupChoice(
-        sec.title, "",
-        sec.ref ? sec.ref[0] + " " + sec.ref[1] + ":" +
-          sec.ref[2] + (sec.ref[3] > sec.ref[2]
-            ? "\u2013" + sec.ref[3] : "") : "Joshua's words",
-        sbtn => guidePilotSectionPopup(sbtn, sec),
-        false, { preview: true })));
-  }
+  const seeds = studyPopupGroup(body, "Read by seeds");
+  seeds.appendChild(studyPopupChoice(
+    "Read by seeds", "",
+    "Sections · verse seeds · exact BSB",
+    sbtn => guideSeedsPopup(sbtn, g),
+    false, { preview: true }));
   const note = document.createElement("p");
   note.className = "note guide-lazy-note";
-  note.textContent = "Downloads only when you open it. Full Reference Library keeps all 108 offline; Core stays light. Print opens the print road — if this device blocks it, Open PDF and use its print icon.";
+  note.textContent = "Sections and PDF download only when you open them. Full Reference Library keeps all 108 guides and their sections offline; Core stays light. Print opens the print road — if this device blocks it, Open PDF and use its print icon.";
   body.appendChild(note);
   openNestedStudyPopup(btn, body, g.title);
 }
@@ -16551,7 +16604,7 @@ function guideCategoryPopup(btn, cat) {
   const intro = document.createElement("p");
   intro.className = "study-popup-intro";
   const items = GUIDE_SHELF.filter(g => g.cat === cat);
-  intro.textContent = items.length + " studies · tap one for Open PDF and Print.";
+  intro.textContent = items.length + " studies · tap one to read by seeds, Open PDF, or Print.";
   body.appendChild(intro);
   const list = studyPopupGroup(body, cat);
   items.forEach(g => list.appendChild(studyPopupChoice(
@@ -51240,7 +51293,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v838";
+const OFFLINE_CACHE = "radar-reference-completion-v839";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -51248,7 +51301,7 @@ const OFFLINE_CACHE = "radar-reference-completion-v838";
    supply. Shell files (index/styles/app) are excluded — app.js
    cannot pin its own hash. Manifest digest (sorted
    "path sha256" lines) published in README and Sources. */
-const OFFLINE_MANIFEST_DIGEST = "d31bfafb8a532a4a0b05ef684ba412bb55180b9d4666c72146cbe2c2d4b48396";
+const OFFLINE_MANIFEST_DIGEST = "2980e935507a126d6b42413ba19e1a62632ec8988a1edccf28c2e8391a888ae8";
 const OFFLINE_DATA_DIGESTS = {
   "data/align-nt.js":"0a0c6e3a40f0c7008dae57287e42a52834809f061faab0d7ccc30cebd9001e89",   "data/align-ot.js":"f91567b8383549890249fcdd3924e45331ec93870fcbf8135211f6b9d9fbe69a",
   "data/bookmeta.js":"d5b28a0695899eddcb061063e1c9e9fed4fa3dabd9fafe217b7df58174c85f13",   "data/books/1-chronicles.js":"46b2276ffb343a48ecec933237e0477a3c9659c707b57ef58c742931c35e50c1",
@@ -51291,6 +51344,114 @@ const OFFLINE_DATA_DIGESTS = {
   "data/ebook-pilgrim.js":"df41d7beec9f4f329a457fe065275d70f9a1aaeee1e83377db37d258fa46dc30",   "data/foundations.js":"5fe1871c70a4c85008754a5f19aa4b289ab21b8a615d9dcec34e3f34128ab238",
   "data/fuerst-h.js":"7e9eda485e8d671624007dcb62f54dc839222653a0593b278708562c249277af",   "data/gesenius-h1.js":"2db94257655b445b8f633b7e85a69c5fabad220d3cf60ab6d3ebdf43ef7a6677",
   "data/gesenius-h2.js":"998f8f713c6aba37cb49ec312f6d6cdb53219cf7012fc443e04953e6b9e3630b",   "data/gesenius-h3.js":"5d6f500f26357edcbcfc7cf5220a4167fb4c896f9ef0b216fe56f1e96e8cc750",
+  "data/guide-seeds/advent-waiting-with-hope-bsb.js":"b2ab833af668ddaaa0f8258bcf395ccd078a4584250566904175dce5c1b5a810",   "data/guide-seeds/anchored-topical-studies-bsb.js":"51b0c4a17fbc59e7d9d0fc00199443aedb0691aa0e9a15b114e3f2b05220386a",
+  "data/guide-seeds/as-for-me-and-my-house-bsb-a-family-that-prays-together-study-9.js":"bf28de54ee3760c04261f00357a05c5cc8ede8a6bdaef4989b856458733d1a48",   "data/guide-seeds/bethlehem-bsb-christmas-series-study-4.js":"3ea8c723cc34adf22fc3e79ddbc2511aacaae453ef1f44dda17b2da6b1075f11",
+  "data/guide-seeds/blameless-bsb-holiness-series-study-5.js":"8eb4e3bd10168bf38e34788d8db1174183cb2ac8f183eac909c5a113362cc483",   "data/guide-seeds/break-up-the-fallow-ground-bsb-hands-to-the-plow-study-2.js":"a5f9e502f79efb78e9dd8fa929523699c8d0d5cca953adb8825bb963ee92ed9c",
+  "data/guide-seeds/clean-and-unclean-bsb-holiness-series-study-6.js":"66511dc88eda3d6dfba16c3250b58de546a1430bac261618e5ad60c4e12a9637",   "data/guide-seeds/contentment-enough-bsb-stewardship-series-study-6.js":"3f1cc010974fb96e25db44af32c40c67882fd2c9e8b09d1ac7d7867366e0dd4b",
+  "data/guide-seeds/count-the-cost-bsb-stewardship-series-study-9.js":"b2f2e0d0d099d10ca8926604336c6127c52563637dfc392b00d36845728b1f4d",   "data/guide-seeds/diligent-hands-bsb-stewardship-series-study-8.js":"5a7a836eb20483124d7fe42fb781174cb7db90b678b80bfb44fbe72e179ecc6f",
+  "data/guide-seeds/first-not-leftovers-bsb-stewardship-series-study-4.js":"a7c7dd18f5d772bb61be6fca3319865a202e99cba26cb90c92313f4d798e6589",   "data/guide-seeds/found-faithful-bsb-stewardship-series-study-2.js":"d149dd119500cda45f4cd436670dbef6cc9a7c5094136e3faf8c28d75feb61ec",
+  "data/guide-seeds/ft-01-redemption-bsb.js":"47933cf76329f078ebb5320ac9a218379031d0149227b3a2654d154970c09d49",   "data/guide-seeds/ft-02-justified-bsb.js":"5e8e4f8a2f76c1beb922fa4c48c401eb60b6abcb7cc8a54a1713c7f10ca56689",
+  "data/guide-seeds/ft-03-better-things-bsb.js":"67bb69784e43d86927f6acd3a376826b896f8dfd03847a39163b01bb52567970",   "data/guide-seeds/ft-04-bold-access-bsb.js":"5fcdf9d9aee79e75796777eeb7f8b1028603504e2a64f5aca926ba4c5b01e62c",
+  "data/guide-seeds/ft-05-overcomers-bsb.js":"eef3c22d6b306faac94f54d53c0eaea72ae04fb1a669b0ae4c01e4cb8c84f1bf",   "data/guide-seeds/god-with-us-bsb-christmas-series-study-10.js":"bde94f73ad214584f71f84e3be09349449c1792a477b40fa7aa64c22d65d2c04",
+  "data/guide-seeds/holy-ground-bsb-holiness-series-study-2.js":"c872618e52625a546759b2f68f6f6f818bda9f5f929e8557b6b4a298edb8e0e8",   "data/guide-seeds/it-all-belongs-to-god-bsb-stewardship-series-study-1.js":"26aad4b685181fe364bd022f7b5ba67eb0a42b7c822d502539de8602f9b1ce48",
+  "data/guide-seeds/joseph-s-dream-bsb-christmas-series-study-6.js":"e8507cc905b5dd4dacdda68d572365f83baabbe22da2a60fbffcd7bcb4f886e1",   "data/guide-seeds/keep-the-furrow-straight-bsb-hands-to-the-plow-study-4.js":"ddab3f9289c1bc7f8bda61e419e419149699e36048aa859145cb317b712d9810",
+  "data/guide-seeds/little-ones-who-pray-bsb-a-family-that-prays-together-study-5.js":"ce5392e7576be591557d9225b71e6d71c80c2b76cd8744ef1c831c3ad49f4956",   "data/guide-seeds/made-holy-forever-bsb-holiness-series-study-10.js":"a710a556be5cd077bb7144ae3a40c93fe356c6b22211ccf5ddf47eb0634feac1",
+  "data/guide-seeds/morning-altar-bsb-a-family-that-prays-together-study-2.js":"74bf3390ced5af029262be88d6a1afd866b6f936ea9f8eecb4d4b38e9ede4541",   "data/guide-seeds/new-believer-kit-print-bsb.js":"0d0f29b67b6dc6b8e5f26f1ee17a81d42348f6758a2a1031193d9801e461303d",
+  "data/guide-seeds/nt-01-descent-ascent-bsb.js":"988929a740bf7ac260d1ed465fa338462fc4945b841415e8688444322271b63e",   "data/guide-seeds/nt-02-kingdom-inversion-bsb.js":"e3ebfaf54ec83067d5fd2cbfb674706b74033baf56133978e23ff05d375f043e",
+  "data/guide-seeds/nt-03-matthews-fulfillment-bsb.js":"e507de587ad12c454dff67b19dfbc86390276b69728377990acf9f47e474ce5a",   "data/guide-seeds/nt-04-pentecost-pivot-bsb.js":"8562ce2aa002b0a36d4e4fa7bac77942aaa64644615591d40d116c91df80e3d2",
+  "data/guide-seeds/nt-05-adam-christ-bsb.js":"2e2e6abf5b6b7006e768f71da1857fe1cea86178938456120a6cd9996989f065",   "data/guide-seeds/nt-06-already-not-yet-bsb.js":"d41e939f2425f3593c6f66534bb50b2c9a5aade8e523e6089ee4141069bf6519",
+  "data/guide-seeds/nt-07-shadow-substance-bsb.js":"df310e9b3c46b44dfaa84316179e96dc4b547eb5f2ec419e17287667b67ddc79",   "data/guide-seeds/nt-08-acts18-blueprint-bsb.js":"6a6d46cf20766d0a1e2d29f6880e3184a6e5a80bac96f56e32eb9967fe488ba9",
+  "data/guide-seeds/nt-09-faith-works-bsb.js":"288f3f7617edbec2a8d8e480e4e46fa588307c54f9b7384fe9fbbe6c88930507",   "data/guide-seeds/nt-10-summing-up-bsb.js":"3481c4159692ec3349d341a4a1d72e994d8b1639b8a4ce1eba4877e9da338ee1",
+  "data/guide-seeds/owe-no-man-bsb-stewardship-series-study-7.js":"0161c973553679d8817600c4d58338a34afcc49251e3ba5add9bf65e09491322",   "data/guide-seeds/patchwork-bsb.js":"fec0fadf15e74d8d6d60b178be3694ea8ee6b29c99bb9fef832b2b313ac2ea1f",
+  "data/guide-seeds/praying-through-the-storm-bsb-a-family-that-prays-together-study-6.js":"54d220c21105adc11a125cbc2715bb2860d067afb7a719c5578b4981ad22e0f4",   "data/guide-seeds/psalm119-22day-study-bsb.js":"ccdcd75886e6487c45237b25b62f5b8a40dbf0cb5222e28fedc730b0d1506ecc",
+  "data/guide-seeds/pursue-holiness-bsb-holiness-series-study-9.js":"bffb4260705a3115922253d04162b3b0da6be5eb04e8b01f64b210a211f6ea75",   "data/guide-seeds/rest-through-the-night-bsb.js":"b4cbaa8dfac364e57ee279d494cc3a61ed7ed8ef91aa092141f41cd81b200d8c",
+  "data/guide-seeds/set-apart-bsb-holiness-series-study-7.js":"e263d3846acf5e411d9adf44eaece4f8ad35acfb73c26cb781ff721b08a29826",   "data/guide-seeds/shelter-topical-studies-bsb.js":"70c334b9e412af1f055eb0ce20156549d712a623c01a99be056a4c64838b2d1e",
+  "data/guide-seeds/sowing-in-tears-bsb-hands-to-the-plow-study-5.js":"1e98146fb638bcfa524d6f6dab115ab6cfa21b71ff1186b54669ea69c2cf81e9",   "data/guide-seeds/study-abide-bsb.js":"55af077aa388088e3bcb3780eb67d0f3303af3cdfe4f0ae44c96676d7e9d6c9d",
+  "data/guide-seeds/study-calm-bsb.js":"daa6a2add9e10e791c36eb5044228bbe64658b10e072a8fd6e269c9df22a87cf",   "data/guide-seeds/study-content-bsb.js":"66ca55512baa27853d9310c4c3493e98b2bcc86dd830132b0897a575fe14c436",
+  "data/guide-seeds/study-courage-bsb.js":"eb9ef514b93fc4f9a84c5fbb506bdf6b0fe9d83b27cf948c97130b8f4229cdcf",   "data/guide-seeds/study-family-bsb.js":"e6c3c79cfdd63ba0d70b0bf5340ff669a6d2d5cc3c7f6e24a3be5f4cdd795888",
+  "data/guide-seeds/study-forgiven-bsb.js":"cb7bcbb7cc30e4ee76a4528961b129048fd82009a06d8ec2975e2c32ea3b1932",   "data/guide-seeds/study-formed-filled-bsb.js":"4ef2b40915566c50c5a5c82786cb1443020c8441e8a32fcb2cd98a113952ea1f",
+  "data/guide-seeds/study-grateful-bsb.js":"3eae176b56c0028b88788ffd7c9c1ddd939fb8efea9c71af3e9bf67983f0a03e",   "data/guide-seeds/study-house-built-on-the-word-bsb.js":"783e149fa04c8d1810cfd1477f01e099283cb41b3474e2d044a8ca30e0847c2a",
+  "data/guide-seeds/study-known-bsb.js":"83e9edd2c970aec0617cdf9662f2023446218b4ed015a79c11d8e0e807205788",   "data/guide-seeds/study-patient-bsb.js":"bb5e13ea0ee47d4028f53ebb51bf3210e8d43fb8b612ff7d8e4ab5d69910fb91",
+  "data/guide-seeds/study-power-in-the-blood-bsb.js":"fa6d22756369839fbde5e5ed5b321c359cfd2b763a10ab745bed80ebbe80578f",   "data/guide-seeds/study-renewed-bsb.js":"40c35555edb1698d26d2359dafccac24495a3d111f1b7a850b39feffa3d4e8be",
+  "data/guide-seeds/study-rooted-bsb.js":"34dc7383c0bbcf3f409d60f52471c2a47cae5f891f0e5159fc05c91f75a8b30b",   "data/guide-seeds/study-strengthened-bsb.js":"14aa32eabf312abbbb92ec3e1b5dfbab993553d08e3aa79a6944322ffb8a5386",
+  "data/guide-seeds/study-women-of-faith-bsb.js":"30268c23cbecb8d34e0a5369d32d6824bd894e2f9ce4288d7d3bc6cff84f5122",   "data/guide-seeds/the-angel-s-message-bsb-christmas-series-study-5.js":"c2eafa07ff132d482172d0e1f9b29d80a3e23eccecefaa099e0c0c93517a2447",
+  "data/guide-seeds/the-blessing-spoken-bsb-a-family-that-prays-together-study-8.js":"1bd4bfd6fb3acf82ebade5b4ac60183a7a262f55643f9ee13a961f725c289e35",   "data/guide-seeds/the-cheerful-giver-bsb-stewardship-series-study-5.js":"1e232112a789346b95080b2240095d756aa04da4f0e7973b6095b57827a9b8d3",
+  "data/guide-seeds/the-finish-bsb-hands-to-the-plow-study-10.js":"bea2f92039ffbff583491f4107a03f86ed12f0f6817b1495296d989a084ce372",   "data/guide-seeds/the-first-holy-thing-bsb-holiness-series-study-1.js":"a6d7c2945ecc178dd0aeecdcc7eeb786b56836feb0fe2ebfd7af5b7b3384a47a",
+  "data/guide-seeds/the-first-offering-bsb-holiness-series-study-3.js":"5c7b4ee4d83666617d5e2abdeed1cc53fab11ffec54b779f3efcc4228e7bf3ed",   "data/guide-seeds/the-first-promise-bsb-christmas-series-study-1.js":"6d38b4943c7188a3c03299cb77010d07a0b7e72426c8eb685a9dd3af9694c274",
+  "data/guide-seeds/the-forgiving-table-bsb-a-family-that-prays-together-study-7.js":"fb1ecd8c267d893eb7df15f59f2682d3f198c1bf98402bcec034e6cbc77ecdca",   "data/guide-seeds/the-hand-to-the-plow-bsb-hands-to-the-plow-study-1.js":"0835a489bc8356505475719bc485b3f5568ceeb79961f0d22757374928842fd0",
+  "data/guide-seeds/the-heart-bsb-holiness-series-study-4.js":"f3d444c117c57ef6cf1e810e6dfc063e87f11add5a87d07a251f9313ba9f622c",   "data/guide-seeds/the-husband-who-prays-bsb-a-family-that-prays-together-study-3.js":"a1d05a4495228496b85921908d99a76e2e2199bc55cff9a21cd81cc4617d25fe",
+  "data/guide-seeds/the-legacy-of-prayer-bsb-a-family-that-prays-together-study-10.js":"5d6868303b6029cc12225e7c8be388a6de58d34c9baa04618785d0b5852b9301",   "data/guide-seeds/the-living-sacrifice-bsb-holiness-series-study-8.js":"165a35165a3101c7a5afab15b162bf9728994a1eaa1e6884c3d4e41407539974",
+  "data/guide-seeds/the-manger-bsb-christmas-series-study-7.js":"e54283fc04309008a22ff32953a6a948a029206db60dd4cfab0c37a0f0e133e9",   "data/guide-seeds/the-ox-that-treads-bsb-hands-to-the-plow-study-9.js":"5ab8b2ca435b44edbb552972b8f64b1fac056d8ee51c36fa8ac8bb9b7d293e6d",
+  "data/guide-seeds/the-seed-and-the-soil-bsb-hands-to-the-plow-study-6.js":"7f9b340a3afb8a0b7a5b968588f84ab4cec25ba69db7974dc5cb292d86153006",   "data/guide-seeds/the-shepherds-bsb-christmas-series-study-8.js":"f8809082d09a9528cb0ce38e8aadc08a8b3ecb8b8283a938d8462873574ba5cc",
+  "data/guide-seeds/the-table-that-prays-bsb-a-family-that-prays-together-study-1.js":"d4ea43f27e3ac130c7944b955d5f61db3a8db1138fc0125320dd767884d7f766",   "data/guide-seeds/the-talents-bsb-stewardship-series-study-3.js":"369874cfee1e1d5c7affabcfb1d01d6e82d78bfcad0cba445a8ffe656d9f3f38",
+  "data/guide-seeds/the-virgin-shall-conceive-bsb-christmas-series-study-2.js":"52b91425bda0117a4b3887778311ce5dcd20934f7d6f1b061a18fda76459f6aa",   "data/guide-seeds/the-wife-who-prays-bsb-a-family-that-prays-together-study-4.js":"869246950eb5a7e5e59987126d3bf82d572c6d5abf2697ef20fba5d2d1a16060",
+  "data/guide-seeds/the-wise-men-bsb-christmas-series-study-9.js":"ff363e01a42efdd729f27ffc3dfe472f71c197685466bfa0b1cac39205d5b996",   "data/guide-seeds/the-yoke-bsb-hands-to-the-plow-study-3.js":"3fbbdaedf68c89c5cf1d56782ae65e0a0f9b5c4e1d24a02bb3fd028082ac7ac0",
+  "data/guide-seeds/thread-01-cycle-bsb.js":"c0982f325b1ef9e7303379b16b0500a778436640f263faca1352720c3e4166f5",   "data/guide-seeds/thread-02-seed-bsb.js":"63148c6fb33b23341b5d9bcf86433f14c50c25cc30e9938c393cf31c24a4ab1d",
+  "data/guide-seeds/thread-03-shadows-bsb.js":"b71c86f33f04a2ca9b8e6445fc85597aae0df31fc487969326cacb4dd2486b09",   "data/guide-seeds/thread-04-substitute-bsb.js":"6a6d426aa0c9cdaa4a8a158f9a5de3c88698a3ed83b7fce5edf26a4e5c1b2657",
+  "data/guide-seeds/thread-05-remnant-bsb.js":"c4bc1ab1c785bfbdf802b6f51371f52d70b2179c4654103d717f4294ba623084",   "data/guide-seeds/thread-06-reversal-bsb.js":"fea2c6b2d6fa340985cf8d8b38dac65b56271c6fd0fe5bc9e9c68b02b1eddea8",
+  "data/guide-seeds/thread-07-unfolding-bsb.js":"6861928d4557d97865f017a323012b8733644498ab93e5613fb9b5cb57001b29",   "data/guide-seeds/thread-08-tension-bsb.js":"b12aefbedede5664704e8fc44367656627d54bbb20e4e44b8a18233c3de9d1f8",
+  "data/guide-seeds/thread-09-dwelling-bsb.js":"ab69ed5c4f356487820dc72396b218908d312843fec970f4c63f310aafa15e43",   "data/guide-seeds/thread-10-turn-bsb.js":"553cca639931428ab8e100af106a14e0d71db2210941d9bbb0d2b7a8f9625d4a",
+  "data/guide-seeds/thread-11-wilderness-bsb.js":"76785fb942e3b5350209a49205b247798e99c0e04f7422df17735f183878c800",   "data/guide-seeds/thread-12-exile-bsb.js":"0fd43bc333c676871ef9ab894c219909ffc0640be78b7f7f3ad30d1e8324332a",
+  "data/guide-seeds/thread-13-two-ways-bsb.js":"c63e64b79c5b655a22837866877a154d866f308e109bd289f5f271d3dcf95eb0",   "data/guide-seeds/thread-14-headship-bsb.js":"73803588ad09c7cbbc9714ac471b301df5450802b3696872464ffbc0fb593652",
+  "data/guide-seeds/thread-15-prophecy-bsb.js":"a8edae6ab8d602ac091714cfa04d9364addbda8520d028a8f888314922d5dbe5",   "data/guide-seeds/thread-16-suffering-bsb.js":"64dfa4aab4a27f711b38a89aaa5d6a22d79e04e4fb7b7c27f0db26f7542f360f",
+  "data/guide-seeds/thread-17-vulnerable-bsb.js":"8a52a51fac95ca0a8ec1fca95a429566b5f33d5dfb92e128c81738b558a28df0",   "data/guide-seeds/thread-18-story-bsb.js":"151f3576f7017e2c2b80d21bace6be8e8292e34c56db6c3c19e28385559ed05a",
+  "data/guide-seeds/thread-19-word-bsb.js":"8af49481de2a6f8b75f88bc6977f4d880566773e225d1deb785b1ed7247b35d8",   "data/guide-seeds/thread-20-nations-bsb.js":"2c7ed559e79d41f0341edf8fb43fa5d78c9a91268f955091385d827b2dd25ecb",
+  "data/guide-seeds/treasure-in-heaven-bsb-stewardship-series-study-10.js":"a0f8894085246fc8b2a643e0e3466e1831d66cdb23703b46ca34d85a73b688e1",   "data/guide-seeds/unto-us-a-child-is-born-bsb-christmas-series-study-3.js":"451d4b13406f7d09e5bda2a7fd3095455ea293b082fdd58b5be3009db73f707b",
+  "data/guide-seeds/waiting-for-the-rain-bsb-hands-to-the-plow-study-7.js":"d2c1c58a7d433777981158700dc80767e3e9c66a07ab81318ebdf5596f56f36e",   "data/guide-seeds/weary-not-bsb-hands-to-the-plow-study-8.js":"49f2e2ac94c0fbd298c17bff53e6e3d6256a03d0ea56128d207c67394c758cdb",
+  "data/guides/advent-waiting-with-hope-bsb.pdf.b64":"c56dc973e9e95b90cb86126d64ba5a2d7908607ea0c4183cacea1ef06dc6ff6a",   "data/guides/anchored-topical-studies-bsb.pdf.b64":"4bd6559af265d6a67b1f929069b86981834379432bddcabb0bcd40690ac944cb",
+  "data/guides/as-for-me-and-my-house-bsb-a-family-that-prays-together-study-9.pdf.b64":"d4395b63d499ed7a0ccece43599a2465d649549dea6d6f42695569ab096326c8",   "data/guides/bethlehem-bsb-christmas-series-study-4.pdf.b64":"f0565bed7cb77e21ea730a442c4d7ffa7a56cd565a9688d46152056fcdf84456",
+  "data/guides/blameless-bsb-holiness-series-study-5.pdf.b64":"45d58064e6f90769ae63773c768162b46e2c07ee9dd5e1780e2e8a49b3b503cd",   "data/guides/break-up-the-fallow-ground-bsb-hands-to-the-plow-study-2.pdf.b64":"7d33216487e4f6a05ca36e7459aac78d4460e28443c6267303469b2f11a468e7",
+  "data/guides/clean-and-unclean-bsb-holiness-series-study-6.pdf.b64":"ae1ed05dce77c71269e0a8c4e25a9b3f6f7116d78a4f9db673ff72b2537f80d8",   "data/guides/contentment-enough-bsb-stewardship-series-study-6.pdf.b64":"0a778a3b0045202e956e68484f7f8dddf2764bec648d9c8dbce146e342fe8e6d",
+  "data/guides/count-the-cost-bsb-stewardship-series-study-9.pdf.b64":"d1ee6ab263c921d0a5f503329be1c8c6b09ad5efb22eaeb0c62c04988cb59ca9",   "data/guides/diligent-hands-bsb-stewardship-series-study-8.pdf.b64":"ef9da8266bc572146aaf29507885d9532f6d00e3a6b26acf5f2a53ea4acabe10",
+  "data/guides/first-not-leftovers-bsb-stewardship-series-study-4.pdf.b64":"cdfa590c9edef323b589f7d3aa57db0f9db53ba892afb7359b7579d91fd341de",   "data/guides/found-faithful-bsb-stewardship-series-study-2.pdf.b64":"7c118375c20b33b56c224a3db9ec75470e3cd9a8eb19dae791c8bcb3b990ed36",
+  "data/guides/ft-01-redemption-bsb.pdf.b64":"f82cdb9caedbfcd4113345f282f42fd52f83fae11313057c706f37d2ae1d24c8",   "data/guides/ft-02-justified-bsb.pdf.b64":"03ba9cc5c45f6876ae9d2af41fb7ea2df2e03d3efdeb8a0f8ef445fe47962a3c",
+  "data/guides/ft-03-better-things-bsb.pdf.b64":"197c31fc3cbdfd2d24aee198bc5a741ccf0d833449222ece5412f41c71187006",   "data/guides/ft-04-bold-access-bsb.pdf.b64":"20415c82e7bf342ad59b9345a2cfd3e3bd15c98f2ff2a8dd1f4d185ef9858d73",
+  "data/guides/ft-05-overcomers-bsb.pdf.b64":"35dc522368a792cdb71eaa29cad2b91fd0e9e8f17264a00272ade8d17845d528",   "data/guides/god-with-us-bsb-christmas-series-study-10.pdf.b64":"059ce0692389a4d1bfc3b4340326d5f9921ba8784db91129fed0d01339e71b4c",
+  "data/guides/holy-ground-bsb-holiness-series-study-2.pdf.b64":"f9f479907d6fc972b2ddfe5727f9c7d59ac20ac1f4e2108c0cf742433036c1a8",   "data/guides/it-all-belongs-to-god-bsb-stewardship-series-study-1.pdf.b64":"f016502e1fc2d2d9e1d39f90e35dac7501a3e0e00de9a554202cfaec3831058e",
+  "data/guides/joseph-s-dream-bsb-christmas-series-study-6.pdf.b64":"4c877aec3c0df6fcda387694e746efd65f14689bf74f6d204573503740efffae",   "data/guides/keep-the-furrow-straight-bsb-hands-to-the-plow-study-4.pdf.b64":"de177718936df35f87c07193653d477c6fc08c4010be509dcd2cfad2d8b869f6",
+  "data/guides/little-ones-who-pray-bsb-a-family-that-prays-together-study-5.pdf.b64":"5199b6a1137ad9d36fcbcd9d864195595c213290646c5137aefc9b9e70a8539c",   "data/guides/made-holy-forever-bsb-holiness-series-study-10.pdf.b64":"8298924ae0957222c3ffc76b654490aa5206bbecff7d38f8902eba9ee7b1e2f7",
+  "data/guides/morning-altar-bsb-a-family-that-prays-together-study-2.pdf.b64":"92d776dd2f7cb6682f40b8176f51f61c83f46462c7f53045217c57b4bf7b26ac",   "data/guides/new-believer-kit-print-bsb.pdf.b64":"4ec1fcc7a2a986e4d8af5ab2a7ce4e60166ace41218fe5bbe1bac006b11a5755",
+  "data/guides/nt-01-descent-ascent-bsb.pdf.b64":"fcb715ef1729d0229feb6e826938800777751a8054b549922454b95689bf1bc9",   "data/guides/nt-02-kingdom-inversion-bsb.pdf.b64":"c85d192bd91cde469fdf263fd539bbaf7e3f3f0f083752ff60229feacf81755e",
+  "data/guides/nt-03-matthews-fulfillment-bsb.pdf.b64":"75bff5c693ff22d122a54c83216552b57471cc06018ba709b56b45ad4b915237",   "data/guides/nt-04-pentecost-pivot-bsb.pdf.b64":"5594106f5a3b303c39b972cabdc098794b8013f0c435e78bd911d0b6a4d36c33",
+  "data/guides/nt-05-adam-christ-bsb.pdf.b64":"c58854710464864f45982d9d72a16d3a79bcd82717aad1c010afd1e0795dbb47",   "data/guides/nt-06-already-not-yet-bsb.pdf.b64":"b4f8a4bb0ac5276fd10f9f9992cb7faaa7e704d828dc4728e4ce6ef14509573f",
+  "data/guides/nt-07-shadow-substance-bsb.pdf.b64":"e1b63f2fa403be4440156e987fea64f0d478ca248cd81169b4733b4b1aa48fb0",   "data/guides/nt-08-acts18-blueprint-bsb.pdf.b64":"e46dc0d1ccf6e8c0a5d40ae3ded5c20f470979fd46d3da8a2003f060959ac1a4",
+  "data/guides/nt-09-faith-works-bsb.pdf.b64":"ae1556cd080b21f822c9e7e49512dd3e567d7b3b5691bcd9f8aca660acc829d0",   "data/guides/nt-10-summing-up-bsb.pdf.b64":"5f5353b80689757dfb4989575209155d0870bc7c06b7c36f3024d01403e6c1a7",
+  "data/guides/owe-no-man-bsb-stewardship-series-study-7.pdf.b64":"d8e91331d973bfa7218c462db1bdcd8bb052d00747c4eec25f031e39f7afddad",   "data/guides/patchwork-bsb.pdf.b64":"858dd4ca360e1120aad61d48ad05d6d7a90116f67781a6d95c36612a28aabe37",
+  "data/guides/praying-through-the-storm-bsb-a-family-that-prays-together-study-6.pdf.b64":"49702010834bda7bd76c37b34ac2663054e843eda9a35ef35012615ad218f11a",   "data/guides/psalm119-22day-study-bsb.pdf.b64":"6f5bbeee9bdaa85dc244bcedbe03f08ad8c410bb77ca85b109fa1476f7f51477",
+  "data/guides/pursue-holiness-bsb-holiness-series-study-9.pdf.b64":"2c7635723ed96968874549ffd0096c69aac0a580a6a2b62931fd9a91e87eaa9e",   "data/guides/rest-through-the-night-bsb.pdf.b64":"1cfe176f5625efb8277c55fbe0a05b3b7b739bb6d0e576c9eec6cd300266a6bc",
+  "data/guides/set-apart-bsb-holiness-series-study-7.pdf.b64":"8320ca1ab8af4a0cc622d9af9f04c35f4e70c63fb35faa3493e7775fc9cd1537",   "data/guides/shelter-topical-studies-bsb.pdf.b64":"7fb7647e5b392c96e46a8e90f9f77d85293babce875bdbc854ec849eb0c82a85",
+  "data/guides/sowing-in-tears-bsb-hands-to-the-plow-study-5.pdf.b64":"3d6b15fa02d8674da2ae2bf58e355c29f7f2e80e7abcdbda8b154cd2dee4cc1e",   "data/guides/study-abide-bsb.pdf.b64":"398702cbd8e44936eee6ecb6c9b7cdf25417432275f8d37e40d03addf6be1974",
+  "data/guides/study-calm-bsb.pdf.b64":"ada83ebacbccfb0bb85f2eca5dd1151b3da7d58f6c28e9f23107ab4de0e9494a",   "data/guides/study-content-bsb.pdf.b64":"2c8f08fc3757fb014babf44e02c947754fc363e2b5fa2b400ef19a6f141a6e0f",
+  "data/guides/study-courage-bsb.pdf.b64":"5f46e14e227e8ce2fbc72a11739cb0c357078604a12e53dae80bebf78bd15805",   "data/guides/study-family-bsb.pdf.b64":"14a723f6832a000f911cdacdb70dad8e7c42561f66975fc7f8f2107554caf674",
+  "data/guides/study-forgiven-bsb.pdf.b64":"4082d084d3c0a3d0801ebd7eba51d73d8e22109a44114034084f57cc1fd03487",   "data/guides/study-formed-filled-bsb.pdf.b64":"2806b6e74f22d95ddf4b01a25bec1dad0838cd79d505fb51a7d84917213f8e0d",
+  "data/guides/study-grateful-bsb.pdf.b64":"4e4c34aa8863a12b00992da94043c8af73ad96b5538c935e581fd53e6548a937",   "data/guides/study-house-built-on-the-word-bsb.pdf.b64":"09d7eb7c61ccf79b2be31329ce881a6ddb85366a7908482167b21bb9d203bfc7",
+  "data/guides/study-known-bsb.pdf.b64":"9cc9de223854c3d68c5e95942a563bb07bcd2e1091b4fb7ced6b03aaeb56aa82",   "data/guides/study-patient-bsb.pdf.b64":"ab5403bf9c741b6bb3a70d674381007225bdc234acaa9dd14bfdb40b6d7a68f1",
+  "data/guides/study-power-in-the-blood-bsb.pdf.b64":"ecf51e262f120c26ca0214b00eb3a5861f3d6b46f8eb638cd6e7563d26f8a11c",   "data/guides/study-renewed-bsb.pdf.b64":"3847efcd5a2d4adb237a27e82dc4f01710dd9f068cc2860a8b0aa8fd2eda4f1e",
+  "data/guides/study-rooted-bsb.pdf.b64":"21900fe8fb990be1465f46d8cb14419d8d06e8ac615027ff36d78182e5e62131",   "data/guides/study-strengthened-bsb.pdf.b64":"f1a4db629e5531202e00564f84aa688c2e5186b6efa1d0f4b6a077804170179e",
+  "data/guides/study-women-of-faith-bsb.pdf.b64":"78fc898d1ba0cec2a0839ce709420ba2a33b73834b1424ff9988fabdcd39e29a",   "data/guides/the-angel-s-message-bsb-christmas-series-study-5.pdf.b64":"8e7c33d09478201b6dc3ce1b288c469bf16cec07b0c3df045eb83e8ac08d4592",
+  "data/guides/the-blessing-spoken-bsb-a-family-that-prays-together-study-8.pdf.b64":"0bc4c19152d448b6fd9d4c330cc28296fee15ccceedb95b620bef906301128a0",   "data/guides/the-cheerful-giver-bsb-stewardship-series-study-5.pdf.b64":"51f81d77dfec914166244cb1cff34415b6458136ad16f15af1f11db2dad48128",
+  "data/guides/the-finish-bsb-hands-to-the-plow-study-10.pdf.b64":"c9bff412435d94e473d6d023519634a06fd4cff9ff75f8bdfb35d7edae1277ec",   "data/guides/the-first-holy-thing-bsb-holiness-series-study-1.pdf.b64":"70ab5edaa6ee80ba670c12076eed1253b984455eed6211a139faca4b34c37b6e",
+  "data/guides/the-first-offering-bsb-holiness-series-study-3.pdf.b64":"d026e27ea3bbc12ac5fb74439e93cd3702f18e978bb670d5bd7480a402a314fa",   "data/guides/the-first-promise-bsb-christmas-series-study-1.pdf.b64":"d7f3724f83e9ef56fa419022b0c34ed067d871e56577188979a1dbe0aa2211a3",
+  "data/guides/the-forgiving-table-bsb-a-family-that-prays-together-study-7.pdf.b64":"2120e95864360cbae4e985583e4710d43e28445ddeaae7530dd92e06b5b71556",   "data/guides/the-hand-to-the-plow-bsb-hands-to-the-plow-study-1.pdf.b64":"a1696a24fb2092824472d5eeb0dc0c02f92ead6305d02107c90ef74cb6662912",
+  "data/guides/the-heart-bsb-holiness-series-study-4.pdf.b64":"a3284e5609eb54f72e11eb129fc06628e198498b2dcc6feaed3ba52c1ba073f3",   "data/guides/the-husband-who-prays-bsb-a-family-that-prays-together-study-3.pdf.b64":"3b83f1b6fdf6babe8ba8022a7e9e98d6f5f904e987fb4bcdc562fe7c1c6dabcd",
+  "data/guides/the-legacy-of-prayer-bsb-a-family-that-prays-together-study-10.pdf.b64":"e3b98f73c0e1b88b252c891013f61ae8aad948299274a7f0af6d85282e31d38a",   "data/guides/the-living-sacrifice-bsb-holiness-series-study-8.pdf.b64":"f7a5a73cc96151067a039233fd41ecd064b79e765099f025f0bbe9b76a83696f",
+  "data/guides/the-manger-bsb-christmas-series-study-7.pdf.b64":"986e1ad3349f2be06be45517f30b0d38270fb0c0137117816e933c9257ab29c7",   "data/guides/the-ox-that-treads-bsb-hands-to-the-plow-study-9.pdf.b64":"f7cea1f2c9b7d069f06d36471df235888d1cca65bef5e7a45baab6ea26787f78",
+  "data/guides/the-seed-and-the-soil-bsb-hands-to-the-plow-study-6.pdf.b64":"e4f41113197f3a321a4c770657b8a5c5cd749be2245ba165342ba19f89e78861",   "data/guides/the-shepherds-bsb-christmas-series-study-8.pdf.b64":"423723332745916f38296d704e44223aa9f14c6ca7f27955900b4517d0d9777a",
+  "data/guides/the-table-that-prays-bsb-a-family-that-prays-together-study-1.pdf.b64":"ade3a6cfffdf2570ee588056659c08d87df7fd3dcdaa63ec0ec575058390e333",   "data/guides/the-talents-bsb-stewardship-series-study-3.pdf.b64":"774b460511f83e263059bfe426f729a1937aa5e427aa4be963a1cb221130b759",
+  "data/guides/the-virgin-shall-conceive-bsb-christmas-series-study-2.pdf.b64":"41290dead4bdaefb7cb35a6efff1a5bb5da1777015b7caf2bdef48600a14ab37",   "data/guides/the-wife-who-prays-bsb-a-family-that-prays-together-study-4.pdf.b64":"0844564b0ab06d7d92365238702d4728aaeac24ad19306d43cd9758b5972d74d",
+  "data/guides/the-wise-men-bsb-christmas-series-study-9.pdf.b64":"9dc79b99363320d6406700425b297bae519c3c3273ae32de301c0a889f250b6e",   "data/guides/the-yoke-bsb-hands-to-the-plow-study-3.pdf.b64":"4e5e8cb31ef98193a1a182d2af148c542a82ee238672ccded007717070e6fcd9",
+  "data/guides/thread-01-cycle-bsb.pdf.b64":"314837ebf369c531193d02ee20b18a90316aa1f498c5b0dc76acf182c4422c36",   "data/guides/thread-02-seed-bsb.pdf.b64":"9f0baba25297f15eed946e30b5a86e96c9e095481ca999e7563b031034cfaf61",
+  "data/guides/thread-03-shadows-bsb.pdf.b64":"48ecfc571b06813cc061a794aebdbe17382e3173073e18158f9fe21ebc5fa301",   "data/guides/thread-04-substitute-bsb.pdf.b64":"3215d19d820568787c27ada7fec70db31cd42071f82affa1009012fe76465632",
+  "data/guides/thread-05-remnant-bsb.pdf.b64":"e9d272fc040ef50eabe6d02358a75d425e838460ed64af6632ff49e03f1c4647",   "data/guides/thread-06-reversal-bsb.pdf.b64":"536cdc58ee5c3b2fad257c9359f499adac0bfedc3d2b0515a5d5ebf08c2e5d77",
+  "data/guides/thread-07-unfolding-bsb.pdf.b64":"c8363b329e04174620d9f865ad26bcc7cc559310147651abd0e58d974b8c1a6a",   "data/guides/thread-08-tension-bsb.pdf.b64":"f093ca2e264ed8bfecf85d5f1ffa94956a73e024b87cee3d340ecda81550c37b",
+  "data/guides/thread-09-dwelling-bsb.pdf.b64":"7ced496fb92b81ac90d7d00fde96086d4ad4fc613ca345e079046193bd5fb7d8",   "data/guides/thread-10-turn-bsb.pdf.b64":"471c28f29e23d818a67d9e31e507ede7d9e5d967daf6e078e671884298f2c14b",
+  "data/guides/thread-11-wilderness-bsb.pdf.b64":"08452b642054e8e26ab37f9debfb8f8b95eb15181ca130d22dd4207d292487c6",   "data/guides/thread-12-exile-bsb.pdf.b64":"4ef6dd6b335019310a350a58f2aa3b7af0a752b80baf0f5b5c250b55c5429e2c",
+  "data/guides/thread-13-two-ways-bsb.pdf.b64":"bea7abf42b960f3e4530db7d78fe473e8f9baab8e85b94767d1309f490b5d972",   "data/guides/thread-14-headship-bsb.pdf.b64":"52b02c5ba250daf9f0cdd1f6b2205de386faf1ff59286f3cb1536d269fd1d9b7",
+  "data/guides/thread-15-prophecy-bsb.pdf.b64":"995d80b2c1b4e547047d3d2da3c0a59d42d9a854e6a768f2efe9475feaa4e2dc",   "data/guides/thread-16-suffering-bsb.pdf.b64":"405d35e597d30b2eb7db8a60e2dd684c6e88b9455590f6eb8132601af1af56a3",
+  "data/guides/thread-17-vulnerable-bsb.pdf.b64":"9a4239938e8811b9fde31db568522ff86c45814c3b2ee7ea92ed37040df3199c",   "data/guides/thread-18-story-bsb.pdf.b64":"b740968ecacfa892a36ce9b0b1f673ae23de30c15e805c768a2cce5e595877f8",
+  "data/guides/thread-19-word-bsb.pdf.b64":"14cb6d8d6f333f32bf03b10a8e87487485e831ab14466371499a43c3ee0c2823",   "data/guides/thread-20-nations-bsb.pdf.b64":"fb1cd679875bb92d03c0d87ce0051c05ab9979800a5a24ab76142aaf230cb5ba",
+  "data/guides/treasure-in-heaven-bsb-stewardship-series-study-10.pdf.b64":"ae5b1751993dc1a2fe78a68c63f6bd506843e65e3c1ac7d08c4b77db4e3e1db9",   "data/guides/unto-us-a-child-is-born-bsb-christmas-series-study-3.pdf.b64":"801a041f723e84ea5587a8378ac593ae0702a51d009ca1bd49c54ed8d2128b67",
+  "data/guides/waiting-for-the-rain-bsb-hands-to-the-plow-study-7.pdf.b64":"41b672f07e9cf3425955c880312d5b3f829bea12223e7cfcba0ef509b3c3a54e",   "data/guides/weary-not-bsb-hands-to-the-plow-study-8.pdf.b64":"94894845164471604af6b1859397ddf98ff3fd08f19fe682127661934336a8e8",
   "data/heavy-context.js":"ded1d49fb3fd47563c51b1d5debcea6a00d27b5f537fa8fe1d03299cf576bc37",   "data/henry-1.js":"40c04fa6b1a4727d415238b848a5ab187c00da2299335505c1b3fdc027e34a84",
   "data/henry-10.js":"8526bc2065d7dca5d3de1553b3631538bcd6f0fbf96546e0b8707af3f35bda63",   "data/henry-11.js":"bac3efb17609b9e9e0d2878de9122541238a9ce37eade1c550e4d0eb59b12fbb",
   "data/henry-12.js":"48cf8064bca4f6a77a9fa6edfd10bcc10f33ea91bf280697a2b01973b5180a00",   "data/henry-13.js":"878692212b5aa8e3f9f286a11c85714439ecf7b2f929bf6622d17b7390dc3a3f",
@@ -51389,115 +51550,7 @@ const OFFLINE_DATA_DIGESTS = {
   "data/tsk-nt1.js":"4e5812db8b1623dfd02be527ff32b3571b2c5dde7d22576831fca1f5c9338e52",   "data/tsk-nt2.js":"59419994750374b6177c5cf66bf69bd2b6082ead91147d09d1a109c91056cdeb",
   "data/tsk-ot1.js":"ac130566abfd4738becec75a8bd0c097dfd7b2398596b223fd0fd05beb613933",   "data/tsk-ot2.js":"4e7d3a06ffc19f7ca489c2166efa845ef9d58873c36ceb29082566598da27359",
   "data/verse-match-nt.js":"44d4b70ba450d08cad2b4245edd22f5bc1a4a701aad3b5edfa5499186c6a21c0",   "data/verse-match-ot.js":"ccff3faaca31dd4c954b586c9c377bf7815a712e2592a2201df1245a98c9a297",
-  "data/wordindex.js":"b33dec2656dfd8a6fdbd2c99b22162deb7f5120cbbf11ca1fb39ec5b280d1f00",
-  "data/guides/nt-01-descent-ascent-bsb.pdf.b64":"fcb715ef1729d0229feb6e826938800777751a8054b549922454b95689bf1bc9",
-  "data/guides/nt-02-kingdom-inversion-bsb.pdf.b64":"c85d192bd91cde469fdf263fd539bbaf7e3f3f0f083752ff60229feacf81755e",
-  "data/guides/nt-03-matthews-fulfillment-bsb.pdf.b64":"75bff5c693ff22d122a54c83216552b57471cc06018ba709b56b45ad4b915237",
-  "data/guides/nt-04-pentecost-pivot-bsb.pdf.b64":"5594106f5a3b303c39b972cabdc098794b8013f0c435e78bd911d0b6a4d36c33",
-  "data/guides/nt-05-adam-christ-bsb.pdf.b64":"c58854710464864f45982d9d72a16d3a79bcd82717aad1c010afd1e0795dbb47",
-  "data/guides/nt-06-already-not-yet-bsb.pdf.b64":"b4f8a4bb0ac5276fd10f9f9992cb7faaa7e704d828dc4728e4ce6ef14509573f",
-  "data/guides/nt-07-shadow-substance-bsb.pdf.b64":"e1b63f2fa403be4440156e987fea64f0d478ca248cd81169b4733b4b1aa48fb0",
-  "data/guides/nt-08-acts18-blueprint-bsb.pdf.b64":"e46dc0d1ccf6e8c0a5d40ae3ded5c20f470979fd46d3da8a2003f060959ac1a4",
-  "data/guides/nt-09-faith-works-bsb.pdf.b64":"ae1556cd080b21f822c9e7e49512dd3e567d7b3b5691bcd9f8aca660acc829d0",
-  "data/guides/nt-10-summing-up-bsb.pdf.b64":"5f5353b80689757dfb4989575209155d0870bc7c06b7c36f3024d01403e6c1a7",
-  "data/guides/thread-01-cycle-bsb.pdf.b64":"314837ebf369c531193d02ee20b18a90316aa1f498c5b0dc76acf182c4422c36",
-  "data/guides/thread-02-seed-bsb.pdf.b64":"9f0baba25297f15eed946e30b5a86e96c9e095481ca999e7563b031034cfaf61",
-  "data/guides/thread-03-shadows-bsb.pdf.b64":"48ecfc571b06813cc061a794aebdbe17382e3173073e18158f9fe21ebc5fa301",
-  "data/guides/thread-04-substitute-bsb.pdf.b64":"3215d19d820568787c27ada7fec70db31cd42071f82affa1009012fe76465632",
-  "data/guides/thread-05-remnant-bsb.pdf.b64":"e9d272fc040ef50eabe6d02358a75d425e838460ed64af6632ff49e03f1c4647",
-  "data/guides/thread-06-reversal-bsb.pdf.b64":"536cdc58ee5c3b2fad257c9359f499adac0bfedc3d2b0515a5d5ebf08c2e5d77",
-  "data/guides/thread-07-unfolding-bsb.pdf.b64":"c8363b329e04174620d9f865ad26bcc7cc559310147651abd0e58d974b8c1a6a",
-  "data/guides/thread-08-tension-bsb.pdf.b64":"f093ca2e264ed8bfecf85d5f1ffa94956a73e024b87cee3d340ecda81550c37b",
-  "data/guides/thread-09-dwelling-bsb.pdf.b64":"7ced496fb92b81ac90d7d00fde96086d4ad4fc613ca345e079046193bd5fb7d8",
-  "data/guides/thread-10-turn-bsb.pdf.b64":"471c28f29e23d818a67d9e31e507ede7d9e5d967daf6e078e671884298f2c14b",
-  "data/guides/thread-11-wilderness-bsb.pdf.b64":"08452b642054e8e26ab37f9debfb8f8b95eb15181ca130d22dd4207d292487c6",
-  "data/guides/thread-12-exile-bsb.pdf.b64":"4ef6dd6b335019310a350a58f2aa3b7af0a752b80baf0f5b5c250b55c5429e2c",
-  "data/guides/thread-13-two-ways-bsb.pdf.b64":"bea7abf42b960f3e4530db7d78fe473e8f9baab8e85b94767d1309f490b5d972",
-  "data/guides/thread-14-headship-bsb.pdf.b64":"52b02c5ba250daf9f0cdd1f6b2205de386faf1ff59286f3cb1536d269fd1d9b7",
-  "data/guides/thread-15-prophecy-bsb.pdf.b64":"995d80b2c1b4e547047d3d2da3c0a59d42d9a854e6a768f2efe9475feaa4e2dc",
-  "data/guides/thread-16-suffering-bsb.pdf.b64":"405d35e597d30b2eb7db8a60e2dd684c6e88b9455590f6eb8132601af1af56a3",
-  "data/guides/thread-17-vulnerable-bsb.pdf.b64":"9a4239938e8811b9fde31db568522ff86c45814c3b2ee7ea92ed37040df3199c",
-  "data/guides/thread-18-story-bsb.pdf.b64":"b740968ecacfa892a36ce9b0b1f673ae23de30c15e805c768a2cce5e595877f8",
-  "data/guides/thread-19-word-bsb.pdf.b64":"14cb6d8d6f333f32bf03b10a8e87487485e831ab14466371499a43c3ee0c2823",
-  "data/guides/thread-20-nations-bsb.pdf.b64":"fb1cd679875bb92d03c0d87ce0051c05ab9979800a5a24ab76142aaf230cb5ba",
-  "data/guides/study-abide-bsb.pdf.b64":"398702cbd8e44936eee6ecb6c9b7cdf25417432275f8d37e40d03addf6be1974",
-  "data/guides/study-calm-bsb.pdf.b64":"ada83ebacbccfb0bb85f2eca5dd1151b3da7d58f6c28e9f23107ab4de0e9494a",
-  "data/guides/study-content-bsb.pdf.b64":"2c8f08fc3757fb014babf44e02c947754fc363e2b5fa2b400ef19a6f141a6e0f",
-  "data/guides/study-courage-bsb.pdf.b64":"5f46e14e227e8ce2fbc72a11739cb0c357078604a12e53dae80bebf78bd15805",
-  "data/guides/study-family-bsb.pdf.b64":"14a723f6832a000f911cdacdb70dad8e7c42561f66975fc7f8f2107554caf674",
-  "data/guides/study-forgiven-bsb.pdf.b64":"4082d084d3c0a3d0801ebd7eba51d73d8e22109a44114034084f57cc1fd03487",
-  "data/guides/study-formed-filled-bsb.pdf.b64":"2806b6e74f22d95ddf4b01a25bec1dad0838cd79d505fb51a7d84917213f8e0d",
-  "data/guides/study-grateful-bsb.pdf.b64":"4e4c34aa8863a12b00992da94043c8af73ad96b5538c935e581fd53e6548a937",
-  "data/guides/study-known-bsb.pdf.b64":"9cc9de223854c3d68c5e95942a563bb07bcd2e1091b4fb7ced6b03aaeb56aa82",
-  "data/guides/study-patient-bsb.pdf.b64":"ab5403bf9c741b6bb3a70d674381007225bdc234acaa9dd14bfdb40b6d7a68f1",
-  "data/guides/study-power-in-the-blood-bsb.pdf.b64":"ecf51e262f120c26ca0214b00eb3a5861f3d6b46f8eb638cd6e7563d26f8a11c",
-  "data/guides/study-renewed-bsb.pdf.b64":"3847efcd5a2d4adb237a27e82dc4f01710dd9f068cc2860a8b0aa8fd2eda4f1e",
-  "data/guides/study-rooted-bsb.pdf.b64":"21900fe8fb990be1465f46d8cb14419d8d06e8ac615027ff36d78182e5e62131",
-  "data/guides/study-strengthened-bsb.pdf.b64":"f1a4db629e5531202e00564f84aa688c2e5186b6efa1d0f4b6a077804170179e",
-  "data/guides/study-women-of-faith-bsb.pdf.b64":"78fc898d1ba0cec2a0839ce709420ba2a33b73834b1424ff9988fabdcd39e29a",
-  "data/guides/anchored-topical-studies-bsb.pdf.b64":"4bd6559af265d6a67b1f929069b86981834379432bddcabb0bcd40690ac944cb",
-  "data/guides/shelter-topical-studies-bsb.pdf.b64":"7fb7647e5b392c96e46a8e90f9f77d85293babce875bdbc854ec849eb0c82a85",
-  "data/guides/advent-waiting-with-hope-bsb.pdf.b64":"c56dc973e9e95b90cb86126d64ba5a2d7908607ea0c4183cacea1ef06dc6ff6a",
-  "data/guides/psalm119-22day-study-bsb.pdf.b64":"6f5bbeee9bdaa85dc244bcedbe03f08ad8c410bb77ca85b109fa1476f7f51477",
-  "data/guides/ft-01-redemption-bsb.pdf.b64":"f82cdb9caedbfcd4113345f282f42fd52f83fae11313057c706f37d2ae1d24c8",
-  "data/guides/ft-02-justified-bsb.pdf.b64":"03ba9cc5c45f6876ae9d2af41fb7ea2df2e03d3efdeb8a0f8ef445fe47962a3c",
-  "data/guides/ft-03-better-things-bsb.pdf.b64":"197c31fc3cbdfd2d24aee198bc5a741ccf0d833449222ece5412f41c71187006",
-  "data/guides/ft-04-bold-access-bsb.pdf.b64":"20415c82e7bf342ad59b9345a2cfd3e3bd15c98f2ff2a8dd1f4d185ef9858d73",
-  "data/guides/ft-05-overcomers-bsb.pdf.b64":"35dc522368a792cdb71eaa29cad2b91fd0e9e8f17264a00272ade8d17845d528",
-  "data/guides/it-all-belongs-to-god-bsb-stewardship-series-study-1.pdf.b64":"f016502e1fc2d2d9e1d39f90e35dac7501a3e0e00de9a554202cfaec3831058e",
-  "data/guides/found-faithful-bsb-stewardship-series-study-2.pdf.b64":"7c118375c20b33b56c224a3db9ec75470e3cd9a8eb19dae791c8bcb3b990ed36",
-  "data/guides/the-talents-bsb-stewardship-series-study-3.pdf.b64":"774b460511f83e263059bfe426f729a1937aa5e427aa4be963a1cb221130b759",
-  "data/guides/first-not-leftovers-bsb-stewardship-series-study-4.pdf.b64":"cdfa590c9edef323b589f7d3aa57db0f9db53ba892afb7359b7579d91fd341de",
-  "data/guides/the-cheerful-giver-bsb-stewardship-series-study-5.pdf.b64":"51f81d77dfec914166244cb1cff34415b6458136ad16f15af1f11db2dad48128",
-  "data/guides/contentment-enough-bsb-stewardship-series-study-6.pdf.b64":"0a778a3b0045202e956e68484f7f8dddf2764bec648d9c8dbce146e342fe8e6d",
-  "data/guides/owe-no-man-bsb-stewardship-series-study-7.pdf.b64":"d8e91331d973bfa7218c462db1bdcd8bb052d00747c4eec25f031e39f7afddad",
-  "data/guides/diligent-hands-bsb-stewardship-series-study-8.pdf.b64":"ef9da8266bc572146aaf29507885d9532f6d00e3a6b26acf5f2a53ea4acabe10",
-  "data/guides/count-the-cost-bsb-stewardship-series-study-9.pdf.b64":"d1ee6ab263c921d0a5f503329be1c8c6b09ad5efb22eaeb0c62c04988cb59ca9",
-  "data/guides/treasure-in-heaven-bsb-stewardship-series-study-10.pdf.b64":"ae5b1751993dc1a2fe78a68c63f6bd506843e65e3c1ac7d08c4b77db4e3e1db9",
-  "data/guides/the-hand-to-the-plow-bsb-hands-to-the-plow-study-1.pdf.b64":"a1696a24fb2092824472d5eeb0dc0c02f92ead6305d02107c90ef74cb6662912",
-  "data/guides/break-up-the-fallow-ground-bsb-hands-to-the-plow-study-2.pdf.b64":"7d33216487e4f6a05ca36e7459aac78d4460e28443c6267303469b2f11a468e7",
-  "data/guides/the-yoke-bsb-hands-to-the-plow-study-3.pdf.b64":"4e5e8cb31ef98193a1a182d2af148c542a82ee238672ccded007717070e6fcd9",
-  "data/guides/keep-the-furrow-straight-bsb-hands-to-the-plow-study-4.pdf.b64":"de177718936df35f87c07193653d477c6fc08c4010be509dcd2cfad2d8b869f6",
-  "data/guides/sowing-in-tears-bsb-hands-to-the-plow-study-5.pdf.b64":"3d6b15fa02d8674da2ae2bf58e355c29f7f2e80e7abcdbda8b154cd2dee4cc1e",
-  "data/guides/the-seed-and-the-soil-bsb-hands-to-the-plow-study-6.pdf.b64":"e4f41113197f3a321a4c770657b8a5c5cd749be2245ba165342ba19f89e78861",
-  "data/guides/waiting-for-the-rain-bsb-hands-to-the-plow-study-7.pdf.b64":"41b672f07e9cf3425955c880312d5b3f829bea12223e7cfcba0ef509b3c3a54e",
-  "data/guides/weary-not-bsb-hands-to-the-plow-study-8.pdf.b64":"94894845164471604af6b1859397ddf98ff3fd08f19fe682127661934336a8e8",
-  "data/guides/the-ox-that-treads-bsb-hands-to-the-plow-study-9.pdf.b64":"f7cea1f2c9b7d069f06d36471df235888d1cca65bef5e7a45baab6ea26787f78",
-  "data/guides/the-finish-bsb-hands-to-the-plow-study-10.pdf.b64":"c9bff412435d94e473d6d023519634a06fd4cff9ff75f8bdfb35d7edae1277ec",
-  "data/guides/the-table-that-prays-bsb-a-family-that-prays-together-study-1.pdf.b64":"ade3a6cfffdf2570ee588056659c08d87df7fd3dcdaa63ec0ec575058390e333",
-  "data/guides/morning-altar-bsb-a-family-that-prays-together-study-2.pdf.b64":"92d776dd2f7cb6682f40b8176f51f61c83f46462c7f53045217c57b4bf7b26ac",
-  "data/guides/the-husband-who-prays-bsb-a-family-that-prays-together-study-3.pdf.b64":"3b83f1b6fdf6babe8ba8022a7e9e98d6f5f904e987fb4bcdc562fe7c1c6dabcd",
-  "data/guides/the-wife-who-prays-bsb-a-family-that-prays-together-study-4.pdf.b64":"0844564b0ab06d7d92365238702d4728aaeac24ad19306d43cd9758b5972d74d",
-  "data/guides/little-ones-who-pray-bsb-a-family-that-prays-together-study-5.pdf.b64":"5199b6a1137ad9d36fcbcd9d864195595c213290646c5137aefc9b9e70a8539c",
-  "data/guides/praying-through-the-storm-bsb-a-family-that-prays-together-study-6.pdf.b64":"49702010834bda7bd76c37b34ac2663054e843eda9a35ef35012615ad218f11a",
-  "data/guides/the-forgiving-table-bsb-a-family-that-prays-together-study-7.pdf.b64":"2120e95864360cbae4e985583e4710d43e28445ddeaae7530dd92e06b5b71556",
-  "data/guides/the-blessing-spoken-bsb-a-family-that-prays-together-study-8.pdf.b64":"0bc4c19152d448b6fd9d4c330cc28296fee15ccceedb95b620bef906301128a0",
-  "data/guides/as-for-me-and-my-house-bsb-a-family-that-prays-together-study-9.pdf.b64":"d4395b63d499ed7a0ccece43599a2465d649549dea6d6f42695569ab096326c8",
-  "data/guides/the-legacy-of-prayer-bsb-a-family-that-prays-together-study-10.pdf.b64":"e3b98f73c0e1b88b252c891013f61ae8aad948299274a7f0af6d85282e31d38a",
-  "data/guides/the-first-holy-thing-bsb-holiness-series-study-1.pdf.b64":"70ab5edaa6ee80ba670c12076eed1253b984455eed6211a139faca4b34c37b6e",
-  "data/guides/holy-ground-bsb-holiness-series-study-2.pdf.b64":"f9f479907d6fc972b2ddfe5727f9c7d59ac20ac1f4e2108c0cf742433036c1a8",
-  "data/guides/the-first-offering-bsb-holiness-series-study-3.pdf.b64":"d026e27ea3bbc12ac5fb74439e93cd3702f18e978bb670d5bd7480a402a314fa",
-  "data/guides/the-heart-bsb-holiness-series-study-4.pdf.b64":"a3284e5609eb54f72e11eb129fc06628e198498b2dcc6feaed3ba52c1ba073f3",
-  "data/guides/blameless-bsb-holiness-series-study-5.pdf.b64":"45d58064e6f90769ae63773c768162b46e2c07ee9dd5e1780e2e8a49b3b503cd",
-  "data/guides/clean-and-unclean-bsb-holiness-series-study-6.pdf.b64":"ae1ed05dce77c71269e0a8c4e25a9b3f6f7116d78a4f9db673ff72b2537f80d8",
-  "data/guides/set-apart-bsb-holiness-series-study-7.pdf.b64":"8320ca1ab8af4a0cc622d9af9f04c35f4e70c63fb35faa3493e7775fc9cd1537",
-  "data/guides/the-living-sacrifice-bsb-holiness-series-study-8.pdf.b64":"f7a5a73cc96151067a039233fd41ecd064b79e765099f025f0bbe9b76a83696f",
-  "data/guides/pursue-holiness-bsb-holiness-series-study-9.pdf.b64":"2c7635723ed96968874549ffd0096c69aac0a580a6a2b62931fd9a91e87eaa9e",
-  "data/guides/made-holy-forever-bsb-holiness-series-study-10.pdf.b64":"8298924ae0957222c3ffc76b654490aa5206bbecff7d38f8902eba9ee7b1e2f7",
-  "data/guides/the-first-promise-bsb-christmas-series-study-1.pdf.b64":"d7f3724f83e9ef56fa419022b0c34ed067d871e56577188979a1dbe0aa2211a3",
-  "data/guides/the-virgin-shall-conceive-bsb-christmas-series-study-2.pdf.b64":"41290dead4bdaefb7cb35a6efff1a5bb5da1777015b7caf2bdef48600a14ab37",
-  "data/guides/unto-us-a-child-is-born-bsb-christmas-series-study-3.pdf.b64":"801a041f723e84ea5587a8378ac593ae0702a51d009ca1bd49c54ed8d2128b67",
-  "data/guides/bethlehem-bsb-christmas-series-study-4.pdf.b64":"f0565bed7cb77e21ea730a442c4d7ffa7a56cd565a9688d46152056fcdf84456",
-  "data/guides/the-angel-s-message-bsb-christmas-series-study-5.pdf.b64":"8e7c33d09478201b6dc3ce1b288c469bf16cec07b0c3df045eb83e8ac08d4592",
-  "data/guides/joseph-s-dream-bsb-christmas-series-study-6.pdf.b64":"4c877aec3c0df6fcda387694e746efd65f14689bf74f6d204573503740efffae",
-  "data/guides/the-manger-bsb-christmas-series-study-7.pdf.b64":"986e1ad3349f2be06be45517f30b0d38270fb0c0137117816e933c9257ab29c7",
-  "data/guides/the-shepherds-bsb-christmas-series-study-8.pdf.b64":"423723332745916f38296d704e44223aa9f14c6ca7f27955900b4517d0d9777a",
-  "data/guides/the-wise-men-bsb-christmas-series-study-9.pdf.b64":"9dc79b99363320d6406700425b297bae519c3c3273ae32de301c0a889f250b6e",
-  "data/guides/god-with-us-bsb-christmas-series-study-10.pdf.b64":"059ce0692389a4d1bfc3b4340326d5f9921ba8784db91129fed0d01339e71b4c",
-  "data/guides/patchwork-bsb.pdf.b64":"858dd4ca360e1120aad61d48ad05d6d7a90116f67781a6d95c36612a28aabe37",
-  "data/guides/rest-through-the-night-bsb.pdf.b64":"1cfe176f5625efb8277c55fbe0a05b3b7b739bb6d0e576c9eec6cd300266a6bc",
-  "data/guides/study-house-built-on-the-word-bsb.pdf.b64":"09d7eb7c61ccf79b2be31329ce881a6ddb85366a7908482167b21bb9d203bfc7",
-  "data/guides/new-believer-kit-print-bsb.pdf.b64":"4ec1fcc7a2a986e4d8af5ab2a7ce4e60166ace41218fe5bbe1bac006b11a5755"
+  "data/wordindex.js":"b33dec2656dfd8a6fdbd2c99b22162deb7f5120cbbf11ca1fb39ec5b280d1f00"
 };
 
 function offlineFileList() {
@@ -51560,8 +51613,12 @@ function offlineFileList() {
   BOOKMETA.forEach(b => files.push("data/morph/" + b.slug + ".js"));
   /* KJV compare v822 shards, Compare KJV only */
   BOOKMETA.forEach(b => files.push("data/kjv/" + b.slug + ".js"));
-  /* Guides & Threads v836: Full only, Core untouched */
-  GUIDE_SHELF.forEach(g => files.push(g.file));
+  /* Guides & Threads v836 + guide seeds v839:
+     Full only, Core untouched */
+  GUIDE_SHELF.forEach(g => {
+    files.push(g.file);
+    files.push(guideSeedFile(g));
+  });
   return files;
 }
 /* Offline status v175 (Joshua, Dec 25 2026,
@@ -51670,7 +51727,7 @@ function offlineStatusText(kept, total, downloaded,
   }
   return kid
     ? "Offline: not downloaded yet"
-    : "Offline: not downloaded yet — Core Bible & Guided keeps about 11 MB; Full Reference Library keeps about 121 MB";
+    : "Offline: not downloaded yet — Core Bible & Guided keeps about 11 MB; Full Reference Library keeps about 123 MB";
 }
 let offlineKeptLast = null;
 function offlineShortText() {
@@ -52028,18 +52085,18 @@ function setupDownloadAll() {
         " \u2014 re-download before travel" +
         await persistedNote());
     } else if (kept > 0) {
-      btn.textContent = "Full Reference Library — Download All (about 121 MB)";
+      btn.textContent = "Full Reference Library — Download All (about 123 MB)";
       const wasDownloaded = !!store.get("offlineDownloadedAt", "") ||
         !!store.get("offlineCoreDownloadedAt", "");
       say((wasDownloaded && kept < offlineCoreFileList().length
           ? "Partially cleared by browser \u2014 "
           : "") + kept + " of " + total +
         " files kept; one tap keeps the rest " +
-        "(about 121 MB, Wi-Fi best).");
+        "(about 123 MB, Wi-Fi best).");
     } else {
-      btn.textContent = "Full Reference Library — Download All (about 121 MB)";
+      btn.textContent = "Full Reference Library — Download All (about 123 MB)";
       say("One tap keeps all " + total + " files " +
-        "(about 121 MB, Wi-Fi best).");
+        "(about 123 MB, Wi-Fi best).");
     }
   }
   /* Hardened v49: ask the browser to keep the offline files
@@ -52094,7 +52151,7 @@ function setupDownloadAll() {
       btn.textContent =
         "Tap again to download on this connection";
       say("This connection looks like cellular or " +
-        "Data Saver — Full is about 121 MB. " +
+        "Data Saver — Full is about 123 MB. " +
         "Wi-Fi is best; tap again to go ahead anyway.");
       return;
     }
@@ -52136,7 +52193,7 @@ function setupDownloadAll() {
         "re-download before travel" +
         persistNote(persistGranted));
     } else {
-      btn.textContent = "Try again — Full Reference Library — Download All (about 121 MB)";
+      btn.textContent = "Try again — Full Reference Library — Download All (about 123 MB)";
       say("Not finished: " + failed.length + " of " + total +
         " files did not download \u2014 check the " +
         "connection and tap Try again" +
@@ -54575,7 +54632,7 @@ setupGuideStartChoices();
       "installing, <strong>Settings → Offline → Core " +
       "Bible & Guided (about 11 MB)</strong> keeps the " +
       "Bible for no-connection reading; the Full " +
-      "Library (about 121 MB) can wait for Wi-Fi.</p>";
+      "Library (about 123 MB) can wait for Wi-Fi.</p>";
     const nativeBtn =
       document.getElementById("installNativeBtn");
     if (nativeBtn) nativeBtn.addEventListener("click",
