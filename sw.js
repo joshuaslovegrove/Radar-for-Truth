@@ -1,8 +1,9 @@
-/* Perf audit v845: coalesced re-renders, cached validation, search prefilter, long-chapter content-visibility. Cache v845. */
-/* Definition first v844: definition first, one quiet line. Cache v845. */
-/* Aligned definition plain v843: definition plain in Word stage. Cache v845. */
-/* Aligned definitions v842: untraced aligned definition in seed. Cache v845. */
-/* First stage v842: untraced First dock never blank. Cache v845. */
+/* Share stubs v846: dist chapter stubs. Cache v846. */
+/* Perf audit v845: coalesced re-renders, cached validation, search prefilter, long-chapter content-visibility. Cache v846. */
+/* Definition first v844: definition first, one quiet line. Cache v846. */
+/* Aligned definition plain v843: definition plain in Word stage. Cache v846. */
+/* Aligned definitions v842: untraced aligned definition in seed. Cache v846. */
+/* First stage v842: untraced First dock never blank. Cache v846. */
 /* Read tracking v840: Guides sections + Ebooks parts read marks, progress, finished counts, clear roads. Cache v840. */
 /* Guide seeds v839: all 108 guides read by seeds, lazy per-guide data, Full offline only. Cache v839. */
 /* Root more door v833: Expand Root ends More roots in Reference; Guided Root More roots in Expand. Cache v835. */
@@ -1043,7 +1044,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v845";
+const CACHE = "radar-reference-completion-v846";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1123,7 +1124,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 845 });
+          build: 846 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });

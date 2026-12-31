@@ -1,5 +1,6 @@
-/* Perf audit v845 (Joshua Yes, some spots laggy): coalesce async chapter re-renders, cache book validation, search scan prefilter + time-sliced index, long-chapter anchor re-land (content-visibility weighed, rested). Scripture whole in DOM, never virtualized. APK 1.0.79/v845. Cache v845. */
-/* Definition first v844 (Joshua Dec 31 2026 Yes + "Don't need wall of text"): aligned definition plain first under Not yet traced badge, one quiet line, explanation rest in alignment seed. APK 1.0.78/v844. Cache v845. */
+/* Share stubs v846 (Joshua Dec 31 2026): dist/<book>/<chapter>/ stubs all 1,189 chapters, curated verse config, exact BSB OG/Twitter, noscript, ?verse redirect, generic 404. APK 1.0.80/v846. Cache v846. */
+/* Perf audit v845 (Joshua Yes, some spots laggy): coalesce async chapter re-renders, cache book validation, search scan prefilter + time-sliced index, long-chapter anchor re-land (content-visibility weighed, rested). Scripture whole in DOM, never virtualized. APK 1.0.79/v845. Cache v846. */
+/* Definition first v844 (Joshua Dec 31 2026 Yes + "Don't need wall of text"): aligned definition plain first under Not yet traced badge, one quiet line, explanation rest in alignment seed. APK 1.0.78/v844. Cache v846. */
 /* Aligned definition plain v843 (Joshua Dec 31 2026 screenshot Acts 17:5 formed Expand: Word stage said no meaning shown, alignment seed buried in Root, heading clipped): aligned definition stands plain in Word stage, copy names it, glance heading clear room. APK 1.0.77/v843. Cache v843. */
 /* Aligned definitions v842 (Joshua Dec 31 2026 tapped Show aligned definitions): untraced aligned words show original + STEPBible gloss + Strong definition inside existing alignment seed, labeled aligned in this verse not form-traced, phrase whole per occurrence; Kid rests, supplied/no-alignment honest. APK 1.0.76/v842. Cache v842. */
 /* First stage v841 (Joshua Dec 31 2026 screenshot, Acts 17:11 eagerness Guided, "seems untraced words do that"): untraced dock Word/First/Fruit - showOnly("first") hid glance and every door (no door keyed first), blank body. First now shows the Root door behind its First mention popup; dock tap opens that popup; Close lands on honest untraced content. Swept Guided/Expand/Reference/Kid. APK 1.0.75/v841. Cache v841. */
@@ -5244,9 +5245,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 845;
-const ANDROID_RELEASE = "1.0.79"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 845;
+const RADAR_BUILD = 846;
+const ANDROID_RELEASE = "1.0.80"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 846;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -51752,7 +51753,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v845";
+const OFFLINE_CACHE = "radar-reference-completion-v846";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -53008,16 +53009,33 @@ const SHARE_STUB_CHAPTERS = new Set((
   "Philippians 4|Colossians 3|Hebrews 11|" +
   "James 1|1 Peter 5|1 John 4|Revelation 21|" +
   "Revelation 22").split("|"));
+/* Share stubs v846: dist/<book>/<chapter>/ for
+   every chapter; preview names the curated verse
+   (scripts/build-share-stubs.mjs CURATED_VERSES),
+   so a stub link stands only when the shared
+   verse is the preview verse — never a preview
+   naming another verse. ?verse= rides along. */
+const SHARE_CURATED_VERSES = {
+  "Exodus 20": 3, "Joshua 1": 9, "Psalm 19": 14,
+  "Psalm 46": 10, "Psalm 51": 10, "Psalm 119": 105,
+  "Psalm 139": 14, "Proverbs 3": 5, "Isaiah 40": 31,
+  "Isaiah 53": 5, "Jeremiah 29": 11, "Micah 6": 8,
+  "Matthew 5": 3, "Matthew 6": 33, "Matthew 11": 28,
+  "Luke 15": 7, "John 3": 16, "John 10": 10,
+  "John 14": 6, "Acts 1": 8, "Acts 2": 38,
+  "Romans 5": 8, "Romans 8": 28, "Romans 12": 2,
+  "1 Corinthians 13": 13, "Galatians 5": 22,
+  "Ephesians 2": 8, "Philippians 4": 13,
+  "Hebrews 11": 1, "James 1": 5, "1 John 4": 8,
+  "Revelation 21": 4, "Revelation 22": 13
+};
 function shareUrl(b, c, v, strongs, capsule) {
   const name = BOOKMETA[b].name;
-  if (!strongs && !capsule && (v || 1) === 1 &&
-      SHARE_STUB_CHAPTERS.has(name + " " + c) &&
+  const preview = SHARE_CURATED_VERSES[name + " " + c] || 1;
+  if (!strongs && !capsule && (v || 1) === preview &&
       !sessionDiveMode && !trailReturn) {
-    const slug = name.toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "");
-    return deepLinkBase() + "c/" + slug +
-      "-" + c + ".html";
+    return deepLinkBase() + "dist/" + BOOKMETA[b].slug +
+      "/" + c + "/?verse=" + preview;
   }
   return deepLinkUrl(b, c, v, strongs, capsule);
 }

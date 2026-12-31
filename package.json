@@ -1,0 +1,12 @@
+{
+  "name": "radar-for-truth",
+  "private": true,
+  "scripts": {
+    "build:stubs": "node scripts/build-share-stubs.mjs",
+    "check:stubs": "node scripts/check-share-stubs.mjs",
+    "verify": "node verify.mjs",
+    "audit": "node scripts/audit.js",
+    "smoke": "node scripts/smoke.mjs",
+    "build": "node scripts/build-share-stubs.mjs && node scripts/check-share-stubs.mjs"
+  }
+}
