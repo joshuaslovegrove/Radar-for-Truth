@@ -1,3 +1,4 @@
+/* Guide seeds pilot v838 (Joshua Dec 31 2026 draft): The Talents read by seeds - 7 section seeds, verse seed exact BSB, Open in Read Back exact, Print whole stands. APK 1.0.72/v838. Cache v838. */
 /* Guides category tap v837 (Joshua Dec 30 2026 11:43 PM phone: Guides categories visible, tapping would not enter - swap onClose refilled stack, study tap bounced to categories; rest swapped-out onClose during swap, Close walks back exact; popup slot flex min-height 0 so path/intro never overlap at large text): category -> study -> Open/Print -> Close exact. APK 1.0.71/v837. Cache v837. */
 /* Guides & Threads shelf v836: 108 Joshua BSB guides in Study Library, category/study seeds, Open PDF + Print, lazy, Full offline only. APK 1.0.70/v836. Cache v836. */
 /* Audit v835 seed/popup state machine (Joshua Dec 30 2026 tapped Run that audit, Meta plan; settled seed popups audited for return fidelity only, no redesign): rapid double-tap seed/Close rests one level (350ms transition guard); Echoes cycle A>B>A truncates instead of stacking identical steps; Back prev-chain reopens each level's popup at depth 3; Study door parent survives section navigation (Quiet Read + presented sections, Back then Close lands door exact); 320px 160% Bold overflow wraps (Read overview/legend/book-flow/panel head/Study doors, panel Close on-screen, popup slot never sideways). Capped popup internal scroll stands by settled design, head/Close always reachable. APK 1.0.69/v835. Cache v835. */
@@ -5233,9 +5234,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 837;
-const ANDROID_RELEASE = "1.0.71"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 837;
+const RADAR_BUILD = 838;
+const ANDROID_RELEASE = "1.0.72"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 838;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -16378,6 +16379,95 @@ const GUIDE_SHELF = [
 ["Standalone & Kit", "House Built on the Word", "data/guides/study-house-built-on-the-word-bsb.pdf.b64", 71, 177],
 ["Standalone & Kit", "New Believer Kit (Print)", "data/guides/new-believer-kit-print-bsb.pdf.b64", 37, 114]
 ].map(r => ({ cat: r[0], title: r[1], file: r[2], pages: r[3], kb: r[4] }));
+/* Guide seeds pilot v838 (Joshua Dec 31 2026 "Ok do a draft"): one guide, The Talents, read by seeds. Sections extracted from Joshua's PDF; his words labeled beside Scripture, verse seed shows exact BSB from the app text (checked against PDF quotes), Open in Read with Back exact. Print whole stands. Draft only - other 107 guides stay PDF shelf until Joshua judges the feel. */
+const GUIDE_PILOT_TALENTS = [{"title": "Introduction", "ref": null, "body": "The parable of the talents is the Lord's own picture of stewardship. A master going on a journey hands his money to his servants — different amounts, on purpose — and then he goes away. What the servants do while he is gone is the whole story. Jesus told this parable to teach us what He expects in the days of His absence: not that we guard what He gave us in fear, but that we put it to work for Him. Over five days we will walk through the parable piece by piece — the giving, the reckoning, the servant who buried his talent, the sober ending — and then hear Peter tell us what our own gifts are for. We will not soften the hard parts; Jesus did not. But we will also see the master's gladness over servants who simply used what was in their hand.", "think": [], "step": "", "prayer": ""}, {"title": "Day 1 — Each According to His Own Ability", "ref": ["Matthew", 25, 15, 17], "body": "The master did not give every servant the same amount, and the difference was not favouritism. He gave to each according to his own ability — he knew his servants, and he fitted the trust to the man. That alone should end our habit of comparing trusts. The servant with two talents was not a lesser servant; he was a servant with a different measure. And notice what the first two servants did: they went at once and put the money to work, and in time it doubled. They were not handed a miracle; they were handed capital and time, and they used both. Stewardship works the same way now. God gives different people different measures — of money, of strength, of skill, of years — and He is not confused about who got what. He fitted your trust to you. The question is never, \"Why did he get five and I get two?\" The question is, \"Am I putting what I actually have to work for the Master, while there is time?\"", "think": ["What \"talents\" — money, skills, time, influence — has God actually placed in your hand?", "How much time do you spend comparing your measure with someone else's?"], "step": "Write down the main things God has entrusted to you, and thank Him for the measure He chose.", "prayer": "Lord, You fitted my trust to my ability. Keep me from comparing, and set me to work with what I have."}, {"title": "Day 2 — The Reckoning", "ref": ["Matthew", 25, 19, 21], "body": "\"After a long time\" — stewardship is a long obedience, not a weekend project. The master was gone long enough for the work to bear fruit, long enough for habits to set, long enough for servants to forget he might come back. But he did come back, and he settled accounts with them. Every steward should let that settle in: there will be an accounting. It is not a threat hanging over us; it is simply the nature of trust. What was given will be asked about. And see how the first servant reports. He does not strut; he almost sounds glad and surprised — \"Master, you entrusted me with five talents. See, I have gained five more.\" He remembers whose money it was, even in the moment of success. The master's answer is pure gladness: Well done; more trust; and best of all, enter into my joy. The reckoning, for the faithful, is not a day to dread. It is the day the long work is seen, named, and celebrated by the Master Himself.", "think": ["Do you live as if an accounting is coming, or as if the Master were never returning?", "What would you want to be able to say to Him about what He gave you?"], "step": "Look at one entrusted thing — your week's hours, for instance — and ask, \"Is this working for the Master, or just passing?\"", "prayer": "Lord, You will return and settle accounts with Your servants. Help me work today in a way I will be glad to report."}, {"title": "Day 3 — The Servant Who Buried It", "ref": ["Matthew", 25, 24, 28], "body": "Now the hard part of the parable, and we will not skip it. The one-talent servant did not steal the money or waste it on pleasure. He buried it, and returned it intact. By some measures he looks careful. But his master calls him wicked and lazy, and the reason is in the servant's own words: \"I was afraid.\" His view of his master was twisted — he pictured a hard, grasping man — and that wrong picture produced a fearful, do-nothing stewardship. The master answers him on his own terms: even if you believed that of me, the money should at least have gone to the bankers and earned something. In other words, there was no level of effort too small to count — but doing nothing counted for nothing. Here is the lesson for us: fear is not humility, and burying a gift is not keeping it safe. A talent unused does not honour the Master; it accuses Him. Whatever God has put in your hand — even if it feels like the smallest share — He expects it in the ground of real life, working, not wrapped in a cloth of excuses.", "think": ["Is there a gift or duty you have \"buried\" out of fear — of failing, or of what people would say?", "What is your smallest next step to put it to work?"], "step": "Take one small, real action today with something you have been holding back — a call, an offer of help, a first attempt.", "prayer": "Lord, forgive my fearful hiding. Give me courage to put what You gave me to work, however small it seems."}, {"title": "Day 4 — Taken Away", "ref": ["Matthew", 25, 29, 30], "body": "Jesus ends the parable with words we should read slowly and honestly. The pattern of His kingdom is that use brings increase and neglect brings loss: the servant who put his talent to work received more; the servant who hid his lost even the one he had, and was thrown out as worthless. This is a solemn ending, and it is meant to be. Stewardship is not a game with no stakes; how we treat the Master's trust matters eternally. We should not twist these verses into a promise that God makes faithful people rich in money — the parable is about the kingdom, the Master's return, and judgment, not about investment returns. What it does teach, plainly, is that God takes our stewardship seriously, and so must we. Gifts grow by use or wither by hiding — in money, in skill, in mercy, in every part of life. The man who practises his gift finds it stronger; the man who buries it finds, at last, that he has nothing to show. Let the seriousness of this ending do its proper work: not panic, but resolve. Use what you have, for the Master who gave it.", "think": ["Which of your gifts is growing by use, and which is withering by neglect?", "How does the seriousness of this ending change the way you treat ordinary trusts?"], "step": "Choose the most neglected gift on your list from Day 1 and use it once today, however simply.", "prayer": "Lord, keep me from being a worthless servant. Stir me to use, for You, everything You have given."}, {"title": "Day 5 — Gifts Are for Serving", "ref": ["1 Peter", 4, 10, 10], "body": "Peter brings the parable home to the church. Each of you — not a gifted few — has received a gift, and every gift has a direction: use it to serve one another. God's gifts were never meant to terminate on us. They pass through our hands to other people, and in the passing we are called good stewards of the manifold grace of God. Manifold means many-sided, many-coloured: God's grace comes in more shapes than we can count — a listening ear, a strong back, a spare room, a way with words, a steady income, a talent for fixing what is broken. One person's gift does not look like another's, and that is by design. The church is a household full of stewards, each handling a different piece of the Master's grace for the good of the rest. So the final word of this study is simple: your gift is not mainly about you. It is God's grace addressed to somebody else, delivered by your hands. Find who it is for, and do not keep it buried.", "think": ["What gift of yours most clearly exists for other people's good?", "Who around you might God intend to reach through what He gave you?"], "step": "Use one gift today deliberately for somebody else — serve, encourage, fix, feed, or listen — and expect nothing back.", "prayer": "Father, make me a good steward of Your many-sided grace. Show me who my gifts are for."}, {"title": "Closing", "ref": null, "body": "The Master is still away, and His servants are still at work — that is the age we live in. He fitted your trust to your ability, He will return and settle accounts in gladness with the faithful, and He takes buried gifts seriously. Whatever is in your hand today, put it to work for Him and for people. That is the whole parable, and it is enough.", "think": [], "step": "", "prayer": ""}];
+function guidePilotVersePopup(btn, sec) {
+  const [book, ch, a, b] = sec.ref;
+  const idx = BOOKMETA.findIndex(x => x.name === book);
+  const label = book + " " + ch + ":" + a + (b > a ? "\u2013" + b : "");
+  const body = document.createElement("div");
+  body.className = "study-seed-popup-body guide-pilot-verse";
+  const intro = document.createElement("p");
+  intro.className = "study-popup-intro";
+  intro.textContent = "Exact BSB text. Joshua's study quotes this passage; the words below are Scripture itself.";
+  body.appendChild(intro);
+  const p = document.createElement("p");
+  p.className = "ref-preview guide-pilot-verse-text";
+  p.textContent = "Loading verse\u2026";
+  body.appendChild(p);
+  const read = document.createElement("button");
+  read.type = "button"; read.className = "btn primary guide-pilot-read";
+  read.textContent = "Open in Read \u00b7 " + label;
+  read.addEventListener("click", () => {
+    /* Guide pilot: keep the exact popup layers
+       (verse over Library, onClose chain to
+       section, Talents, category, Guides) so
+       Back reopens this verse popup whole. */
+    const layers = seedPopupStack.slice();
+    jumpToRef([idx, ch, a], { endV: b,
+      returnLabel: "The Talents",
+      returnAction: () => {
+        showView("study");
+        layers.forEach((st, i) =>
+          openSeedPopup(st.head, st.body, st.label,
+            st.onClose, { nested: i > 0 }));
+      } });
+  });
+  body.appendChild(read);
+  ensureBook(idx).then(() => {
+    const bk = window.RADAR_BOOKS[book];
+    const verses = bk && bk.chapters[ch - 1] &&
+      bk.chapters[ch - 1].slice(a - 1, b);
+    p.textContent = verses && verses.length
+      ? verses.join(" ") : "Verse text could not be loaded.";
+  }).catch(() => {
+    p.textContent = "Verse text could not be loaded \u2014 Open in Read still tries.";
+  });
+  openNestedStudyPopup(btn, body, label + " \u2014 exact BSB");
+}
+function guidePilotSectionPopup(btn, sec) {
+  const body = document.createElement("div");
+  body.className = "study-seed-popup-body guide-pilot-section";
+  const intro = document.createElement("p");
+  intro.className = "study-popup-intro";
+  intro.textContent = "Joshua Lovegrove's words, beside Scripture \u2014 never Scripture itself. Draft seed reading of The Talents; Print keeps the whole guide.";
+  body.appendChild(intro);
+  if (sec.ref) {
+    const list = studyPopupGroup(body, "The passage");
+    const [book, ch, a, b] = sec.ref;
+    list.appendChild(studyPopupChoice(
+      book + " " + ch + ":" + a + (b > a ? "\u2013" + b : ""),
+      "", "Exact BSB \u00b7 Open in Read inside",
+      vbtn => guidePilotVersePopup(vbtn, sec),
+      false, { preview: true }));
+  }
+  const p = document.createElement("p");
+  p.className = "guide-pilot-body";
+  p.textContent = sec.body;
+  body.appendChild(p);
+  if (sec.think && sec.think.length) {
+    const h = document.createElement("h3");
+    h.className = "study-popup-group"; h.textContent = "Think on this";
+    body.appendChild(h);
+    const ul = document.createElement("ul");
+    sec.think.forEach(q => {
+      const li = document.createElement("li");
+      li.textContent = q; ul.appendChild(li);
+    });
+    body.appendChild(ul);
+  }
+  [["Today's step", sec.step], ["Prayer", sec.prayer]]
+    .forEach(([label, text]) => {
+      if (!text) return;
+      const q = document.createElement("p");
+      q.className = "guide-pilot-step";
+      const s = document.createElement("strong");
+      s.textContent = label + ": ";
+      q.append(s, document.createTextNode(text));
+      body.appendChild(q);
+    });
+  openNestedStudyPopup(btn, body, sec.title + " \u2014 The Talents");
+}
 function guideStudyPopup(btn, g) {
   const body = document.createElement("div");
   body.className = "study-seed-popup-body guide-study-body";
@@ -16397,6 +16487,18 @@ function guideStudyPopup(btn, g) {
   print.textContent = "Print";
   print.addEventListener("click", () => printGuidePdf(g));
   body.appendChild(print);
+  if (g.file.includes("the-talents")) {
+    const pilot = studyPopupGroup(body,
+      "Read by seeds \u2014 draft");
+    GUIDE_PILOT_TALENTS.forEach(sec =>
+      pilot.appendChild(studyPopupChoice(
+        sec.title, "",
+        sec.ref ? sec.ref[0] + " " + sec.ref[1] + ":" +
+          sec.ref[2] + (sec.ref[3] > sec.ref[2]
+            ? "\u2013" + sec.ref[3] : "") : "Joshua's words",
+        sbtn => guidePilotSectionPopup(sbtn, sec),
+        false, { preview: true })));
+  }
   const note = document.createElement("p");
   note.className = "note guide-lazy-note";
   note.textContent = "Downloads only when you open it. Full Reference Library keeps all 108 offline; Core stays light. Print opens the print road — if this device blocks it, Open PDF and use its print icon.";
@@ -51138,7 +51240,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v837";
+const OFFLINE_CACHE = "radar-reference-completion-v838";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
