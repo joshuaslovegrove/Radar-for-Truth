@@ -9067,3 +9067,8 @@ html[data-easy="on"] .settings-seeds-grid .settings-seed-pill{min-height:72px}
 .offline-roads{margin:10px 0}
 #settingsOfflineBody .offline-actions{display:flex;flex-direction:column;gap:8px}
 #settingsOfflineBody #downloadCoreBtn,#settingsOfflineBody #downloadAllBtn{width:100%}
+
+/* Doctrine Read back v832: return pill never stretches
+   when header/tabs hide — top rests, height is its own. */
+body.header-hidden .return-bar{top:auto;height:auto}
+.return-bar{height:auto;align-self:end}

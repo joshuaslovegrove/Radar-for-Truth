@@ -1,3 +1,4 @@
+/* Doctrine Read back v832 (Joshua Dec 30 2026 screenshot Follow the Doctrine, "The Read is broken. No way back"): Study section popup snapshot names its node, Back re-presents that exact popup/scroll; jump closes every popup layer; return pill says Back and never stretches under hidden header. Siblings Doctrine/Topical/Plans/Trails/Garden/Ebooks/Concordance same road. APK 1.0.66/v832. Cache v832. */
 /* Guide beside Build v831 (Joshua Dec 30 2026 screenshot: Guide seed bottom left cut off behind tabs, "I can't get to it. Put it next to Build. Seems like a better spot for it"): Guide stands in Settings head row beside Build, same popup/return; phone Settings sheet reserves tab-bar clear room so no seed hides behind tabs. APK 1.0.65/v831. Cache v831. */
 /* Settings seeds v830 (Joshua Dec 30 2026: "I think the Settings needs a simple seeds and popup system. I find so much scrolling"): everyday top five compact grid; every other section one standing seed opening capped popup (Word Panel & Marks groups are nested seeds; Theme/Reading/Scrubber homed in Reading page group); Build info popup; More inline expansion rests. APK 1.0.64/v830. Cache v830. */
 /* Study seeds v829 (Joshua Dec 30 2026: "Study tab needs the seeds and popup system. It make you do a lot of scrolling there"): four doors are seeds opening capped popups (door body moves in live, returns home hidden); seeds inside open nested popups; previews at stack-full swap top and Close reopens exact; chosen sections/concordance/ebooks present in popup with one heading, Close returns to door+seed popup exact; collections seed popup; Your place compact. Sweep folds: Compare title names surface, Backup/Three-secrets info popups. APK 1.0.63/v829. Cache v829. */
@@ -5227,9 +5228,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 831;
-const ANDROID_RELEASE = "1.0.65"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 831;
+const RADAR_BUILD = 832;
+const ANDROID_RELEASE = "1.0.66"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 832;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -13605,7 +13606,7 @@ if (els.themeToggle) els.themeToggle.addEventListener("click", () => {
    Text size, Bold text, Level, Easy reading, Prose reading - so updates
    stop moving muscle memory; verify pins the order. One-line change note
    shows only when this copy is newer than the last one seen here. */
-const CHANGE_NOTE = "New in this copy: Guide stands beside Build at the top of Settings, and the Backup and Offline menus run on simple seeds \u2014 same Guide popup, Close brings you back exact."; /* Guide beside Build v831 */ /* Settings v775: one combined status line */
+const CHANGE_NOTE = "New in this copy: Read from Follow the Doctrine and the other Study sections brings you Back to that exact popup and place \u2014 no starting over."; /* Doctrine Read back v832 */ /* Settings v775: one combined status line */
 (function paintChangeNote(){
   try {
     const seen = Number(localStorage.getItem("radar.seenBuild") || 0);
@@ -17646,7 +17647,7 @@ function setOriginReturn(label, action, key) {
     return false;
   }
   setReturn(label, action,
-    { verb: "return", key: key || null, universal: true });
+    { verb: "back", key: key || null, universal: true });
   return true;
 }
 
@@ -18200,7 +18201,20 @@ function captureSeedPopupReturn() {
           .replace(/\s+/g, " ") : "",
       slotScroll: i === seedPopupStack.length - 1
         ? (slot ? slot.scrollTop : 0)
-        : (st.slotScrollTop || 0)
+        : (st.slotScrollTop || 0),
+      /* Doctrine Read back v832: a Study section
+         popup's head seed stands hidden in its
+         door, so name the section node itself;
+         Back re-presents it exact. */
+      studyNodeId: (() => {
+        const inner = st.body.querySelector
+          ? st.body.querySelector(".study-in-popup")
+          : null;
+        if (inner && inner.id) return inner.id;
+        return st.body.id &&
+          st.body.id.startsWith("studySeedPanel-")
+          ? st.body.id : null;
+      })()
     })),
     stage: els.panelBody
       ? els.panelBody.dataset.panelOnlyOwn : null,
@@ -18295,6 +18309,51 @@ function restoreSeedPopupReturn(snap) {
         }
         closeSeedPopup(false);
         seedPopupReturnFresh = true;
+      }
+    }
+    /* Doctrine Read back v832: re-present the
+       exact Study section popup (Doctrine,
+       Topics, Plans, Trails, Foundations,
+       Concordance, Ebooks) at its scroll. */
+    const studyIdx = snap.layers.findIndex(
+      l => l.studyNodeId);
+    if (studyIdx >= 0 &&
+        typeof presentStudyInPopup === "function") {
+      const studyLayer = snap.layers[studyIdx];
+      const node = document.getElementById(
+        studyLayer.studyNodeId);
+      if (node) {
+        if ($("view-study").classList
+            .contains("hidden")) showView("study");
+        const ok = presentStudyInPopup(node,
+          studyLayer.label, null);
+        if (ok) {
+          const slot = document.querySelector(
+            "#seedPopup .seed-popup-slot");
+          if (slot) slot.scrollTop =
+            studyLayer.slotScroll || 0;
+          /* Inner seed layer (Ebooks References)
+             reopens inside the section popup. */
+          const inner = snap.layers[studyIdx + 1];
+          if (inner) {
+            setTimeout(() => {
+              const head = findSeedHead(inner,
+                document.getElementById("seedPopup"));
+              if (head) {
+                head.click();
+                setTimeout(() => {
+                  const slot2 = document.querySelector(
+                    "#seedPopup .seed-popup-slot");
+                  if (slot2) slot2.scrollTop =
+                    inner.slotScroll || 0;
+                }, 250);
+              }
+            }, 250);
+          }
+          seedPopupReturn = null;
+          seedPopupReturnFresh = false;
+          return;
+        }
       }
     }
     const head = findSeedHead(snap.layers[0]);
@@ -20089,8 +20148,14 @@ function scrollToVerse(v, flash) {
 }
 function jumpToRef(r, opts) {
   /* r = [bookIdx, ch, v]; opts: {endV, returnLabel, returnAction} */
-  closeSeedPopup(false); /* v121: nested branch closes popup first */
+  closeAllSeedPopups(false); /* v832: every layer closes, snapshot keeps the road back */
+  /* v832: panel close must not restore the popup
+     mid-jump (Garden road) — snapshot rests for
+     the Back pill, not for this navigation. */
+  const jumpSnap = seedPopupReturn;
+  seedPopupReturn = null;
   closePanel(false);
+  seedPopupReturn = jumpSnap;
   if (opts && opts.returnLabel) {
     if (opts.originKey) {
       setOriginReturn(opts.returnLabel,
@@ -45752,6 +45817,7 @@ function openPortion(days, day) {
       { days, day });
   }
   planContext = { days, day };
+  closeAllSeedPopups(false); /* v832: portion opens in Read, popup snapshot keeps Back road */
   const inRead =
     !$("view-read").classList.contains("hidden");
   setOriginReturn("Reading Plans",
@@ -50542,7 +50608,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v831";
+const OFFLINE_CACHE = "radar-reference-completion-v832";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
