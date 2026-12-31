@@ -1,7 +1,8 @@
-/* First-run banners v847 (Joshua Dec 31 2026): initial screen prioritizes Start reading / Take a 30-second Word Walk; Install pill+whisper and Prose legend rest until coach/walk done or Start reading chosen, value before install ask. Top Prose skip-link (screen reader) and Settings install road stand. APK 1.0.81/v847. Cache v847. */
-/* Share stubs v846 (Joshua Dec 31 2026): dist/<book>/<chapter>/ stubs all 1,189 chapters, curated verse config, exact BSB OG/Twitter, noscript, ?verse redirect, generic 404. APK 1.0.80/v846. Cache v847. */
-/* Perf audit v845 (Joshua Yes, some spots laggy): coalesce async chapter re-renders, cache book validation, search scan prefilter + time-sliced index, long-chapter anchor re-land (content-visibility weighed, rested). Scripture whole in DOM, never virtualized. APK 1.0.79/v845. Cache v847. */
-/* Definition first v844 (Joshua Dec 31 2026 Yes + "Don't need wall of text"): aligned definition plain first under Not yet traced badge, one quiet line, explanation rest in alignment seed. APK 1.0.78/v844. Cache v847. */
+/* Merge v848 (Joshua Dec 31 2026): Personal Foundations 10 fill-ins fold into Guided Trails, Topics category removed; 3-Minute Quiet Read is featured starter trail inside Guided Trails, same engine, no separate entry. Content/progress preserved (radar.foundations, radar.guidedTrails unchanged). APK 1.0.82/v848. Cache v848. */
+/* First-run banners v847 (Joshua Dec 31 2026): initial screen prioritizes Start reading / Take a 30-second Word Walk; Install pill+whisper and Prose legend rest until coach/walk done or Start reading chosen, value before install ask. Top Prose skip-link (screen reader) and Settings install road stand. APK 1.0.81/v847. Cache v848. */
+/* Share stubs v846 (Joshua Dec 31 2026): dist/<book>/<chapter>/ stubs all 1,189 chapters, curated verse config, exact BSB OG/Twitter, noscript, ?verse redirect, generic 404. APK 1.0.80/v846. Cache v848. */
+/* Perf audit v845 (Joshua Yes, some spots laggy): coalesce async chapter re-renders, cache book validation, search scan prefilter + time-sliced index, long-chapter anchor re-land (content-visibility weighed, rested). Scripture whole in DOM, never virtualized. APK 1.0.79/v845. Cache v848. */
+/* Definition first v844 (Joshua Dec 31 2026 Yes + "Don't need wall of text"): aligned definition plain first under Not yet traced badge, one quiet line, explanation rest in alignment seed. APK 1.0.78/v844. Cache v848. */
 /* Aligned definition plain v843 (Joshua Dec 31 2026 screenshot Acts 17:5 formed Expand: Word stage said no meaning shown, alignment seed buried in Root, heading clipped): aligned definition stands plain in Word stage, copy names it, glance heading clear room. APK 1.0.77/v843. Cache v843. */
 /* Aligned definitions v842 (Joshua Dec 31 2026 tapped Show aligned definitions): untraced aligned words show original + STEPBible gloss + Strong definition inside existing alignment seed, labeled aligned in this verse not form-traced, phrase whole per occurrence; Kid rests, supplied/no-alignment honest. APK 1.0.76/v842. Cache v842. */
 /* First stage v841 (Joshua Dec 31 2026 screenshot, Acts 17:11 eagerness Guided, "seems untraced words do that"): untraced dock Word/First/Fruit - showOnly("first") hid glance and every door (no door keyed first), blank body. First now shows the Root door behind its First mention popup; dock tap opens that popup; Close lands on honest untraced content. Swept Guided/Expand/Reference/Kid. APK 1.0.75/v841. Cache v841. */
@@ -5246,9 +5247,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 847;
-const ANDROID_RELEASE = "1.0.81"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 847;
+const RADAR_BUILD = 848;
+const ANDROID_RELEASE = "1.0.82"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 848;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -14724,7 +14725,7 @@ let studyOpenSection = null;
 /* Study seeds: seed -> sections it holds. */
 const STUDY_SEED_OF = { trails: "trails",
   doctrine: "doctrine", topics: "topics-foundations",
-  foundations: "topics-foundations", plans: "plans" };
+  foundations: "trails", plans: "plans" };
 const STUDY_SEED_TITLES = {
   trails: "Trails — choose a trail",
   doctrine: "Doctrine — choose where to start",
@@ -14907,7 +14908,7 @@ function paintStudySeeds() {
   if (beginSummary) beginSummary.textContent =
     diveMode === "kid"
       ? "Word treasure, Guided Trails, Reading Plans \u2014 start or continue"
-      : "Quiet Read, Guided Trails, Reading Plans \u2014 start or continue";
+      : "Guided Trails (Quiet Read first), Reading Plans \u2014 start or continue";
   studyDoorSeedSeen = studyOpenSeed;
   paintStudyDoors();
   const seedsNote = $("studySeedsNote");
@@ -16947,8 +16948,18 @@ function buildStudyPopupBody(seed) {
 
   if (seed === "trails") {
     intro.textContent = kid
-      ? "A verse, a word, a question at every stop."
-      : "Verse, word, question at every stop.";
+      ? "Start with Quiet Read, then a verse, a word, a question at every stop."
+      : "Quiet Read first, then verse, word, question at every stop. Fill-in foundations walk here too.";
+    /* Merge v848: Quiet Read featured starter trail,
+       same engine, no separate entry. */
+    const featured = studyPopupGroup(body,
+      "Featured starter trail");
+    featured.appendChild(studyPopupChoice(
+      "3-Minute Quiet Read",
+      "Observe, understand, apply — read, dig one word, reflect.",
+      "Featured starter \u00b7 exact BSB \u00b7 nothing owed",
+      () => openQuietRead(studySeedHead("trails")),
+      false, { primary: true }));
     const progress = guidedTrailProgress();
     const done = GUIDED_TRAILS.filter(t =>
       progress[t.id] && progress[t.id].finished).length;
@@ -16985,6 +16996,48 @@ function buildStudyPopupBody(seed) {
           trail.name + " — stops preview"),
         !!guidedTrailOpen && guidedTrailOpen.id === trail.id,
         { preview: true }));
+    });
+    /* Merge v848: Personal Foundations 10 fill-ins
+       fold in here; progress rides radar.foundations
+       unchanged, worksheet engine untouched. */
+    const foundations = studyPopupGroup(body,
+      "Fill-in trails \u2014 Personal Foundations");
+    const fProgress = foundationsProgress();
+    let fComplete = 0, fQuestions = 0;
+    FOUNDATIONS.forEach(ws => {
+      const rec = fProgress[ws.id];
+      const d = rec ? wsDoneCount(ws, { q: rec.q || {} }) : 0;
+      fQuestions += d;
+      if (ws.questions.length && d === ws.questions.length) {
+        fComplete += 1;
+      }
+    });
+    foundations.appendChild(studyPopupChoice(
+      "All 10 fill-in foundations",
+      "Ten fill-in-the-blank Scripture studies.",
+      fComplete || fQuestions
+        ? fComplete + " of " + FOUNDATIONS.length + " done \u00b7 " +
+          fQuestions + (fQuestions === 1 ? " question" : " questions")
+        : FOUNDATIONS.length + " studies",
+      () => {
+        openStudySection("foundations");
+        focusStudyTarget($("foundationsList"));
+      },
+      studyOpenSection === "foundations" && !foundationsOpenId));
+    FOUNDATIONS.forEach(ws => {
+      const rec = fProgress[ws.id];
+      const doneCount = rec ? wsDoneCount(ws, { q: rec.q || {} }) : 0;
+      const total = ws.questions.length;
+      foundations.appendChild(studyPopupChoice(
+        ws.n + ". " + ws.title,
+        ws.point,
+        doneCount === total
+          ? "Complete \u2713 \u00b7 " + doneCount + " of " + total
+          : doneCount + " of " + total + " done",
+        btn => openNestedStudyPopup(btn,
+          buildWorksheetPreview(ws, doneCount),
+          ws.n + ". " + ws.title + " \u2014 preview"),
+        foundationsOpenId === ws.id, { preview: true }));
     });
     /* v243: reciprocal link to the Trail game. */
     const game = studyPopupGroup(body,
@@ -17064,7 +17117,7 @@ function buildStudyPopupBody(seed) {
 
   if (seed === "topics-foundations") {
     intro.textContent = TOPICS.length +
-      " subjects A–Z · editorial selection · 10 worksheets.";
+      " subjects A–Z · editorial selection.";
     const topics = studyPopupGroup(body, "Topics");
     topics.appendChild(studyPopupChoice(
       "All Topics",
@@ -17087,44 +17140,6 @@ function buildStudyPopupBody(seed) {
           buildTopicPreview(topic),
           topic.name + " — verse entries"),
         open, { preview: true }));
-    });
-    const foundations = studyPopupGroup(body, "Personal Foundations");
-    const progress = foundationsProgress();
-    let complete = 0, questions = 0;
-    FOUNDATIONS.forEach(ws => {
-      const rec = progress[ws.id];
-      const doneCount = rec ? wsDoneCount(ws, { q: rec.q || {} }) : 0;
-      questions += doneCount;
-      if (ws.questions.length && doneCount === ws.questions.length) {
-        complete += 1;
-      }
-    });
-    foundations.appendChild(studyPopupChoice(
-      "All Personal Foundations",
-      "Ten fill-in-the-blank Scripture studies.",
-      complete || questions
-        ? complete + " of " + FOUNDATIONS.length + " done · " +
-          questions + (questions === 1 ? " question" : " questions")
-        : FOUNDATIONS.length + " studies",
-      () => {
-        openStudySection("foundations");
-        focusStudyTarget($("foundationsList"));
-      },
-      studyOpenSection === "foundations" && !foundationsOpenId));
-    FOUNDATIONS.forEach(ws => {
-      const rec = progress[ws.id];
-      const doneCount = rec ? wsDoneCount(ws, { q: rec.q || {} }) : 0;
-      const total = ws.questions.length;
-      foundations.appendChild(studyPopupChoice(
-        ws.n + ". " + ws.title,
-        ws.point,
-        doneCount === total
-          ? "Complete ✓ · " + doneCount + " of " + total
-          : doneCount + " of " + total + " done",
-        btn => openNestedStudyPopup(btn,
-          buildWorksheetPreview(ws, doneCount),
-          ws.n + ". " + ws.title + " — preview"),
-        foundationsOpenId === ws.id, { preview: true }));
     });
     return body;
   }
@@ -17736,6 +17751,47 @@ function renderGuidedTrailList(box) {
     list.appendChild(btn);
   }
   card.appendChild(list);
+  /* Merge v848: featured starter + fill-in trails
+     stand on the trails list too, same engines. */
+  const featuredH = document.createElement("h3");
+  featuredH.textContent = "Featured starter trail";
+  const quietBtn = document.createElement("button");
+  quietBtn.type = "button";
+  quietBtn.className = "guided-trail-choice";
+  quietBtn.innerHTML = "<strong>3-Minute Quiet Read</strong>" +
+    "<span>Observe, understand, apply \u2014 read, dig one word, reflect.</span>" +
+    "<span class=\"guided-trail-state\">Featured starter \u00b7 exact BSB \u00b7 nothing owed</span>";
+  quietBtn.addEventListener("click", () =>
+    openQuietRead(quietBtn));
+  const fillH = document.createElement("h3");
+  fillH.textContent =
+    "Fill-in trails \u2014 Personal Foundations";
+  const fillList = document.createElement("div");
+  fillList.className = "guided-trail-list";
+  const fProg = foundationsProgress();
+  FOUNDATIONS.forEach(ws => {
+    const rec = fProg[ws.id];
+    const d = rec ? wsDoneCount(ws, { q: rec.q || {} }) : 0;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "guided-trail-choice";
+    const nm = document.createElement("strong");
+    nm.textContent = ws.n + ". " + ws.title;
+    const ds = document.createElement("span");
+    ds.textContent = ws.point;
+    const st2 = document.createElement("span");
+    st2.className = "guided-trail-state";
+    st2.textContent = d === ws.questions.length
+      ? "Complete \u2713 \u00b7 " + d + " of " + ws.questions.length
+      : d + " of " + ws.questions.length + " done";
+    b.append(nm, ds, st2);
+    b.addEventListener("click", () => {
+      openStudySection("foundations");
+      openWorksheet(ws.id);
+    });
+    fillList.appendChild(b);
+  });
+  card.append(featuredH, quietBtn, fillH, fillList);
   box.appendChild(card);
 }
 function openGuidedTrailStop(id, stopIdx) {
@@ -28850,10 +28906,9 @@ function paintStudyCardProgress() {
       ? trailsDone + " of " + GUIDED_TRAILS.length + " walked" +
         (trailsStarted ? " \u00b7 " + trailsStarted +
           " in progress" : "")
-      : GUIDED_TRAILS.length + " trails");
+      : GUIDED_TRAILS.length + " trails + 10 fill-ins");
     set("concordance", "Follow a word, first mention first");
-    set("topics-foundations", topics + " subjects A\u2013Z \u00b7 " +
-      complete + " of " + FOUNDATIONS.length + " done");
+    set("topics-foundations", topics + " subjects A\u2013Z");
     set("foundations", complete || questions
       ? complete + " of " + FOUNDATIONS.length +
         " studies complete \u00b7 " + questions +
@@ -51798,7 +51853,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v847";
+const OFFLINE_CACHE = "radar-reference-completion-v848";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -54262,8 +54317,7 @@ function setupGuideSearch() {
   if (habitsTry) habitsTry.addEventListener("click", () => {
     closeAllSeedPopups(false);
     showView("study");
-    const qBtn = document.getElementById("quietReadBtn");
-    if (qBtn) openQuietRead(qBtn);
+    openQuietRead(habitsTry);
   });
   const input = $("guideFilter");
   const clear = $("guideFilterClear");

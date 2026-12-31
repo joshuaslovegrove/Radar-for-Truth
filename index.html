@@ -106,7 +106,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
            control keeps its id and handler. -->
       <div id="settingsBuildInfo" class="settings-build-info hidden">
         <p class="note hidden" id="changeNote" role="status"></p>
-        <p class="note" id="settingsBuildNote">This copy: Web v847. Android 1.0.81 carries Web v847 — the same build, no skew. Scripture and your place are unaffected.</p>
+        <p class="note" id="settingsBuildNote">This copy: Web v848. Android 1.0.82 carries Web v848 — the same build, no skew. Scripture and your place are unaffected.</p>
       </div>
       <p class="settings-group-head">Everyday reading — text size and Level first</p> <!-- Settings v790/v796 -->
       <div id="settingsReadingBody" class="settings-reading-open settings-core" role="group" aria-label="Reading settings">
@@ -1407,19 +1407,11 @@ What happened, or what I wish for:</textarea>
         <button class="study-door-head" type="button" data-study-door-btn="begin"
           aria-expanded="false" aria-controls="studyDoor-begin">
           <strong>Begin with Scripture</strong>
-          <span class="study-door-summary">Quiet Read, Guided Trails, Reading Plans — start or continue</span>
+          <span class="study-door-summary">Guided Trails (Quiet Read first), Reading Plans — start or continue</span>
           <span class="study-door-state">Open ▸</span>
         </button>
         <div id="studyDoor-begin" class="study-door-body hidden">
-      <!-- Engagement v332: one calm Quiet Read pill
-           atop Study. Radar selection, exact BSB;
-           no streak, no guilt if skipped. -->
-      <div class="quiet-read-entry">
-        <button id="quietReadBtn" class="btn primary quiet-read-entry-btn" type="button"
-          aria-haspopup="dialog" aria-controls="seedPopup"
-          aria-label="3-Minute Quiet Read — observe, understand, apply">3-Minute Quiet Read</button>
-        <p class="note quiet-read-entry-note">Radar selection · exact BSB · read, dig one word, reflect</p>
-      </div>
+      <!-- Merge v848: Quiet Read is the featured starter inside Guided Trails, no separate entry. -->
       <!-- Next step v138: one clear card atop Study —
            Continue Reading when a plan is truly
            started, else Continue / saved return /

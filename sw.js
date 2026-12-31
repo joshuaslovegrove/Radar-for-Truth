@@ -1,10 +1,11 @@
-/* First-run banners v847: Start reading/Word Walk before Install/Prose. Cache v847. */
-/* Share stubs v846: dist chapter stubs. Cache v847. */
-/* Perf audit v845: coalesced re-renders, cached validation, search prefilter, long-chapter content-visibility. Cache v847. */
-/* Definition first v844: definition first, one quiet line. Cache v847. */
-/* Aligned definition plain v843: definition plain in Word stage. Cache v847. */
-/* Aligned definitions v842: untraced aligned definition in seed. Cache v847. */
-/* First stage v842: untraced First dock never blank. Cache v847. */
+/* Merge v848: Foundations into Guided Trails, Quiet Read featured starter. Cache v848. */
+/* First-run banners v847: Start reading/Word Walk before Install/Prose. Cache v848. */
+/* Share stubs v846: dist chapter stubs. Cache v848. */
+/* Perf audit v845: coalesced re-renders, cached validation, search prefilter, long-chapter content-visibility. Cache v848. */
+/* Definition first v844: definition first, one quiet line. Cache v848. */
+/* Aligned definition plain v843: definition plain in Word stage. Cache v848. */
+/* Aligned definitions v842: untraced aligned definition in seed. Cache v848. */
+/* First stage v842: untraced First dock never blank. Cache v848. */
 /* Read tracking v840: Guides sections + Ebooks parts read marks, progress, finished counts, clear roads. Cache v840. */
 /* Guide seeds v839: all 108 guides read by seeds, lazy per-guide data, Full offline only. Cache v839. */
 /* Root more door v833: Expand Root ends More roots in Reference; Guided Root More roots in Expand. Cache v835. */
@@ -1045,7 +1046,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v847";
+const CACHE = "radar-reference-completion-v848";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1125,7 +1126,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 847 });
+          build: 848 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });
