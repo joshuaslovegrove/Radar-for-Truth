@@ -1,9 +1,10 @@
-/* Cut v849: Screen PIN/portable zip/auto-save retired; device lock+passphrase, Export json/md, imports stand. Cache v849. */
+/* Reading view v850: grammar shapes Reference only; Clean page+Study marks merge into Reading view Standard/Study marks/Distraction-free, settings migrated. Cache v850. */
+/* Cut v849: Screen PIN/portable zip/auto-save retired; device lock+passphrase, Export json/md, imports stand. Cache v850. */
 /* Merge v848 (Joshua Dec 31 2026): Personal Foundations 10 fill-ins fold into Guided Trails, Topics category removed; 3-Minute Quiet Read is featured starter trail inside Guided Trails, same engine, no separate entry. Content/progress preserved (radar.foundations, radar.guidedTrails unchanged). APK 1.0.82/v848. Cache v848. */
-/* First-run banners v847 (Joshua Dec 31 2026): initial screen prioritizes Start reading / Take a 30-second Word Walk; Install pill+whisper and Prose legend rest until coach/walk done or Start reading chosen, value before install ask. Top Prose skip-link (screen reader) and Settings install road stand. APK 1.0.81/v847. Cache v849. */
-/* Share stubs v846 (Joshua Dec 31 2026): dist/<book>/<chapter>/ stubs all 1,189 chapters, curated verse config, exact BSB OG/Twitter, noscript, ?verse redirect, generic 404. APK 1.0.80/v846. Cache v849. */
-/* Perf audit v845 (Joshua Yes, some spots laggy): coalesce async chapter re-renders, cache book validation, search scan prefilter + time-sliced index, long-chapter anchor re-land (content-visibility weighed, rested). Scripture whole in DOM, never virtualized. APK 1.0.79/v845. Cache v849. */
-/* Definition first v844 (Joshua Dec 31 2026 Yes + "Don't need wall of text"): aligned definition plain first under Not yet traced badge, one quiet line, explanation rest in alignment seed. APK 1.0.78/v844. Cache v849. */
+/* First-run banners v847 (Joshua Dec 31 2026): initial screen prioritizes Start reading / Take a 30-second Word Walk; Install pill+whisper and Prose legend rest until coach/walk done or Start reading chosen, value before install ask. Top Prose skip-link (screen reader) and Settings install road stand. APK 1.0.81/v847. Cache v850. */
+/* Share stubs v846 (Joshua Dec 31 2026): dist/<book>/<chapter>/ stubs all 1,189 chapters, curated verse config, exact BSB OG/Twitter, noscript, ?verse redirect, generic 404. APK 1.0.80/v846. Cache v850. */
+/* Perf audit v845 (Joshua Yes, some spots laggy): coalesce async chapter re-renders, cache book validation, search scan prefilter + time-sliced index, long-chapter anchor re-land (content-visibility weighed, rested). Scripture whole in DOM, never virtualized. APK 1.0.79/v845. Cache v850. */
+/* Definition first v844 (Joshua Dec 31 2026 Yes + "Don't need wall of text"): aligned definition plain first under Not yet traced badge, one quiet line, explanation rest in alignment seed. APK 1.0.78/v844. Cache v850. */
 /* Aligned definition plain v843 (Joshua Dec 31 2026 screenshot Acts 17:5 formed Expand: Word stage said no meaning shown, alignment seed buried in Root, heading clipped): aligned definition stands plain in Word stage, copy names it, glance heading clear room. APK 1.0.77/v843. Cache v843. */
 /* Aligned definitions v842 (Joshua Dec 31 2026 tapped Show aligned definitions): untraced aligned words show original + STEPBible gloss + Strong definition inside existing alignment seed, labeled aligned in this verse not form-traced, phrase whole per occurrence; Kid rests, supplied/no-alignment honest. APK 1.0.76/v842. Cache v842. */
 /* First stage v841 (Joshua Dec 31 2026 screenshot, Acts 17:11 eagerness Guided, "seems untraced words do that"): untraced dock Word/First/Fruit - showOnly("first") hid glance and every door (no door keyed first), blank body. First now shows the Root door behind its First mention popup; dock tap opens that popup; Close lands on honest untraced content. Swept Guided/Expand/Reference/Kid. APK 1.0.75/v841. Cache v841. */
@@ -5248,9 +5249,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 849;
-const ANDROID_RELEASE = "1.0.83"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 849;
+const RADAR_BUILD = 850;
+const ANDROID_RELEASE = "1.0.84"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 850;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -11659,7 +11660,12 @@ let studyMarks = store.get("studyMarks", false) === true;
    for clean reading. Words still tap; turn it off
    in Settings More switches to bring numbers back.
    Remembered under radar.readersView. */
-let readersView = store.get("readersView", false) === true; /* v38: off on first launch; a saved choice wins */
+let readersView = store.get("readersView", false) === true;
+let readingView = ["standard","study","distraction"].includes(store.get("readingView",""))
+  ? store.get("readingView","")
+  : readersView ? "distraction" : studyMarks ? "study" : "standard"; /* v850 migrate Clean page+Study marks */
+studyMarks = readingView === "study";
+readersView = readingView === "distraction";
 /* Reader Mode v431: Plain sense only. Clean page
    plus a word panel carrying the word and its
    Plain sense alone. Remembered under
@@ -12510,7 +12516,8 @@ function applyFont() {
    so the backup export carries it like theme and text size. */
 function applyStudyMarks() {
   document.documentElement.dataset.studyMarks = studyMarks ? "on" : "off";
-  paintSwitch(els.studyMarksToggle, studyMarks);
+  document.querySelectorAll(".reading-view-btn").forEach(b=>{const on=b.dataset.readingView===readingView;b.setAttribute("aria-pressed",on?"true":"false");b.classList.toggle("primary",on);b.textContent=(on?"\u2713 ":"")+({standard:"Standard",study:"Study marks",distraction:"Distraction-free"}[b.dataset.readingView]);});
+  store.set("readingView", readingView);
   const legendText = document.getElementById("marksLegendText");
   if (legendText) legendText.innerHTML = studyMarks
     ? '<span class="deep-example">Solid underline</span> = traced. <span class="align-example">Dashed</span> = aligned in this verse. <span class="plain-example">Faint dots</span> = not yet traced.'
@@ -12520,7 +12527,8 @@ function applyStudyMarks() {
   store.set("studyMarks", studyMarks);
   if (typeof paintSettingsSeeds === "function") paintSettingsSeeds();
 }
-els.studyMarksToggle.addEventListener("click", () => { studyMarks = !studyMarks; applyStudyMarks(); });
+function setReadingView(v){readingView=v;studyMarks=v==="study";readersView=v==="distraction";applyStudyMarks();applyReadersView();}
+document.querySelectorAll(".reading-view-btn").forEach(b=>b.addEventListener("click",()=>setReadingView(b.dataset.readingView)));
 function applyReadersView() {
   /* Reader Mode v431 carries the clean page with
      it without overwriting the Reader's view
@@ -12533,9 +12541,7 @@ function applyReadersView() {
      hide Settings/tabs — its exit lives there. */
   document.documentElement.dataset.focusReading =
     readersView ? "on" : "off";
-  if (els.readersViewToggle) {
-    paintSwitch(els.readersViewToggle, readersView);
-  }
+
   /* Reader eye toggle v434: state by word, check,
      and pressed — never color or icon alone. */
   if (els.readersViewEyeBtn) {
@@ -12560,14 +12566,10 @@ function applyReadersView() {
       applyNoteDots();
   } catch (err) {}
 }
-if (els.readersViewToggle) {
-  els.readersViewToggle.addEventListener("click", () => {
-    readersView = !readersView; applyReadersView();
-  });
-}
+
 if (els.readersViewEyeBtn) {
   els.readersViewEyeBtn.addEventListener("click", () => {
-    readersView = !readersView; applyReadersView();
+    setReadingView(readersView ? "standard" : "distraction");
   });
 }
 function applyReaderMode() {
@@ -12751,6 +12753,7 @@ function levelPreviewLine(mode) {
 }
 function applyDiveMode() {
   document.documentElement.dataset.diveMode = diveMode;
+  if (window.__paintGrammar) window.__paintGrammar(); /* v850 */
   /* Mode walks v72: Settings and Help paint from the
      same state — one source of truth, never disagree. */
   [["kid", els.diveModeKid], ["light", els.diveModeLight],
@@ -16948,7 +16951,7 @@ function buildStudyPopupBody(seed) {
     intro.textContent = kid
       ? "Start with Quiet Read, then a verse, a word, a question at every stop."
       : "Quiet Read first, then verse, word, question at every stop. Fill-in foundations walk here too.";
-    /* Merge v849: Quiet Read featured starter trail,
+    /* Merge v850: Quiet Read featured starter trail,
        same engine, no separate entry. */
     const featured = studyPopupGroup(body,
       "Featured starter trail");
@@ -16995,7 +16998,7 @@ function buildStudyPopupBody(seed) {
         !!guidedTrailOpen && guidedTrailOpen.id === trail.id,
         { preview: true }));
     });
-    /* Merge v849: Personal Foundations 10 fill-ins
+    /* Merge v850: Personal Foundations 10 fill-ins
        fold in here; progress rides radar.foundations
        unchanged, worksheet engine untouched. */
     const foundations = studyPopupGroup(body,
@@ -17749,7 +17752,7 @@ function renderGuidedTrailList(box) {
     list.appendChild(btn);
   }
   card.appendChild(list);
-  /* Merge v849: featured starter + fill-in trails
+  /* Merge v850: featured starter + fill-in trails
      stand on the trails list too, same engines. */
   const featuredH = document.createElement("h3");
   featuredH.textContent = "Featured starter trail";
@@ -44958,8 +44961,8 @@ async function writeAutoSaveFile() {
     }
   }
 }
-function queueAutoSave() { /* v849 retired */ }
-(function setupAutoSave() { /* v849: clear handle/intent, no writes */ try { store.set("autoSaveEncryptWanted", false); } catch(e){} try { autoSaveIdb("delete"); } catch(e){} return;
+function queueAutoSave() { /* v850 retired */ }
+(function setupAutoSave() { /* v850: clear handle/intent, no writes */ try { store.set("autoSaveEncryptWanted", false); } catch(e){} try { autoSaveIdb("delete"); } catch(e){} return;
   const pick = document.getElementById(
     "autoSavePickBtn");
   const off = document.getElementById(
@@ -45318,7 +45321,7 @@ function paintJournalLock() {
       document.getElementById("journalLockConfirmLabel");
     const confirmInput =
       document.getElementById("journalLockConfirm");
-    const passphraseMode = true; /* v849 passphrase only */
+    const passphraseMode = true; /* v850 passphrase only */
     if (pinInput) {
       pinInput.inputMode = passphraseMode ? "text" : "numeric";
       pinInput.maxLength = passphraseMode ? 128 : 8;
@@ -51830,7 +51833,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v849";
+const OFFLINE_CACHE = "radar-reference-completion-v850";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -55767,7 +55770,7 @@ function contextMiniCards(label) {
     (root || document).querySelectorAll(
       ".morph-card:not([data-grammar])").forEach(card => {
       card.dataset.grammar = "1";
-      if (!grammar) return;
+      if (!grammar || (typeof diveMode!=="undefined" && diveMode!=="heavy")) return; /* v850 Reference only */
       const label = card.getAttribute("aria-label") || "";
       const hit = GRAMMAR.find(([re]) => re.test(label));
       if (!hit) return;
@@ -55783,7 +55786,7 @@ function contextMiniCards(label) {
   }
   function paintGrammar() {
     document.documentElement.dataset.grammar =
-      grammar ? "on" : "off";
+      grammar && (typeof diveMode==="undefined"||diveMode==="heavy") ? "on" : "off";
     const t = $("grammarToggle");
     if (t) paintSwitch(t, grammar);
     store.set("grammarShapes", grammar);
@@ -55797,7 +55800,7 @@ function contextMiniCards(label) {
     $("grammarToggle").addEventListener("click", () => {
       grammar = !grammar; paintGrammar();
     });
-  paintGrammar();
+  paintGrammar(); window.__paintGrammar = paintGrammar;
   /* Chapter scrubber, thumb zone, Read only. */
   let scrubberOn = store.get("scrubber", false) === true;
   const scrub = document.createElement("div");

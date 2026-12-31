@@ -106,7 +106,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
            control keeps its id and handler. -->
       <div id="settingsBuildInfo" class="settings-build-info hidden">
         <p class="note hidden" id="changeNote" role="status"></p>
-        <p class="note" id="settingsBuildNote">This copy: Web v849. Android 1.0.83 carries Web v849 — the same build, no skew. Scripture and your place are unaffected.</p>
+        <p class="note" id="settingsBuildNote">This copy: Web v850. Android 1.0.84 carries Web v850 — the same build, no skew. Scripture and your place are unaffected.</p>
       </div>
       <p class="settings-group-head">Everyday reading — text size and Level first</p> <!-- Settings v790/v796 -->
       <div id="settingsReadingBody" class="settings-reading-open settings-core" role="group" aria-label="Reading settings">
@@ -207,15 +207,15 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       <p class="settings-group-head">Reading page — marks and clean reading</p>
       <div class="settings-toggles settings-reading-toggles" role="group" aria-label="Reading page switches">
       <div class="settings-switch-row">
-        <span class="settings-switch-label" id="studyMarksToggleLabel">Study marks <span class="settings-effect">traced underlined, untraced dotted</span></span>
-        <button id="studyMarksToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="studyMarksToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
-      </div>
-            <div class="settings-switch-row">
-        <span class="settings-switch-label" id="readersViewToggleLabel">Clean page — page clean, no marks</span>
-        <button id="readersViewToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="readersViewToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
+        <span class="settings-switch-label" id="readingViewLabel">Reading view</span>
+        <div class="aa-row reading-view-row" role="group" aria-labelledby="readingViewLabel">
+          <button class="btn reading-view-btn" type="button" data-reading-view="standard" aria-pressed="true">Standard</button>
+          <button class="btn reading-view-btn" type="button" data-reading-view="study" aria-pressed="false">Study marks</button>
+          <button class="btn reading-view-btn" type="button" data-reading-view="distraction" aria-pressed="false">Distraction-free</button>
+        </div>
       </div>
             </div>
-      <p class="aa-note">Both show the exact BSB text — Plain sense only quiets the word panel, Clean page quiets the page.</p>
+      <p class="aa-note">All show the exact BSB text — Plain sense only quiets the word panel; Reading view quiets or marks the page.</p>
       <p class="settings-group-head">Writing &amp; feel — prompts and display</p>
       <div class="settings-toggles" role="group" aria-label="Writing and feel switches">
       <div class="settings-switch-row">
@@ -232,7 +232,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         </div>
       </div>
       <div class="settings-switch-row">
-        <span class="settings-switch-label" id="grammarToggleLabel">Grammar shapes <span class="settings-effect">verb shapes in ribbon</span></span>
+        <span class="settings-switch-label" id="grammarToggleLabel">Grammar shapes <span class="settings-effect">Reference level only</span></span>
         <button id="grammarToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="grammarToggleLabel"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
       <div class="settings-switch-row">
@@ -1401,7 +1401,7 @@ What happened, or what I wish for:</textarea>
           <span class="study-door-state">Open ▸</span>
         </button>
         <div id="studyDoor-begin" class="study-door-body hidden">
-      <!-- Merge v849: Quiet Read is the featured starter inside Guided Trails, no separate entry. -->
+      <!-- Merge v850: Quiet Read is the featured starter inside Guided Trails, no separate entry. -->
       <!-- Next step v138: one clear card atop Study —
            Continue Reading when a plan is truly
            started, else Continue / saved return /
