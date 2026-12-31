@@ -1,10 +1,11 @@
-/* Reading view v850: grammar shapes Reference only; Clean page+Study marks merge into Reading view Standard/Study marks/Distraction-free, settings migrated. Cache v850. */
-/* Cut v849: Screen PIN/portable zip/auto-save retired; device lock+passphrase, Export json/md, imports stand. Cache v850. */
+/* Scroll v851: Scroll vs Pages cut, continuous scroll only, scrubber stands, Pages setting migrates. Cache v851. */
+/* Reading view v850: grammar shapes Reference only; Clean page+Study marks merge into Reading view Standard/Study marks/Distraction-free, settings migrated. Cache v851. */
+/* Cut v849: Screen PIN/portable zip/auto-save retired; device lock+passphrase, Export json/md, imports stand. Cache v851. */
 /* Merge v848 (Joshua Dec 31 2026): Personal Foundations 10 fill-ins fold into Guided Trails, Topics category removed; 3-Minute Quiet Read is featured starter trail inside Guided Trails, same engine, no separate entry. Content/progress preserved (radar.foundations, radar.guidedTrails unchanged). APK 1.0.82/v848. Cache v848. */
-/* First-run banners v847 (Joshua Dec 31 2026): initial screen prioritizes Start reading / Take a 30-second Word Walk; Install pill+whisper and Prose legend rest until coach/walk done or Start reading chosen, value before install ask. Top Prose skip-link (screen reader) and Settings install road stand. APK 1.0.81/v847. Cache v850. */
-/* Share stubs v846 (Joshua Dec 31 2026): dist/<book>/<chapter>/ stubs all 1,189 chapters, curated verse config, exact BSB OG/Twitter, noscript, ?verse redirect, generic 404. APK 1.0.80/v846. Cache v850. */
-/* Perf audit v845 (Joshua Yes, some spots laggy): coalesce async chapter re-renders, cache book validation, search scan prefilter + time-sliced index, long-chapter anchor re-land (content-visibility weighed, rested). Scripture whole in DOM, never virtualized. APK 1.0.79/v845. Cache v850. */
-/* Definition first v844 (Joshua Dec 31 2026 Yes + "Don't need wall of text"): aligned definition plain first under Not yet traced badge, one quiet line, explanation rest in alignment seed. APK 1.0.78/v844. Cache v850. */
+/* First-run banners v847 (Joshua Dec 31 2026): initial screen prioritizes Start reading / Take a 30-second Word Walk; Install pill+whisper and Prose legend rest until coach/walk done or Start reading chosen, value before install ask. Top Prose skip-link (screen reader) and Settings install road stand. APK 1.0.81/v847. Cache v851. */
+/* Share stubs v846 (Joshua Dec 31 2026): dist/<book>/<chapter>/ stubs all 1,189 chapters, curated verse config, exact BSB OG/Twitter, noscript, ?verse redirect, generic 404. APK 1.0.80/v846. Cache v851. */
+/* Perf audit v845 (Joshua Yes, some spots laggy): coalesce async chapter re-renders, cache book validation, search scan prefilter + time-sliced index, long-chapter anchor re-land (content-visibility weighed, rested). Scripture whole in DOM, never virtualized. APK 1.0.79/v845. Cache v851. */
+/* Definition first v844 (Joshua Dec 31 2026 Yes + "Don't need wall of text"): aligned definition plain first under Not yet traced badge, one quiet line, explanation rest in alignment seed. APK 1.0.78/v844. Cache v851. */
 /* Aligned definition plain v843 (Joshua Dec 31 2026 screenshot Acts 17:5 formed Expand: Word stage said no meaning shown, alignment seed buried in Root, heading clipped): aligned definition stands plain in Word stage, copy names it, glance heading clear room. APK 1.0.77/v843. Cache v843. */
 /* Aligned definitions v842 (Joshua Dec 31 2026 tapped Show aligned definitions): untraced aligned words show original + STEPBible gloss + Strong definition inside existing alignment seed, labeled aligned in this verse not form-traced, phrase whole per occurrence; Kid rests, supplied/no-alignment honest. APK 1.0.76/v842. Cache v842. */
 /* First stage v841 (Joshua Dec 31 2026 screenshot, Acts 17:11 eagerness Guided, "seems untraced words do that"): untraced dock Word/First/Fruit - showOnly("first") hid glance and every door (no door keyed first), blank body. First now shows the Root door behind its First mention popup; dock tap opens that popup; Close lands on honest untraced content. Swept Guided/Expand/Reference/Kid. APK 1.0.75/v841. Cache v841. */
@@ -5249,9 +5250,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 850;
-const ANDROID_RELEASE = "1.0.84"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 850;
+const RADAR_BUILD = 851;
+const ANDROID_RELEASE = "1.0.85"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 851;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -11663,7 +11664,7 @@ let studyMarks = store.get("studyMarks", false) === true;
 let readersView = store.get("readersView", false) === true;
 let readingView = ["standard","study","distraction"].includes(store.get("readingView",""))
   ? store.get("readingView","")
-  : readersView ? "distraction" : studyMarks ? "study" : "standard"; /* v850 migrate Clean page+Study marks */
+  : readersView ? "distraction" : studyMarks ? "study" : "standard"; /* v851 migrate Clean page+Study marks */
 studyMarks = readingView === "study";
 readersView = readingView === "distraction";
 /* Reader Mode v431: Plain sense only. Clean page
@@ -11687,7 +11688,7 @@ if (store.get("parallelSplit", false) === true)
   store.set("parallelSplit", false);
 function readingTierAllowed(tier) { return tier === "standard"; }
 function effectiveReadingTier() { return "standard"; }
-let readingMode = store.get("readingMode", "scroll") === "pages" ? "pages" : "scroll";
+let readingMode = "scroll"; /* v851 continuous scroll only; old Pages choice migrates */ store.set("readingMode","scroll");
 /* Dive modes v68: Kid / Light / Heavy depth gating.
    Default Light — new readers and existing readers
    alike keep the current sheet until they choose. */
@@ -12753,7 +12754,7 @@ function levelPreviewLine(mode) {
 }
 function applyDiveMode() {
   document.documentElement.dataset.diveMode = diveMode;
-  if (window.__paintGrammar) window.__paintGrammar(); /* v850 */
+  if (window.__paintGrammar) window.__paintGrammar(); /* v851 */
   /* Mode walks v72: Settings and Help paint from the
      same state — one source of truth, never disagree. */
   [["kid", els.diveModeKid], ["light", els.diveModeLight],
@@ -13650,29 +13651,7 @@ window.addEventListener("resize", () => {
     }
   }, 220);
 });
-function setReadingMode(next) {
-  if (next === readingMode) return;
-  if (next === "pages") {
-    const verses = [...els.verses.querySelectorAll(".verse")];
-    const visible = verses.find(el => {
-      const r = el.getBoundingClientRect();
-      return r.height && r.bottom > 120;
-    });
-    if (visible) anchorVerse = Number(visible.dataset.verse || visible.id.replace("verse-", ""));
-    readingMode = "pages";
-    pendingPageAnchor = anchorVerse;
-    applyReadingMode();
-    renderChapter();
-    if (els.chapterHeading.scrollIntoView) {
-      els.chapterHeading.scrollIntoView({ block: "start", behavior: "auto" });
-    }
-  } else {
-    readingMode = "scroll";
-    applyReadingMode();
-    renderChapter();
-    scrollToVerse(anchorVerse, false);
-  }
-}
+function setReadingMode(next) { readingMode="scroll"; applyReadingMode(); }
 if (els.readingScroll) els.readingScroll.addEventListener("click", () => setReadingMode("scroll"));
 if (els.readingPages) els.readingPages.addEventListener("click", () => setReadingMode("pages"));
 if (els.themeToggle) els.themeToggle.addEventListener("click", () => {
@@ -16951,7 +16930,7 @@ function buildStudyPopupBody(seed) {
     intro.textContent = kid
       ? "Start with Quiet Read, then a verse, a word, a question at every stop."
       : "Quiet Read first, then verse, word, question at every stop. Fill-in foundations walk here too.";
-    /* Merge v850: Quiet Read featured starter trail,
+    /* Merge v851: Quiet Read featured starter trail,
        same engine, no separate entry. */
     const featured = studyPopupGroup(body,
       "Featured starter trail");
@@ -16998,7 +16977,7 @@ function buildStudyPopupBody(seed) {
         !!guidedTrailOpen && guidedTrailOpen.id === trail.id,
         { preview: true }));
     });
-    /* Merge v850: Personal Foundations 10 fill-ins
+    /* Merge v851: Personal Foundations 10 fill-ins
        fold in here; progress rides radar.foundations
        unchanged, worksheet engine untouched. */
     const foundations = studyPopupGroup(body,
@@ -17752,7 +17731,7 @@ function renderGuidedTrailList(box) {
     list.appendChild(btn);
   }
   card.appendChild(list);
-  /* Merge v850: featured starter + fill-in trails
+  /* Merge v851: featured starter + fill-in trails
      stand on the trails list too, same engines. */
   const featuredH = document.createElement("h3");
   featuredH.textContent = "Featured starter trail";
@@ -44961,8 +44940,8 @@ async function writeAutoSaveFile() {
     }
   }
 }
-function queueAutoSave() { /* v850 retired */ }
-(function setupAutoSave() { /* v850: clear handle/intent, no writes */ try { store.set("autoSaveEncryptWanted", false); } catch(e){} try { autoSaveIdb("delete"); } catch(e){} return;
+function queueAutoSave() { /* v851 retired */ }
+(function setupAutoSave() { /* v851: clear handle/intent, no writes */ try { store.set("autoSaveEncryptWanted", false); } catch(e){} try { autoSaveIdb("delete"); } catch(e){} return;
   const pick = document.getElementById(
     "autoSavePickBtn");
   const off = document.getElementById(
@@ -45321,7 +45300,7 @@ function paintJournalLock() {
       document.getElementById("journalLockConfirmLabel");
     const confirmInput =
       document.getElementById("journalLockConfirm");
-    const passphraseMode = true; /* v850 passphrase only */
+    const passphraseMode = true; /* v851 passphrase only */
     if (pinInput) {
       pinInput.inputMode = passphraseMode ? "text" : "numeric";
       pinInput.maxLength = passphraseMode ? 128 : 8;
@@ -51833,7 +51812,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v850";
+const OFFLINE_CACHE = "radar-reference-completion-v851";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -55770,7 +55749,7 @@ function contextMiniCards(label) {
     (root || document).querySelectorAll(
       ".morph-card:not([data-grammar])").forEach(card => {
       card.dataset.grammar = "1";
-      if (!grammar || (typeof diveMode!=="undefined" && diveMode!=="heavy")) return; /* v850 Reference only */
+      if (!grammar || (typeof diveMode!=="undefined" && diveMode!=="heavy")) return; /* v851 Reference only */
       const label = card.getAttribute("aria-label") || "";
       const hit = GRAMMAR.find(([re]) => re.test(label));
       if (!hit) return;

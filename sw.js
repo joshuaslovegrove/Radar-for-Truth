@@ -1,11 +1,11 @@
-/* Reading view v850. Cache v850. */
-/* First-run banners v847: Start reading/Word Walk before Install/Prose. Cache v850. */
-/* Share stubs v846: dist chapter stubs. Cache v850. */
-/* Perf audit v845: coalesced re-renders, cached validation, search prefilter, long-chapter content-visibility. Cache v850. */
-/* Definition first v844: definition first, one quiet line. Cache v850. */
-/* Aligned definition plain v843: definition plain in Word stage. Cache v850. */
-/* Aligned definitions v842: untraced aligned definition in seed. Cache v850. */
-/* First stage v842: untraced First dock never blank. Cache v850. */
+/* Scroll v851. Cache v851. */
+/* First-run banners v847: Start reading/Word Walk before Install/Prose. Cache v851. */
+/* Share stubs v846: dist chapter stubs. Cache v851. */
+/* Perf audit v845: coalesced re-renders, cached validation, search prefilter, long-chapter content-visibility. Cache v851. */
+/* Definition first v844: definition first, one quiet line. Cache v851. */
+/* Aligned definition plain v843: definition plain in Word stage. Cache v851. */
+/* Aligned definitions v842: untraced aligned definition in seed. Cache v851. */
+/* First stage v842: untraced First dock never blank. Cache v851. */
 /* Read tracking v840: Guides sections + Ebooks parts read marks, progress, finished counts, clear roads. Cache v840. */
 /* Guide seeds v839: all 108 guides read by seeds, lazy per-guide data, Full offline only. Cache v839. */
 /* Root more door v833: Expand Root ends More roots in Reference; Guided Root More roots in Expand. Cache v835. */
@@ -1046,7 +1046,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v850";
+const CACHE = "radar-reference-completion-v851";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1126,7 +1126,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 850 });
+          build: 851 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });
