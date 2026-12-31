@@ -1,13 +1,14 @@
-/* Bloat v853 (Joshua Dec 31 2026 Fix what's real): txt/guided wizard/dual export/intermediate packs cut; Test merged into import preview; Guide Levels quiet fold, display fold; Collections+Garden one fold, legacy collections/garden data + backup import untouched; Plain sense/Classroom rest, not cut. APK 1.0.86/v853. Cache v853. */
-/* First reader v852 (Joshua Dec 31 2026): step 3 names Fruit; Done coach carries Share + Install decision doors after value; search placeholder names a verse example. APK 1.0.86/v852. Cache v853. */
-/* Scroll v851: Scroll vs Pages cut, continuous scroll only, scrubber stands, Pages setting migrates. Cache v853. */
-/* Reading view v850: grammar shapes Reference only; Clean page+Study marks merge into Reading view Standard/Study marks/Distraction-free, settings migrated. Cache v853. */
-/* Cut v849: Screen PIN/portable zip/auto-save retired; device lock+passphrase, Export json/md, imports stand. Cache v853. */
+/* Bloat29+34 v854 (Joshua Dec 31 2026 Fix what's real, two witnesses): schematic map, share capsule level/word, Thread canvas door, Save-path recorder, lemma root chip, Right-now chips (aliases in Topics search), Go-deeper footer, Guide More/Topics one fold, Read-with toggle (prompts fold), print one pill, Reader merge into Reading view Plain sense only, subset plans behind More plans, graph+filters rest (edge list whole), word-fade dead code cut, orphan Foundations copy, Prose strip button cut (skip link stands), duplicate Check newer in Sources cut, troubleshooting+diagnostic one fold, reminder toggle into Backup info, Quick Export duplicate cut, scrubber into Reading page, Classroom fold, display variants beside Reading view. Spotlight/Auditor/Word Walks verified already rested/inside Sources/Guide More. Guides shelf stands separate from Ebooks (Joshua shelf). APK 1.0.87/v854. Cache v854. */
+/* Bloat v853 (Joshua Dec 31 2026 Fix what's real): txt/guided wizard/dual export/intermediate packs cut; Test merged into import preview; Guide Levels quiet fold, display fold; Collections+Garden one fold, legacy collections/garden data + backup import untouched; Plain sense/Classroom rest, not cut. APK 1.0.86/v853. Cache v854. */
+/* First reader v852 (Joshua Dec 31 2026): step 3 names Fruit; Done coach carries Share + Install decision doors after value; search placeholder names a verse example. APK 1.0.86/v852. Cache v854. */
+/* Scroll v851: Scroll vs Pages cut, continuous scroll only, scrubber stands, Pages setting migrates. Cache v854. */
+/* Reading view v850: grammar shapes Reference only; Clean page+Study marks merge into Reading view Standard/Study marks/Distraction-free, settings migrated. Cache v854. */
+/* Cut v849: Screen PIN/portable zip/auto-save retired; device lock+passphrase, Export json/md, imports stand. Cache v854. */
 /* Merge v848 (Joshua Dec 31 2026): Personal Foundations 10 fill-ins fold into Guided Trails, Topics category removed; 3-Minute Quiet Read is featured starter trail inside Guided Trails, same engine, no separate entry. Content/progress preserved (radar.foundations, radar.guidedTrails unchanged). APK 1.0.82/v848. Cache v848. */
-/* First-run banners v847 (Joshua Dec 31 2026): initial screen prioritizes Start reading / Take a 30-second Word Walk; Install pill+whisper and Prose legend rest until coach/walk done or Start reading chosen, value before install ask. Top Prose skip-link (screen reader) and Settings install road stand. APK 1.0.81/v847. Cache v853. */
-/* Share stubs v846 (Joshua Dec 31 2026): dist/<book>/<chapter>/ stubs all 1,189 chapters, curated verse config, exact BSB OG/Twitter, noscript, ?verse redirect, generic 404. APK 1.0.80/v846. Cache v853. */
-/* Perf audit v845 (Joshua Yes, some spots laggy): coalesce async chapter re-renders, cache book validation, search scan prefilter + time-sliced index, long-chapter anchor re-land (content-visibility weighed, rested). Scripture whole in DOM, never virtualized. APK 1.0.79/v845. Cache v853. */
-/* Definition first v844 (Joshua Dec 31 2026 Yes + "Don't need wall of text"): aligned definition plain first under Not yet traced badge, one quiet line, explanation rest in alignment seed. APK 1.0.78/v844. Cache v853. */
+/* First-run banners v847 (Joshua Dec 31 2026): initial screen prioritizes Start reading / Take a 30-second Word Walk; Install pill+whisper and Prose legend rest until coach/walk done or Start reading chosen, value before install ask. Top Prose skip-link (screen reader) and Settings install road stand. APK 1.0.81/v847. Cache v854. */
+/* Share stubs v846 (Joshua Dec 31 2026): dist/<book>/<chapter>/ stubs all 1,189 chapters, curated verse config, exact BSB OG/Twitter, noscript, ?verse redirect, generic 404. APK 1.0.80/v846. Cache v854. */
+/* Perf audit v845 (Joshua Yes, some spots laggy): coalesce async chapter re-renders, cache book validation, search scan prefilter + time-sliced index, long-chapter anchor re-land (content-visibility weighed, rested). Scripture whole in DOM, never virtualized. APK 1.0.79/v845. Cache v854. */
+/* Definition first v844 (Joshua Dec 31 2026 Yes + "Don't need wall of text"): aligned definition plain first under Not yet traced badge, one quiet line, explanation rest in alignment seed. APK 1.0.78/v844. Cache v854. */
 /* Aligned definition plain v843 (Joshua Dec 31 2026 screenshot Acts 17:5 formed Expand: Word stage said no meaning shown, alignment seed buried in Root, heading clipped): aligned definition stands plain in Word stage, copy names it, glance heading clear room. APK 1.0.77/v843. Cache v843. */
 /* Aligned definitions v842 (Joshua Dec 31 2026 tapped Show aligned definitions): untraced aligned words show original + STEPBible gloss + Strong definition inside existing alignment seed, labeled aligned in this verse not form-traced, phrase whole per occurrence; Kid rests, supplied/no-alignment honest. APK 1.0.76/v842. Cache v842. */
 /* First stage v841 (Joshua Dec 31 2026 screenshot, Acts 17:11 eagerness Guided, "seems untraced words do that"): untraced dock Word/First/Fruit - showOnly("first") hid glance and every door (no door keyed first), blank body. First now shows the Root door behind its First mention popup; dock tap opens that popup; Close lands on honest untraced content. Swept Guided/Expand/Reference/Kid. APK 1.0.75/v841. Cache v841. */
@@ -5252,9 +5253,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 853;
+const RADAR_BUILD = 854;
 const ANDROID_RELEASE = "1.0.86"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 853;
+const ANDROID_WEB_BUILD = 854;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -11664,16 +11665,17 @@ let studyMarks = store.get("studyMarks", false) === true;
    in Settings More switches to bring numbers back.
    Remembered under radar.readersView. */
 let readersView = store.get("readersView", false) === true;
-let readingView = ["standard","study","distraction"].includes(store.get("readingView",""))
+let readingView = ["standard","study","distraction","plain"].includes(store.get("readingView",""))
   ? store.get("readingView","")
-  : readersView ? "distraction" : studyMarks ? "study" : "standard"; /* v851 migrate Clean page+Study marks */
+  : store.get("readerMode", false) === true ? "plain"
+  : readersView ? "distraction" : studyMarks ? "study" : "standard"; /* v854 Reader merge: Plain sense only is a Reading view */
 studyMarks = readingView === "study";
 readersView = readingView === "distraction";
 /* Reader Mode v431: Plain sense only. Clean page
    plus a word panel carrying the word and its
    Plain sense alone. Remembered under
    radar.readerMode; depth mode untouched. */
-let readerMode = store.get("readerMode", false) === true;
+let readerMode = readingView === "plain"; /* v854 merged */
 /* Prose reading v469 (Meta second-order, Joshua Dec 27 2026 9:19 PM): screen-reader traversal — words render as plain prose, not thirty button stops a verse. Word mode returns by switching off. */
 let proseMode = store.get("proseMode", false) === true;
 function readerModeOn() { return readerMode && !walk; }
@@ -12552,7 +12554,7 @@ function applyFont() {
    so the backup export carries it like theme and text size. */
 function applyStudyMarks() {
   document.documentElement.dataset.studyMarks = studyMarks ? "on" : "off";
-  document.querySelectorAll(".reading-view-btn").forEach(b=>{const on=b.dataset.readingView===readingView;b.setAttribute("aria-pressed",on?"true":"false");b.classList.toggle("primary",on);b.textContent=(on?"\u2713 ":"")+({standard:"Standard",study:"Study marks",distraction:"Distraction-free"}[b.dataset.readingView]);});
+  document.querySelectorAll(".reading-view-btn").forEach(b=>{const on=b.dataset.readingView===readingView;b.setAttribute("aria-pressed",on?"true":"false");b.classList.toggle("primary",on);b.textContent=(on?"\u2713 ":"")+({standard:"Standard",study:"Study marks",distraction:"Distraction-free",plain:"Plain sense only"}[b.dataset.readingView]);});
   store.set("readingView", readingView);
   const legendText = document.getElementById("marksLegendText");
   if (legendText) legendText.innerHTML = studyMarks
@@ -12563,7 +12565,7 @@ function applyStudyMarks() {
   store.set("studyMarks", studyMarks);
   if (typeof paintSettingsSeeds === "function") paintSettingsSeeds();
 }
-function setReadingView(v){readingView=v;studyMarks=v==="study";readersView=v==="distraction";applyStudyMarks();applyReadersView();}
+function setReadingView(v){readingView=v;studyMarks=v==="study";readersView=v==="distraction";const wasPlain=readerMode;readerMode=v==="plain";store.set("readerMode",readerMode);document.documentElement.dataset.readerMode=readerMode?"on":"off";applyStudyMarks();applyReadersView();if(wasPlain!==readerMode){if(typeof paintPanelModeSwitch==="function")paintPanelModeSwitch();if(studyStack.length&&els.panel&&!els.panel.classList.contains("hidden"))renderPanel();}}
 document.querySelectorAll(".reading-view-btn").forEach(b=>b.addEventListener("click",()=>setReadingView(b.dataset.readingView)));
 function applyReadersView() {
   /* Reader Mode v431 carries the clean page with
@@ -12581,7 +12583,7 @@ function applyReadersView() {
   /* Reader eye toggle v434: state by word, check,
      and pressed — never color or icon alone. */
   if (els.readersViewEyeBtn) {
-    els.readersViewEyeBtn.textContent = readersView
+    els.readersViewEyeBtn.textContent = (readersView || readerMode)
       ? "\u{1F441} Clean page \u2713" : "\u{1F441} Clean page";
     els.readersViewEyeBtn.setAttribute("aria-pressed",
       readersView ? "true" : "false");
@@ -12605,7 +12607,7 @@ function applyReadersView() {
 
 if (els.readersViewEyeBtn) {
   els.readersViewEyeBtn.addEventListener("click", () => {
-    setReadingView(readersView ? "standard" : "distraction");
+    setReadingView((readersView || readerMode) ? "standard" : "distraction");
   });
 }
 function applyReaderMode() {
@@ -12624,7 +12626,7 @@ function applyReaderMode() {
 }
 if (els.readerModeToggle) {
   els.readerModeToggle.addEventListener("click", () => {
-    readerMode = !readerMode; applyReaderMode();
+    setReadingView(readerMode ? "standard" : "plain");
   });
 }
 function applyProseMode() {
@@ -13147,7 +13149,7 @@ function applyEasyReading() {
   /* Easy print v97: the Print chapter button stands
      only while Easy reading is on. */
   if (els.printChapterBtn) {
-    els.printChapterBtn.classList.toggle("hidden", !easyReading);
+    els.printChapterBtn.classList.remove("hidden");
   }
   store.set("easyReading", easyReading);
 }
@@ -13238,8 +13240,29 @@ window.addEventListener("beforeprint",
   paintPrintFooter);
 if (els.printChapterBtn) {
   els.printChapterBtn.addEventListener("click", () => {
-    paintPrintFooter();
-    window.print();
+    /* Bloat v854: one Print pill — chapter,
+       study sheet, and Kid family handout
+       behind it. Blank verses named in sheet. */
+    const body = document.createElement("div");
+    body.className = "print-choices";
+    const mkPrint = (label, fn) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn aa-full print-choice";
+      b.textContent = label;
+      b.addEventListener("click", () => {
+        closeSeedPopup(false);
+        setTimeout(fn, 60);
+      });
+      body.appendChild(b);
+    };
+    mkPrint("Print chapter", () => {
+      paintPrintFooter(); window.print();
+    });
+    mkPrint(diveMode === "kid"
+      ? "Print family handout" : "Print study sheet",
+      () => printStudySheet());
+    openSeedPopup(els.printChapterBtn, body, "Print");
   });
 }
 function pageBudgetChars() {
@@ -24893,11 +24916,8 @@ function openVersePill(v, numEl) {
     closeVersePill();
     startRangeSelection(b, c, v);
   });
-  mkMore("Print study sheet",
-    "Print a study sheet for this chapter", () => {
-    closeVersePill();
-    printStudySheet();
-  });
+  /* Bloat v854: print roads merge into the one
+     Print pill in the chapter nav. */
   mkMore("Practice remembering",
     "Practice remembering " + ref +
     " — hide words and tap blanks to peek", btn => {
@@ -25502,32 +25522,19 @@ function paintReadTogether() {
       "hidden", !readTogetherOn));
 }
 function buildReadTogether() {
+  /* Bloat v854: Read-with toggle rests — Easy
+     reading enlarges; prompts stand in one fold
+     at the card foot. Prompts are Radar words. */
   const wrap = document.createElement("div");
   wrap.className = "read-together";
-  const toggle = document.createElement("button");
-  toggle.type = "button";
-  toggle.className = "btn read-together-toggle";
-  toggle.setAttribute("aria-pressed",
-    readTogetherOn ? "true" : "false");
-  toggle.setAttribute("aria-label",
-    "Read with someone \u2014 larger text and " +
-    "two discussion prompts");
-  toggle.textContent = readTogetherOn
-    ? "\u2713 Read with someone \u2014 on"
-    : "Read with someone";
-  toggle.classList.toggle("selected", readTogetherOn);
-  toggle.addEventListener("click", () => {
-    readTogetherOn = !readTogetherOn;
-    paintReadTogether();
-  });
-  wrap.appendChild(toggle);
-  const prompts = document.createElement("div");
-  prompts.className = "read-together-prompts" +
-    (readTogetherOn ? "" : " hidden");
+  const prompts = document.createElement("details");
+  prompts.className = "read-together-prompts honesty-fold";
+  const sum = document.createElement("summary");
+  sum.textContent = "Read with someone — discussion prompts";
+  prompts.appendChild(sum);
   const tag = document.createElement("p");
   tag.className = "note read-together-tag";
-  tag.textContent =
-    "Radar discussion prompt";
+  tag.textContent = "Radar discussion prompt";
   prompts.appendChild(tag);
   ["What stands out to each of you in these exact words?",
    "Where does this meet real life this week?"]
@@ -36944,141 +36951,7 @@ function appendSurroundingToggle(host, ref, endV) {
   host.appendChild(wrap);
   return wrap;
 }
-/* Right now v334: life-moment chips atop
-   Topics. Each opens one focused card —
-   Radar selection, exact BSB anchors drawn
-   from the topic's own verses where a topic
-   stands (Tempted and Grateful carry their
-   own named anchors, no topic invented),
-   one traced word to dig, Write in Journal. */
-const LIFE_MOMENTS = [
-  { label: "Anxious", topic: "anxiety", picks: [0, 3, 8] },
-  { label: "Grieving", topic: "grief", picks: [1, 3, 6] },
-  { label: "Need Wisdom", topic: "wisdom", picks: [1, 2, 9] },
-  { label: "Forgiving", topic: "forgiveness", picks: [3, 4, 8] },
-  { label: "Tempted", refs: [
-      { book: "1 Corinthians", ch: 10, v: 13,
-        why: "Temptation named, and a way through promised." },
-      { book: "Hebrews", ch: 4, v: 15,
-        why: "A high priest who was tempted in every way." },
-      { book: "James", ch: 1, v: 12,
-        why: "Enduring trial, and the crown of life." }],
-    dig: { word: "peirasmos", orig: "\u03c0\u03b5\u03b9\u03c1\u03b1\u03c3\u03bc\u03cc\u03c2",
-      strongs: "G3986", note: "temptation, trial" } },
-  { label: "Grateful", refs: [
-      { book: "Psalm", ch: 100, v: 4,
-        why: "Enter His gates with thanksgiving." },
-      { book: "1 Thessalonians", ch: 5, v: 18,
-        why: "Give thanks in all circumstances." },
-      { book: "Colossians", ch: 3, v: 17,
-        why: "Whatever you do, giving thanks through Him." }],
-    dig: { word: "eucharisteo", orig: "\u03b5\u1f50\u03c7\u03b1\u03c1\u03b9\u03c3\u03c4\u03ad\u03c9",
-      strongs: "G2168", note: "to give thanks" } },
-  { label: "Tired", topic: "rest", picks: [3, 9, 10] }
-];
-function renderLifeMoments(container) {
-  const wrap = document.createElement("div");
-  wrap.className = "life-moments";
-  const head = document.createElement("p");
-  head.className = "life-moments-head";
-  head.textContent = "Right now";
-  const row = document.createElement("div");
-  row.className = "life-moments-row";
-  row.setAttribute("role", "group");
-  row.setAttribute("aria-label",
-    "Right now \u2014 choose a life moment");
-  const cardHost = document.createElement("div");
-  cardHost.className = "life-moment-card-host";
-  let openLabel = "";
-  LIFE_MOMENTS.forEach(moment => {
-    const chip = document.createElement("button");
-    chip.type = "button";
-    chip.className = "pill life-moment-chip";
-    chip.textContent = moment.label;
-    chip.setAttribute("aria-pressed", "false");
-    chip.setAttribute("aria-label",
-      "Right now: " + moment.label +
-      " \u2014 verses for this moment");
-    chip.addEventListener("click", () => {
-      const opening = openLabel !== moment.label;
-      openLabel = opening ? moment.label : "";
-      row.querySelectorAll(".life-moment-chip").forEach(c => {
-        const on = opening && c === chip;
-        c.classList.toggle("selected", on);
-        c.setAttribute("aria-pressed", on ? "true" : "false");
-        c.textContent = (on ? "\u2713 " : "") +
-          c.dataset.label;
-      });
-      cardHost.innerHTML = "";
-      if (!opening) return;
-      const topic = moment.topic
-        ? TOPICS.find(t => t.id === moment.topic) : null;
-      const refs = topic
-        ? moment.picks.map(i => topic.verses[i]).filter(Boolean)
-        : moment.refs;
-      const dig = topic ? topic.hinge : moment.dig;
-      const card = document.createElement("div");
-      card.className = "life-moment-card";
-      const title = document.createElement("h3");
-      title.className = "life-moment-title";
-      title.textContent = "Right now \u00b7 " + moment.label;
-      const tag = document.createElement("p");
-      tag.className = "life-moment-tag";
-      tag.textContent = "Radar selection \u00b7 exact BSB.";
-      card.append(title, tag);
-      const pseudoTopic = topic ||
-        { name: "Right now \u2014 " + moment.label };
-      refs.forEach(ref =>
-        card.appendChild(topicVerseCard(pseudoTopic, ref)));
-      if (dig) {
-        const digHead = document.createElement("p");
-        digHead.className = "life-moment-dig";
-        const strong = document.createElement("strong");
-        strong.textContent = "One word to dig: ";
-        digHead.append(strong, document.createTextNode(
-          dig.word + " (" + dig.orig + ") \u2014 " + dig.note + "."));
-        card.appendChild(digHead);
-        card.appendChild(strongsChips([dig.strongs],
-          { label: dig.word, orig: dig.orig },
-          "Topics \u2014 Right now",
-          () => showView("topics")));
-      }
-      const writeBtn = document.createElement("button");
-      writeBtn.type = "button";
-      writeBtn.className = "btn primary life-moment-write";
-      writeBtn.textContent = "Write in Journal \u2192";
-      writeBtn.setAttribute("aria-label",
-        "Write a journal note for this moment: " + moment.label);
-      writeBtn.addEventListener("click", () => {
-        const back = withScrollRestore(
-          () => showView("topics"));
-        showView("journal");
-        setJournalMode("note");
-        const first = refs[0];
-        const chipText = first
-          ? "@" + doctrineRefLabel(first).replace("\u2013", "-") + " "
-          : "";
-        const cur = els.journalText.value || "";
-        if (chipText && !cur.includes(chipText.trim())) {
-          els.journalText.value = chipText + cur;
-          els.journalText.dispatchEvent(
-            new Event("input", { bubbles: true }));
-        }
-        try { els.journalText.focus({ preventScroll: true }); }
-        catch (e) { els.journalText.focus(); }
-        setOriginReturn("Topics", back, "topics");
-      });
-      card.appendChild(writeBtn);
-      cardHost.appendChild(card);
-      card.scrollIntoView({ block: "nearest", behavior: "auto" });
-    });
-    chip.dataset.label = moment.label;
-    row.appendChild(chip);
-  });
-  wrap.append(head, row, cardHost);
-  container.appendChild(wrap);
-}
-
+/* Bloat v854: Right-now chips cut; aliases stand in Topics search. */
 /* Kid digging v100: an untraced Kid word gets the
    first-mention road where the word index honestly
    holds one — star line and See that verse, the
@@ -39806,11 +39679,10 @@ function appendBranchConnections(slot, e) {
   if (row.children.length) slot.appendChild(row);
   /* Shared connection system v518: the word's
      whole map stands in Branch, inline. */
-  slot.appendChild(connToggle(
-    "Thread through Scripture",
-    () => renderThreadCanvas(e),
-    { branchPopup: true }));
-  slot.appendChild(connToggle("Connections map",
+  /* Bloat v854: Thread canvas door rests —
+     Branch thread/echoes and lemma verse list
+     walk the same road. */
+  slot.appendChild(connToggle("Connections",
     () => renderConnectionMap(
       connNode("word",
         parseStrongsNumbers(e.strongs).join(",") ||
@@ -39859,24 +39731,9 @@ function paintCrumb() {
     const bar = els.returnBar;
     if (bar) bar.insertBefore(pill, els.returnDismiss);
   }
-  let saveBtn = document.getElementById(
-    "crumbSavePath");
-  if (!saveBtn) {
-    saveBtn = document.createElement("button");
-    saveBtn.type = "button";
-    saveBtn.id = "crumbSavePath";
-    saveBtn.className = "btn crumb-save-path";
-    saveBtn.textContent = "\u270e Save path";
-    saveBtn.setAttribute("aria-label",
-      "Save this study path as a Journal note");
-    saveBtn.addEventListener("click", () =>
-      saveStudyPath(saveBtn));
-    const bar2 = els.returnBar;
-    if (bar2) bar2.insertBefore(saveBtn,
-      els.returnDismiss);
-  }
-  saveBtn.disabled = false;
-  saveBtn.textContent = "\u270e Save path";
+  /* Bloat v854: Save-path recorder rests —
+     breadcrumb steps back, Journal context
+     tag carries where a note was written. */
   const labels = crumbStack.map(c => c.label).join(" \u2192 ");
   pill.textContent = labels;
   pill.setAttribute("aria-label",
@@ -39890,38 +39747,6 @@ function paintCrumb() {
 function crumbClear() {
   crumbStack = [];
   paintCrumb();
-}
-/* Study trail recorder v535: the breadcrumb
-   train is the session path (verse, root,
-   dictionary, journal). One tap saves the
-   whole chain as a Journal note, tagged
-   #StudyTrail. Locked journal refuses in
-   plain words; nothing is saved silently. */
-function saveStudyPath(btn) {
-  if (crumbStack.length < 2) return;
-  if (journalLockedNow()) {
-    if (btn) btn.textContent = "Journal locked";
-    return;
-  }
-  const entries = journalEntries();
-  const chain = crumbStack.map(c => c.label)
-    .join(" \u2192 ");
-  const entry = { id: uniqueEntryId(entries),
-    date: todayLabel(),
-    ref: refText([bookIdx, chapter, anchorVerse]),
-    text: "Study trail: " + chain,
-    tags: ["#StudyTrail"] };
-  entries.push(entry);
-  if (!saveJournal(entries)) {
-    if (btn) btn.textContent = "Save failed";
-    return;
-  }
-  if (btn) {
-    btn.textContent = "\u2713 Path saved";
-    btn.disabled = true;
-  }
-  if (typeof renderJournal === "function")
-    renderJournal();
 }
 /* Auto-tag v515: context tag from where the
    note was written. Additive entry.tags,
@@ -40818,139 +40643,7 @@ function connectionsForPlanPortion(days, day) {
       setJournalMode("note"); }));
   return connDedupe(edges, 12);
 }
-/* Thread canvas v535: one root traced era
-   by era from the lemma index itself —
-   first mention, Law & History, Poetry &
-   Wisdom, Prophets, Gospels, Acts & Letters.
-   Every stage node peeks its first exact BSB
-   verse inline; an empty stage says so (a
-   Hebrew root has no Greek-tagged verses —
-   no echo is guessed across languages).
-   Certainty on every node: original-language
-   match, STEPBible word matching. */
-const THREAD_STAGES = [
-  ["Law & History", 0, 16],
-  ["Poetry & Wisdom", 17, 21],
-  ["Prophets", 22, 38],
-  ["Gospels", 39, 42],
-  ["Acts & Letters", 43, 65]];
-function renderThreadCanvas(e) {
-  const wrap = document.createElement("div");
-  wrap.className = "thread-canvas";
-  const nums = parseStrongsNumbers(e.strongs);
-  const head = document.createElement("p");
-  head.className = "connection-map-head";
-  head.textContent = "Thread — " + e.label +
-    (nums.length ? " (" + nums.join(", ") + ")" : "");
-  const note = document.createElement("p");
-  note.className = "note thread-canvas-note";
-  note.textContent = "\u25cf Original-language " +
-    "match — verses tagged this root in " +
-    "STEPBible word matching, era by era. " +
-    "Tap a stage to peek its first verse.";
-  wrap.append(head, note);
-  const host = document.createElement("div");
-  host.className = "thread-stages";
-  host.textContent = "Tracing the thread\u2026";
-  wrap.appendChild(host);
-  const num = nums[0];
-  if (!num) {
-    host.textContent = "No Strong's number " +
-      "stands for this word — no thread guessed.";
-    return wrap;
-  }
-  ensureLemma(num).then(entry => {
-    host.innerHTML = "";
-    if (!entry || !entry.v) {
-      host.textContent = "No verses are tagged " +
-        num + " — nothing is guessed.";
-      return;
-    }
-    const refs = [...new Set(entry.v.split(" ")
-      .map(part => part.split(":")[0]))]
-      .map(r => r.split(".").map(Number));
-    const stageRow = (name, stageRefs, first) => {
-      const row = document.createElement("div");
-      row.className = "thread-stage";
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "btn thread-stage-btn" +
-        (stageRefs.length ? "" : " thread-stage-empty");
-      btn.setAttribute("aria-expanded", "false");
-      btn.textContent = (first ? "\u2605 " : "") +
-        name + " \u00b7 " + stageRefs.length +
-        (stageRefs.length === 1 ? " verse" : " verses") +
-        (stageRefs.length
-          ? " \u00b7 first " + refText(stageRefs[0])
-          : "");
-      btn.setAttribute("aria-label", name + ": " +
-        stageRefs.length + " verses tagged " + num +
-        (stageRefs.length
-          ? ". Tap to peek " + refText(stageRefs[0])
-          : ". No verse tagged here"));
-      const peek = document.createElement("div");
-      peek.className = "thread-peek hidden";
-      btn.addEventListener("click", () => {
-        const open = peek.classList.toggle(
-          "hidden") === false;
-        btn.setAttribute("aria-expanded",
-          String(open));
-        if (!open || peek.childElementCount) return;
-        if (!stageRefs.length) {
-          peek.textContent = "No verse tagged " +
-            num + " stands in " + name +
-            (num[0] === "H" &&
-             (name === "Gospels" ||
-              name === "Acts & Letters")
-              ? " — the New Testament word is " +
-                "Greek, a different root; no echo " +
-                "is guessed across languages."
-              : ".");
-          return;
-        }
-        const ref = stageRefs[0];
-        const txt = document.createElement("p");
-        txt.className = "thread-peek-text";
-        txt.textContent = "Loading " +
-          refText(ref) + "\u2026";
-        const openBtn = document.createElement(
-          "button");
-        openBtn.type = "button";
-        openBtn.className = "btn thread-peek-open";
-        openBtn.textContent = "Open " + refText(ref);
-        openBtn.addEventListener("click", () =>
-          connOpenVerse(ref, "Thread — " + e.label));
-        peek.append(txt, openBtn);
-        ensureBook(ref[0]).then(() => {
-          const data = window.RADAR_BOOKS &&
-            window.RADAR_BOOKS[BOOKMETA[ref[0]].name];
-          const t = data && data.chapters &&
-            data.chapters[ref[1] - 1] &&
-            data.chapters[ref[1] - 1][ref[2] - 1];
-          txt.textContent = t
-            ? refText(ref) + " (BSB): \u201c" + t + "\u201d"
-            : "Verse text could not be loaded.";
-        }).catch(() => {
-          txt.textContent =
-            "Verse text could not be loaded.";
-        });
-      });
-      row.append(btn, peek);
-      return row;
-    };
-    host.appendChild(stageRow("First mention",
-      refs.slice(0, 1), true));
-    THREAD_STAGES.forEach(([name, lo, hi]) => {
-      host.appendChild(stageRow(name,
-        refs.filter(r => r[0] >= lo && r[0] <= hi),
-        false));
-    });
-  }).catch(() => {
-    host.textContent = "The thread could not " +
-      "load — check the connection and try again.";
-  });
-  return wrap;
-}
+/* Bloat v854: Thread canvas cut; Branch thread/echoes + lemma list stand. */
 /* Visual relationship graph: center node, edge
    nodes around it, lines between — every node a
    real button to its actual content, kind named
@@ -41019,7 +40712,7 @@ function renderConnectionMap(center, edges, opts) {
       filterRow.appendChild(b);
     });
   };
-  wrap.appendChild(filterRow);
+  /* Bloat v854: connection graph + filters rest — labeled edge list stands whole. */
   const mapHost = document.createElement("div");
   mapHost.className = "connection-map-host";
   wrap.appendChild(mapHost);
@@ -41111,15 +40804,8 @@ function renderConnectionMap(center, edges, opts) {
       opts.centerAction);
   else centerBtn.disabled = true;
   graph.appendChild(centerBtn);
-  mapHost.appendChild(graph);
-  if (edges.length > shown.length) {
-    const more = document.createElement("p");
-    more.className = "note connection-map-more";
-    more.textContent = "Map shows " + shown.length +
-      " of " + edges.length +
-      " connections — every one stands in the list.";
-    mapHost.appendChild(more);
-  }
+  /* graph rested v854: list below carries every destination */
+  /* map count line rested with graph v854 */
   const list = document.createElement("div");
   list.className = "connection-list";
   edges.forEach(edge => {
@@ -43590,30 +43276,7 @@ function runSearch() {
             () => showView("search"));
         });
         diveDiv.appendChild(diveBtn);
-        /* Lemma-grouped search v533: one tap from
-           the English form to every verse of its
-           root, including where BSB renders that
-           root with another English word. Root is
-           the first-mention entry's Strong's —
-           labeled, never guessed across roots. */
-        const rootEntry = entryFor(query.trim(),
-          firstRef[0]);
-        if (rootEntry && rootEntry.strongs) {
-          const rootBtn = document.createElement("button");
-          rootBtn.type = "button";
-          rootBtn.className = "chip search-lemma-root";
-          rootBtn.textContent = "Every verse of root " +
-            rootEntry.strongs + " (all renderings)";
-          rootBtn.setAttribute("aria-label",
-            "See every verse tagged " +
-            rootEntry.strongs +
-            ", including other English renderings");
-          rootBtn.addEventListener("click", () =>
-            openLemma(rootEntry.strongs, {
-              returnLabel: "Search",
-              returnAction: () => showView("search") }));
-          diveDiv.appendChild(rootBtn);
-        }
+        /* Bloat v854: lemma root chip rests — Strong's tap in the dive opens every verse. */
         els.searchResults.appendChild(diveDiv);
       }
       const strip = localMatchStrip(query);
@@ -47119,15 +46782,7 @@ function renderPortionBar() {
     ", " + portionLabel(p) + ")");
   btn.addEventListener("click", portionBarTap);
   bar.appendChild(btn);
-  bar.appendChild(connToggle(
-    "Go deeper on this chapter",
-    () => renderConnectionMap(
-      connNode("plan",
-        planContext.days + "-" + planContext.day,
-        "Day " + planContext.day + " \u00b7 " +
-          portionLabel(p)),
-      connectionsForPlanPortion(planContext.days,
-        planContext.day))));
+  /* Bloat v854: Go-deeper footer rests — Study doors stand. */
   if (typeof paintChapterNote === "function") paintChapterNote();
 }
 function portionBarTap() {
@@ -47215,8 +46870,16 @@ function renderPlans() {
         : 0) + "%";
   }
 
-  /* plan picker: every plan, progress in words, ✓ on the one in use */
+  /* Bloat v854: subset plans rest behind More
+     plans — 1-year, NT & Psalms, and the active
+     plan stand on the face; progress untouched. */
   els.planPicker.innerHTML = "";
+  const morePlans = document.createElement("details");
+  morePlans.className = "more-plans honesty-fold";
+  const moreSum = document.createElement("summary");
+  moreSum.textContent = "More plans";
+  morePlans.appendChild(moreSum);
+  const STANDING_PLANS = [365, 410];
   PLAN_DEFS.forEach(def => {
     const r = planState.plans[def.days];
     const doneCount = r && Array.isArray(r.done)
@@ -47248,8 +46911,12 @@ function renderPlans() {
         ".plan-btn.selected");
       if (again) again.focus({ preventScroll: true });
     });
-    els.planPicker.appendChild(b);
+    if (STANDING_PLANS.includes(def.days) || inUse)
+      els.planPicker.appendChild(b);
+    else morePlans.appendChild(b);
   });
+  if (morePlans.childElementCount > 1)
+    els.planPicker.appendChild(morePlans);
 
   els.planStatus.textContent = activeDef.name + " · started " +
     prettyDate(rec.start) + " · " + doneSet.size + " of " +
@@ -48044,7 +47711,7 @@ function renderTopics() {
   bodies.className = "topic-bodies";
   /* Right now v334: life-moment chips first,
      then the twelve-topic grid. */
-  renderLifeMoments(els.topicsList);
+  /* Bloat v854: Right-now chips merge into Topics — life-moment words stand as search aliases below. */
   /* Topical Index v456: subjects A-Z with a search
      door; editorial selection named plainly. */
   const indexHead = document.createElement("p");
@@ -48062,13 +47729,19 @@ function renderTopics() {
   const indexSearch = document.createElement("input");
   indexSearch.type = "search";
   indexSearch.className = "topical-index-search";
-  indexSearch.placeholder = "Find a subject — prayer, grace, rest";
+  indexSearch.placeholder = "Find a subject — anxious, grieving, tired, prayer";
   indexSearch.setAttribute("aria-label", "Find a subject in the Topical Index");
   indexSearch.addEventListener("input", () => {
     const q = indexSearch.value.trim().toLowerCase();
+    const ALIASES = { anxious: "anxiety", grieving: "grief",
+      "need wisdom": "wisdom", forgiving: "forgiveness",
+      tempted: "temptation", grateful: "gratitude",
+      tired: "rest" };
+    const qq = ALIASES[q] || q;
     grid.querySelectorAll(".topic-pill").forEach(pill => {
       pill.classList.toggle("hidden",
-        !!q && !pill.textContent.toLowerCase().includes(q));
+        !!q && !pill.textContent.toLowerCase().includes(qq) &&
+        !pill.textContent.toLowerCase().includes(q));
     });
   });
   els.topicsList.append(indexHead,
@@ -50154,7 +49827,7 @@ function paintBackupReminder() {
     if (aa) aa.setAttribute("aria-label", due
       ? "Settings — backup reminder: export a copy in Backup"
       : "Settings");
-    const quick = document.getElementById("quickExportBackupBtn");
+    const quick = null; /* Bloat v854: Quick Export duplicate cut — Export backup file stands */
     if (quick) quick.classList.toggle("hidden", !due);
     /* Global chrome v364: one filled Backup step —
        Quick Export while it stands, else Export. */
@@ -51842,7 +51515,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v853";
+const OFFLINE_CACHE = "radar-reference-completion-v854";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -53145,10 +52818,10 @@ function deepLinkUrl(b, c, v, strongs, capsule) {
     : String(v || 1));
   if (strongs) q.set("strongs", strongs);
   if (capsule) {
-    if (capsule.word) q.set("word", capsule.word);
-    q.set("level", { kid: "kid", light: "guided",
-      expand: "expand",
-      heavy: "reference" }[diveMode] || "guided");
+    /* Bloat v854: share capsule cut — verse +
+       Strong's link stands, recipient keeps
+       their own Level. Legacy word/level links
+       still parse on arrival. */
   } else {
     if (sessionWord && strongs)
       q.set("word", sessionWord);
@@ -54196,7 +53869,7 @@ function openGuideSeed(key, opener) {
      fold — open the fold so Close returns exact
      to a visible row. */
   const fold = seed.closest(
-    "details.guide-topics,details.guide-more");
+    "details.guide-more");
   if (fold) fold.open = true;
   const anchor = opener || seed;
   anchor.setAttribute("aria-expanded", "true");
@@ -55701,30 +55374,15 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
    2026 6:29-6:35 PM). Default calm: every new
    layer behind a toggle, pill, or fold. */
 function contextMiniCards(label) {
+  /* Bloat v854: schematic imagined map cut —
+     profile, era bar, and verses stand; no
+     picture that was never geography. */
   const wrap = document.createElement("div");
   wrap.className = "context-mini";
-  const places = { jerusalem:[52,46], bethlehem:[50,52],
-    nazareth:[48,30], galilee:[50,24], egypt:[16,72],
-    babylon:[88,30], rome:[10,16], athens:[30,20],
-    corinth:[28,28], ephesus:[38,22], jericho:[56,44],
-    samaria:[50,38], judah:[48,54], israel:[50,34] };
-  const key = String(label || "").toLowerCase()
-    .replace(/[^a-z]/g, "");
-  const dots = Object.entries(places).map(([n, xy]) =>
-    '<circle cx="' + xy[0] + '" cy="' + xy[1] +
-    '" r="' + (n === key ? 3.4 : 1.8) + '" class="' +
-    (n === key ? "mini-dot-on" : "mini-dot") + '"/>' +
-    (n === key ? '<text x="' + (xy[0] + 4) + '" y="' +
-      xy[1] + '" class="mini-label">' + n + "</text>" : "")
-  ).join("");
   wrap.innerHTML =
     '<p class="note context-mini-head">◐ Where &amp; when — ' +
-    "schematic, imagined layout, not to scale; " +
     "era bar is a rough guide, no date claimed " +
     "for this name.</p>" +
-    '<svg class="context-map" viewBox="0 0 100 84" ' +
-    'role="img" aria-label="Schematic map, imagined ' +
-    'layout, not to scale">' + dots + "</svg>" +
     '<svg class="context-timeline" viewBox="0 0 100 16" ' +
     'role="img" aria-label="Era timeline: Patriarchs, ' +
     'Exodus, Kings, Exile, Second Temple, Apostolic">' +
@@ -55875,67 +55533,8 @@ function contextMiniCards(label) {
         typeof closeVersePill === "function")
       closeVersePill();
   }, { passive: true });
-  /* Practice verse word-fade in verse pill. */
-  function decoratePractice(root) {
-    /* v833 duplicate Practice merge: Practice
-       remembering in the verse More popup is the
-       one home; the standing Practice verse button
-       at the pill bottom rests. */
-    return;
-    (root || document).querySelectorAll(
-      ".verse-pill:not([data-practice])").forEach(pill => {
-      pill.dataset.practice = "1";
-      const b = Number(pill.dataset.book),
-        c = Number(pill.dataset.chapter),
-        v = Number(pill.dataset.verse);
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "btn verse-pill-btn secondary-action";
-      btn.textContent = "Practice verse";
-      btn.setAttribute("aria-expanded", "false");
-      btn.addEventListener("click", ev => {
-        ev.stopPropagation();
-        let box = pill.querySelector(".practice-box");
-        if (box) { box.remove();
-          btn.setAttribute("aria-expanded", "false");
-          return; }
-        btn.setAttribute("aria-expanded", "true");
-        box = document.createElement("div");
-        box.className = "practice-box";
-        const text = verseTextAt(b, c, v) || "";
-        const words = text.split(/\s+/);
-        let level = 0;
-        const line = document.createElement("p");
-        line.className = "practice-line";
-        const note = document.createElement("p");
-        note.className = "note";
-        note.textContent = "Calm practice — no score, " +
-          "no streak. Reveal anytime.";
-        const fade = document.createElement("button");
-        fade.type = "button"; fade.className = "btn";
-        fade.textContent = "Fade words";
-        const show = document.createElement("button");
-        show.type = "button"; show.className = "btn";
-        show.textContent = "Show all";
-        function paint() {
-          line.textContent = words.map((w, i) => {
-            if (!level || i % 3 !== 2) return w;
-            return level === 1
-              ? w[0] + "…" : "____";
-          }).join(" ");
-        }
-        fade.addEventListener("click", () => {
-          level = Math.min(2, level + 1); paint();
-        });
-        show.addEventListener("click", () => {
-          level = 0; paint();
-        });
-        box.append(note, line, fade, show);
-        btn.after(box); paint();
-      });
-      pill.appendChild(btn);
-    });
-  }
+  /* Bloat v854: word-fade cut — Practice remembering (Tap-to-Peek) is the one recall road. */
+  function decoratePractice() {}
   /* Collections + Worth revisiting. */
   function collections() {
     /* Content integrity v562: imported or damaged

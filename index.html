@@ -106,7 +106,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
            control keeps its id and handler. -->
       <div id="settingsBuildInfo" class="settings-build-info hidden">
         <p class="note hidden" id="changeNote" role="status"></p>
-        <p class="note" id="settingsBuildNote">This copy: Web v853. Android 1.0.86 carries Web v853 — the same build, no skew. Scripture and your place are unaffected.</p>
+        <p class="note" id="settingsBuildNote">This copy: Web v854. Android 1.0.86 carries Web v854 — the same build, no skew. Scripture and your place are unaffected.</p>
       </div>
       <p class="settings-group-head">Everyday reading — text size and Level first</p> <!-- Settings v790/v796 -->
       <div id="settingsReadingBody" class="settings-reading-open settings-core" role="group" aria-label="Reading settings">
@@ -160,10 +160,6 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="proseModeToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="proseModeToggleLabel" aria-keyshortcuts="Alt+P"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
       <!-- Lowest first v595: scrubber is a reading setting, core beside Prose, not More settings. -->
-      <div class="settings-switch-row">
-        <span class="settings-switch-label" id="scrubberToggleLabel">Chapter scrubber <span class="settings-effect">thumb bar in Read</span></span>
-        <button id="scrubberToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="scrubberToggleLabel"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
-      </div>
       </div>
       <!-- Settings seeds v830 (Joshua Dec 30 2026:
            "Settings needs a simple seeds and popup
@@ -181,6 +177,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
            resets only classroom unlocks; saved words,
            journal, and progress stay. Scripture never locks. -->
       <p class="settings-group-head">Word panel — what shows when you tap a word</p>
+      <!-- Bloat v854: Classroom rests inside Word panel group seed -->
       <p class="aa-label" id="aaClassroomLabel">Classroom</p>
       <div class="aa-row classroom-row" role="group" aria-labelledby="aaClassroomLabel">
         <button id="classroomStarterBtn" class="btn aa-half classroom-option" type="button" aria-pressed="false" aria-label="Word Panel classroom: Starter unlocks">Starter unlocks</button>
@@ -188,10 +185,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       </div>
       <p class="aa-note settings-advanced-note" id="classroomNote" role="status">Scripture never locks.</p>
       <div class="settings-toggles" role="group" aria-label="Word panel switches">
-<div class="settings-switch-row">
-        <span class="settings-switch-label" id="readerModeToggleLabel">Plain sense only — word panel shows meaning only</span>
-        <button id="readerModeToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="readerModeToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
-      </div>
+<!-- Bloat v854: Plain sense only merges into Reading view -->
 <div class="settings-switch-row">
         <span class="settings-switch-label" id="questionSwitchLabel">? lesson marks</span>
         <button id="questionSwitch" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="questionSwitchLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
@@ -205,10 +199,15 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
           <button class="btn reading-view-btn" type="button" data-reading-view="standard" aria-pressed="true">Standard</button>
           <button class="btn reading-view-btn" type="button" data-reading-view="study" aria-pressed="false">Study marks</button>
           <button class="btn reading-view-btn" type="button" data-reading-view="distraction" aria-pressed="false">Distraction-free</button>
+          <button class="btn reading-view-btn" type="button" data-reading-view="plain" aria-pressed="false">Plain sense only</button>
         </div>
       </div>
             </div>
-      <p class="aa-note">All show the exact BSB text — Plain sense only quiets the word panel; Reading view quiets or marks the page.</p>
+      <div class="settings-switch-row">
+        <span class="settings-switch-label" id="scrubberToggleLabel">Chapter scrubber <span class="settings-effect">thumb bar in Read</span></span>
+        <button id="scrubberToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="scrubberToggleLabel"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
+      </div>
+      <p class="aa-note">All show the exact BSB text — one Reading view: Standard, Study marks, Distraction-free, or Plain sense only (word panel shows meaning only).</p>
       <p class="settings-group-head">Writing &amp; feel — prompts and display</p>
       <div class="settings-toggles" role="group" aria-label="Writing and feel switches">
       <div class="settings-switch-row">
@@ -216,7 +215,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="journalPromptToggle" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="journalPromptToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
       </div>
       <div class="settings-switch-row">
-        <details class="display-fold"><summary>Display — OLED · sepia · e-ink</summary><span class="settings-switch-label hidden" id="displayThemeLabel">Display <span class="settings-effect">OLED · sepia · e-ink</span></span>
+        <details class="display-fold"><summary>Theme variants — OLED · sepia · e-ink</summary><span class="settings-switch-label hidden" id="displayThemeLabel">Display <span class="settings-effect">OLED · sepia · e-ink</span></span>
         <div class="aa-row display-theme-row" role="group" aria-labelledby="displayThemeLabel">
           <button class="btn display-theme-btn" type="button" data-display-theme="standard" aria-pressed="true">Standard</button>
           <button class="btn display-theme-btn" type="button" data-display-theme="oled" aria-pressed="false">OLED</button>
@@ -290,14 +289,14 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       <div id="settingsBackupBody" class="settings-popup-body hidden">
         <!-- Minimalist cleanup v325: one calm
              sentence; detail stands in Learn more. -->
-        <button id="quickExportBackupBtn" class="btn primary hidden" type="button">Quick Export Backup (.json)</button>
+        <!-- Bloat v854: Quick Export duplicate cut -->
         <p class="note" id="settingsLastBackup" role="status">◐ Never backed up · restore untested</p>
         <div class="backup-info-row">
           <button id="backupInfoBtn" class="btn secondary-action backup-info-btn" type="button" aria-expanded="false" aria-controls="backupInfo">Backup info</button>
           <button id="secretsInfoBtn" class="btn secondary-action backup-info-btn" type="button" aria-expanded="false" aria-controls="threeSecretMap">Two secrets info</button>
-          <button id="backupRemindersToggle" class="btn secondary-action" type="button" aria-pressed="true">Reminders on ✓</button>
         </div>
         <div id="backupInfo" class="backup-info hidden">
+        <p class="note"><button id="backupRemindersToggle" class="btn secondary-action" type="button" aria-pressed="true">Reminders on ✓</button></p>
         <p class="note"><strong>★ Export backup file</strong> — place, journal, plans, settings; unencrypted — store private, outside browser.</p>
         <details class="honesty-fold"><summary>Why?</summary>
           <p class="note">Store it outside the browser. Plain file is readable — keep it private.</p>
@@ -477,8 +476,8 @@ What happened, or what I wish for:</textarea>
           <p class="note"><strong>iPhone / iPad:</strong> export a backup in Safari before Add to Home Screen; the home-screen copy keeps its own journal.</p>
           <p class="note"><strong>Email:</strong> no public address is published here. Use the address where Joshua shared Radar, or copy the starter and paste it there.</p>
           <p class="note">Never attach your journal, backup file, password, passphrase, or a child's name.</p>
-        </details>
         <p class="note">The diagnostic bundle names this build and where it runs, your current verse, your Level, and a device line — no journal, saved words, or notes. Nothing is sent; you choose where to paste it. Backup round-trip is machine-checked: an encrypted backup made to the published format opens with its password in the standalone decryptor and refuses a wrong password.</p>
+        </details>
         <a id="requestMailBtn" class="btn aa-full request-link" href="mailto:?subject=Radar%20for%20Truth%20request">✉ Email it instead — starter filled in</a>
         <details class="honesty-fold">
           <summary>About Email it instead</summary>
@@ -491,8 +490,7 @@ What happened, or what I wish for:</textarea>
       <div id="settingsSourcesBody" class="settings-popup-body hidden">
         <p class="study-popup-intro">Sources labeled · never guessed.</p>
         <p class="note"><button class="btn secondary-action" type="button" data-settings-link="build">Build and changes → Settings</button></p>
-        <p class="note"><button class="btn check-android-update" type="button">Check for a newer Android app</button> — tap only; nothing sent.</p>
-        <p class="note check-android-status" role="status"></p>
+        <!-- Bloat v854: duplicate Check newer cut; Offline & Install road stands -->
       <div class="sources-short">
         <details class="honesty-fold"><summary>Technical details</summary>
         <ul class="bullet-list">
@@ -521,7 +519,7 @@ What happened, or what I wish for:</textarea>
             <li><strong>Independent review:</strong> Radar has had phone testing and outside reviews. It has not had an independent scholarly review, and wider reader testing is still ahead.</li>
             <li><strong>Known limitations &amp; corrections:</strong> limits are named where they stand; corrections ship by version and are named in the changelog, never silently swapped.</li>
           </ul>
-          <p class="note">Checksums, licenses, and detailed source limits are in <strong>Auditor &amp; Legal Specs</strong> at the bottom of Settings.</p>
+          <p class="note">Checksums, licenses, and detailed source limits are in <strong>Auditor &amp; Legal Specs</strong> inside Sources, Audit &amp; Requests.</p>
         </details>
       </div>
       </div>
@@ -939,7 +937,7 @@ What happened, or what I wish for:</textarea>
             to carry is exact BSB text built into the app,
             like every other quote.</li>
           <li><strong>Chosen selections &amp; original
-            wording (editorial):</strong> Topics, Personal Foundations,
+            wording (editorial):</strong> Topics, Guided Trails (fill-in foundations inside),
             Reading Plans, and Guided Trails are original
             editorial selections written for Radar for
             Truth by Joshua Lovegrove, revised Dec 27,
@@ -1050,7 +1048,7 @@ What happened, or what I wish for:</textarea>
      one contextual return banner at the top of the view,
      naming the origin a jump came from, dismissible with
      ✕. It unifies every earlier Back bar — Plans,
-     Foundations, Topics, Doctrine, Journal @ chips,
+     Guided Trails foundations, Topics, Doctrine, Journal @ chips,
      Search, lemma, Help — into this single banner, so
      there are never two bars. Sticky under the header,
      so it stays in reach after a jump scrolls to a verse. -->
@@ -1086,8 +1084,8 @@ What happened, or what I wish for:</textarea>
              large-print chapter on paper for no-tech days.
              Shows only with Easy reading on, so the row
              stays clean for everyone else. -->
-        <button id="printChapterBtn" class="btn secondary-action hidden" type="button"
-          aria-label="Print this chapter in large print">Print chapter</button>
+        <button id="printChapterBtn" class="btn secondary-action" type="button"
+          aria-label="Print — chapter, study sheet, or family handout">Print</button>
       </div>
       <p id="bookNote" class="note" role="status"></p>
       <!-- Offline status v175: one quiet pill on
@@ -1149,7 +1147,7 @@ What happened, or what I wish for:</textarea>
       <article id="contextCard" class="card context hidden" aria-label="Chapter overview"></article>
     </div>
 
-    <p class="legend" id="marksLegend"><span id="marksLegendText">Tap any word — traced words show their root, untraced say so plainly.</span><button id="legendProseBtn" class="legend-prose" type="button" aria-pressed="false" aria-label="Prose reading — plain text for screen readers, no button stop per word">Prose reading</button><button id="marksLegendDismiss" class="legend-dismiss" type="button" aria-label="Dismiss — do not show this line again on this device">✕</button></p>
+    <p class="legend" id="marksLegend"><span id="marksLegendText">Tap any word — traced words show their root, untraced say so plainly.</span><!-- Bloat v854: Prose strip button cut; top skip link + Settings stand --><button id="marksLegendDismiss" class="legend-dismiss" type="button" aria-label="Dismiss — do not show this line again on this device">✕</button></p>
 
     <div class="chapter-heading-row">
       <h2 id="chapterHeading" class="chapter-heading">Matthew 6</h2>
@@ -1660,8 +1658,8 @@ What happened, or what I wish for:</textarea>
         aria-expanded="false" aria-controls="studyBody-foundations">▸ Personal Foundations</button>
       <div id="studyBody-foundations" class="fold-body study-body hidden">
     <div class="card">
-      <h2>Personal Foundations</h2>
-      <p class="study-subtitle">Ten fill-in-the-blank Scripture studies.</p>
+      <h2>Fill-in foundations — inside Guided Trails</h2>
+      <p class="study-subtitle">Ten fill-in-the-blank Scripture studies, walked from Guided Trails.</p>
       <p class="note">Type your try, or Read first. Radar selection · exact BSB.</p>
       <h3>The 10 foundations</h3>
       <div id="foundationsList" class="compact-grid foundations-grid" role="group"
@@ -1980,7 +1978,7 @@ What happened, or what I wish for:</textarea>
               actually says — and live it.</strong></p>
           <!-- Guide Trail below answers v382 (Meta fresh audit, Joshua Dec 26 2026 9:27 PM): mission, principles, Find an answer lead; Word Walks, Trail, Settings stand below, so help comes before leaving Radar. -->
       <details class="guide-more">
-        <summary>More</summary>
+        <summary>More — walks and answers</summary>
       <div class="help-settings-links" role="group"
         aria-label="Settings">
         <button class="btn help-settings-link guide-open-settings" type="button"
@@ -2011,9 +2009,7 @@ What happened, or what I wish for:</textarea>
            into centered popups, choices inside, one
            nested answer level. Search stands above
            the seeds and answers as matching pills. -->
-      </details>
-      <details class="guide-topics">
-        <summary>Topics</summary>
+      <!-- Bloat v854: Guide Topics fold merges into More — Find an answer stands first -->
       <div class="settings-seeds guide-seeds guide-accordion-rows" role="group" aria-label="Guide sections">
         <button id="guideMissionSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Mission &amp; why the BSB</strong><span>Why Radar exists · 4 answers</span></button>
         <button id="guideQuickSeed" class="settings-seed-pill guide-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Quick reference</strong><span>7 steps in order</span></button>
@@ -2096,7 +2092,7 @@ What happened, or what I wish for:</textarea>
         <p class="note" data-bulletized="1">• <strong>▲ Historical reference</strong> — a dated dictionary or commentary (Easton 1897, Smith 1884, Jamieson-Fausset-Brown 1871, Henry 1706–1721), background, never Scripture.</p>
         <p class="note" data-bulletized="1">• <strong>◐ Editorial association</strong> — Radar chose to carry these together (a topic's verses, a hinge word). Judgment, labeled as judgment.</p>
         <p class="note" data-bulletized="1">• <strong>✎ Your note</strong> — your own Journal words mention it. On this device only; a locked journal contributes nothing.</p>
-        <p class="note" data-bulletized="1">Search is universal: Scripture, words, Strong's numbers, people and places (exact Easton/Smith headwords), topics, doctrines, trails, foundations, the ebook shelf, your saved words and notes stand in one results list, each chip labeled. Commentary search covers only commentary already loaded on this device — Radar never downloads megabytes just to search them. Family relations are never guessed. Radar does not include a counterargument list because it has no labeled source for one.</p>
+        <p class="note" data-bulletized="1">Search is universal: Scripture, words, Strong's numbers, people and places (exact Easton/Smith headwords), topics, doctrines, trails (foundations inside), the ebook shelf, your saved words and notes stand in one results list, each chip labeled. Commentary search covers only commentary already loaded on this device — Radar never downloads megabytes just to search them. Family relations are never guessed. Radar does not include a counterargument list because it has no labeled source for one.</p>
       </details>
       <details class="faq-details">
         <summary>What will Radar never do?</summary>
@@ -2479,7 +2475,7 @@ What happened, or what I wish for:</textarea>
           never back at verse 1.</p>
         <p class="note"><strong>Return pill:</strong> jump
           into Read or Journal from 3-Minute Quiet Read,
-          Reading Plans, Topics, Personal Foundations, or
+          Reading Plans, Topics, Guided Trails (fill-in foundations inside), or
           Follow the Doctrine and one pill names the road
           back — <strong>← Back to Topics</strong>, for
           example — returning to your exact spot in that
