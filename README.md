@@ -3607,7 +3607,7 @@ Offline library manifest digest v470 (recomputed v822):
 SHA-256 over sorted "path sha256" lines for the 279 data
 files in the offline library (287 files total with the 8
 shell files; shell excluded here, app.js cannot pin itself):
-`d31bfafb8a532a4a0b05ef684ba412bb55180b9d4666c72146cbe2c2d4b48396`. Digests are pinned in app.js
+`2980e935507a126d6b42413ba19e1a62632ec8988a1edccf28c2e8391a888ae8`. Digests are pinned in app.js
 (OFFLINE_DATA_DIGESTS); Check offline library hashes kept
 bytes against them and removes damaged files so only they
 fetch again. Canon boundary: 66 books, Protestant canon
@@ -12298,8 +12298,10 @@ serve the cached shell ignoring the query; subresources match exact.
 - v835 Seed/popup state-machine audit (Joshua Dec 30 2026 tapped "Run that audit" on Meta's plan; settled seed popups audited for return fidelity only, no redesign): mapped base/pill/word/nested/exit states (max two popup layers, stack-full swap, path line names parent); worst-case first at 320px 160% Bold, Esther 8:9 Word-by-word, BDB senses, depth-3 Echoes chain, cycle, double-tap, backdrop/swipe/Escape/history Back, rotation, keyboard inset, multi-parent Compare KJV (verse bar + Plain sense pill). Fixes reproduced: rapid double-tap seed closed its own popup and double-tap Close closed both layers (350ms transition guard, navigation closes pass); Echoes A>B>A stacked identical steps (branch truncates to the existing step); Back at depth 3 lost the first level's popup (prev-chain snapshots, reader Close keeps the next Back level); Study door parent lost through section navigation (Quiet Read + presented sections carry door layers, Back then Close lands door exact); 320px max-font horizontal overflow clipped panel Close and Study doors (rows wrap/shrink, slot never sideways). Capped popup internal scroll for long articles stands by settled design with head/Close reachable; page scroll behind popup rests. Harness audit-v835 29/29 simulation. Cache v835.
 
 
-Guide seeds pilot v838: The Talents (Stewardship 3) draft read-by-seeds in its Library popup - Introduction, Days 1-5, Closing section seeds extracted from Joshua's PDF, each day's passage a verse seed showing exact BSB with Open in Read and Back exact; Joshua's words labeled beside Scripture; Open PDF and Print whole stand. Other 107 guides stay PDF shelf until Joshua judges the feel.
+Guide seeds v839 (Joshua Dec 31, 2026: "Seed all 108 guides", after the Talents pilot): all 108 Guides & Threads guides read by seeds in Study Library — 856 section seeds extracted from Joshua's BSB guide PDFs into lazy per-guide data files, passage-heading and reliable inline references as verse seeds (1,310 heading + 752 inline) showing exact BSB from the app text with Open in Read and Back exact; quoted passage blocks rest where the verse seed carries exact BSB; Joshua's words labeled beside Scripture, never Scripture itself; Open PDF and Print whole stand. Print-form pages (New Believer journal forms, tracker grid, book map) name the PDF road plainly. Full Reference offline only (503 files, about 123 MB, 495 pinned digests), Core untouched. Cache v839.
+
+Guide seeds pilot v838: The Talents (Stewardship 3) draft read-by-seeds in its Library popup - Introduction, Days 1-5, Closing section seeds extracted from Joshua's PDF, each day's passage a verse seed showing exact BSB with Open in Read and Back exact; Joshua's words labeled beside Scripture; Open PDF and Print whole stand.
 
 Guides category tap v837: category to study to Open PDF/Print chain fixed (swap onClose rested during swap, Close walks back exact; WebView Open PDF download fallback). Guides & Threads shelf v836: 108 Joshua Lovegrove BSB guides (Thread Studies, topical guides, Five Threads, five series, standalone, New Believer print) in Study Library with Open PDF and Print, lazy per-study, Full Reference offline only (395 files, about 118 MB, 387 pinned digests), Core untouched. Word studies, bundles, Bible Study Library volumes, cards and activity packs rest out.
 
-Offline library: 395 files total with the 8 shell files, 387 pinned digests.
+Offline library: 503 files total with the 8 shell files, 495 pinned digests.
