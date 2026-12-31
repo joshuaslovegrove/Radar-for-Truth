@@ -9208,3 +9208,12 @@ body{overflow-x:clip}
   .guide-print-sheet h2{font-size:18pt;margin-top:1.2em}
   .guide-print-sub,.guide-print-ref{font-style:italic}
 }
+
+/* Aligned definition plain v843: definition stands
+   plain in Word stage; glance heading never clipped
+   under the dock. */
+.word-glance{scroll-margin-top:16px}
+.word-glance h2{line-height:1.3;padding-top:4px;margin-top:4px}
+.untraced-glance{padding-top:18px}
+.align-slot{margin-top:12px}
+.align-plain-definition .align-definition{font-size:1.05em;line-height:1.6}

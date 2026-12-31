@@ -1,3 +1,4 @@
+/* Aligned definition plain v843 (Joshua Dec 31 2026 screenshot Acts 17:5 formed Expand: Word stage said no meaning shown, alignment seed buried in Root, heading clipped): aligned definition stands plain in Word stage, copy names it, glance heading clear room. APK 1.0.77/v843. Cache v843. */
 /* Aligned definitions v842 (Joshua Dec 31 2026 tapped Show aligned definitions): untraced aligned words show original + STEPBible gloss + Strong definition inside existing alignment seed, labeled aligned in this verse not form-traced, phrase whole per occurrence; Kid rests, supplied/no-alignment honest. APK 1.0.76/v842. Cache v842. */
 /* First stage v841 (Joshua Dec 31 2026 screenshot, Acts 17:11 eagerness Guided, "seems untraced words do that"): untraced dock Word/First/Fruit - showOnly("first") hid glance and every door (no door keyed first), blank body. First now shows the Root door behind its First mention popup; dock tap opens that popup; Close lands on honest untraced content. Swept Guided/Expand/Reference/Kid. APK 1.0.75/v841. Cache v841. */
 /* Read tracking v840 (Joshua Dec 31 2026 "Next I would build a system where they know what they read already" / tapped Build read tracking): Guides sections and Ebooks parts carry \u2713 Read marks when opened through, guide/book progress x of y, category finished counts, grace no streaks or guilt, marks stored on this device under radar.readMarks so backup carries them, clear/reset roads per guide, per book, and all; shape plus label, never color alone, Bold stands. APK 1.0.74/v840. Cache v840. */
@@ -5238,9 +5239,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 842;
-const ANDROID_RELEASE = "1.0.76"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 842;
+const RADAR_BUILD = 843;
+const ANDROID_RELEASE = "1.0.77"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 843;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -31064,7 +31065,7 @@ function applySimplePanel(node) {
   const root = makeDoor("root", "Root",
     "See the original word", /* Panel v789 plain destination */
     untraced
-      ? "Not traced yet — no meaning is guessed. Why, and how to dig anyway, wait inside."
+      ? "Not form-traced yet — nothing guessed. Why, and how to dig anyway, wait inside."
       : diveMode === "expand"
       ? "The original word and word books wait inside. Want the raw evidence? Reference holds it."
       : "The original Hebrew or Greek word, its number, and the word books wait inside.");
@@ -31086,7 +31087,8 @@ function applySimplePanel(node) {
       child.classList.contains("plain-sense") ||
       child.classList.contains("align-none-caution") ||
       (untraced && (child.classList.contains("untraced-badge-row") ||
-        child.classList.contains("meaning")));
+        child.classList.contains("meaning") ||
+        child.classList.contains("align-slot")));
     if (!keep) move(root.body, child);
   });
   /* Reference badges, count, and count basis. */
@@ -42092,10 +42094,16 @@ function appendAlignment(parent, word) {
                 studyReturnAction = sra; showPanel();
               }
             }), "chip untraced-dig-chip"));
-          appendAlignedDefinition(rowEl, h.span.num, phrase);
         });
         pill.body.appendChild(rowEl);
-        return true;
+        /* v843: definitions stand plain in Word
+           stage, not only inside the seed. */
+        hits.forEach(h => {
+          if (h.span.num) appendAlignedDefinition(slot,
+            h.span.num, toks.slice(h.span.start,
+              h.span.end + 1).join(" "));
+        });
+        return "ambiguous";
       }
     }
     if (!span) return false;
@@ -42112,7 +42120,7 @@ function appendAlignment(parent, word) {
         "or Greek word. It stays untraced, labeled supplied; " +
         "nothing is guessed.";
       pill.body.appendChild(body);
-      return true;
+      return "supplied";
     }
     const pill = seedPill(slot, "align",
       "\u25d0", "In this verse \u2014 matched to this verse (translator alignment) \u2014 " +
@@ -42156,10 +42164,19 @@ function appendAlignment(parent, word) {
           studyReturnAction = sra; showPanel();
         }
       }), "chip untraced-dig-chip"));
+    pill.body.append(body, note, rowEl);
+    /* v843: definition stands plain in the Word
+       stage above the seed; seed keeps the
+       explanation, source note, and dig road. */
     const defHost = document.createElement("div");
+    defHost.className = "align-plain-definition";
     appendAlignedDefinition(defHost, span.num, phrase);
-    pill.body.append(body, defHost, note, rowEl);
-    return true;
+    const pillRow = pill.body.closest(".seed-pill-body")
+      ?.previousElementSibling;
+    if (pillRow && pillRow.parentNode === slot)
+      slot.insertBefore(defHost, pillRow);
+    else slot.prepend(defHost);
+    return "aligned";
   }).catch(() => false);
 }
 /* Verse match v257: guarded unique gloss-match
@@ -42451,8 +42468,22 @@ function renderPlainWord(word) {
     appendWhoWhereCard(glance, bareForm(word), [word]);
   }
   appendAlignment(glance, word).then(found => {
-    if (!found && glance.isConnected)
+    if (!glance.isConnected) return;
+    if (found === "aligned" || found === "ambiguous") {
+      p.textContent = "Not form-traced yet \u2014 its root " +
+        "has not been verified as a form. But in this " +
+        "verse the translators aligned it to an " +
+        "original word, and that word\u2019s definition " +
+        "stands below, labeled aligned, not traced. " +
+        "Nothing beyond that is guessed.";
+    } else if (found === "supplied") {
+      p.textContent = "Not form-traced yet. In this " +
+        "verse this is supplied English \u2014 no " +
+        "separate original word stands behind it, " +
+        "so no definition is claimed. We will not guess.";
+    } else {
       appendVerseMatch(glance, word);
+    }
   });
   els.panelBody.appendChild(glance);
   /* Reference ribbon stands for untraced words too:
@@ -51680,7 +51711,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v842";
+const OFFLINE_CACHE = "radar-reference-completion-v843";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
