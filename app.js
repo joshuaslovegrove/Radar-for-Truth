@@ -1,3 +1,4 @@
+/* Aligned definitions v842 (Joshua Dec 31 2026 tapped Show aligned definitions): untraced aligned words show original + STEPBible gloss + Strong definition inside existing alignment seed, labeled aligned in this verse not form-traced, phrase whole per occurrence; Kid rests, supplied/no-alignment honest. APK 1.0.76/v842. Cache v842. */
 /* First stage v841 (Joshua Dec 31 2026 screenshot, Acts 17:11 eagerness Guided, "seems untraced words do that"): untraced dock Word/First/Fruit - showOnly("first") hid glance and every door (no door keyed first), blank body. First now shows the Root door behind its First mention popup; dock tap opens that popup; Close lands on honest untraced content. Swept Guided/Expand/Reference/Kid. APK 1.0.75/v841. Cache v841. */
 /* Read tracking v840 (Joshua Dec 31 2026 "Next I would build a system where they know what they read already" / tapped Build read tracking): Guides sections and Ebooks parts carry \u2713 Read marks when opened through, guide/book progress x of y, category finished counts, grace no streaks or guilt, marks stored on this device under radar.readMarks so backup carries them, clear/reset roads per guide, per book, and all; shape plus label, never color alone, Bold stands. APK 1.0.74/v840. Cache v840. */
 /* Guide seeds v839 (Joshua Dec 31 2026 "Seed all 108 guides"): every Guides & Threads guide read by seeds - lazy per-guide data, section seeds, passage + inline verse seeds exact BSB Open in Read Back exact, Print whole stands. APK 1.0.73/v839. Cache v839. */
@@ -5237,9 +5238,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 841;
-const ANDROID_RELEASE = "1.0.75"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 841;
+const RADAR_BUILD = 842;
+const ANDROID_RELEASE = "1.0.76"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 842;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -41942,6 +41943,71 @@ function alignSpanAt(bookIdx, ch, v, occ) {
   return row ? { start: row[0], end: row[1],
     num: row[2], translit: row[3] } : null;
 }
+/* Aligned definitions v842 (Joshua Dec 31 2026 tapped
+   Show aligned definitions): inside the existing
+   alignment seed, the aligned original word carries
+   its STEPBible gloss and Strong's definition, labeled
+   aligned in this verse, not form-traced, phrase whole,
+   per occurrence - one English word renders many roots,
+   so no single English definition is claimed. Kid rests
+   alignment; supplied/no-alignment stay honest. */
+function appendAlignedDefinition(host, num, phrase) {
+  const box = document.createElement("p");
+  box.className = "dict-entry align-definition";
+  box.textContent = "Definition for this verse\u2019s aligned word " +
+    "\u2014 aligned in this verse, not form-traced: loading " +
+    num + "\u2026";
+  host.appendChild(box);
+  const hebrew = num[0] === "H", n = Number(num.slice(1));
+  const suffix = hebrew
+    ? (n <= 2323 ? "h1" : n <= 5352 ? "h2" : "h3")
+    : (n <= 2663 ? "g1" : "g2");
+  Promise.allSettled([
+    ensureLemma(num),
+    ensureShardData("data/strongs-" + suffix + ".js",
+      "RADAR_STRONGS_" + suffix.toUpperCase())
+  ]).then(([lemR, strR]) => {
+    if (!box.isConnected) return;
+    const lem = lemR.status === "fulfilled" ? lemR.value : null;
+    const str = strR.status === "fulfilled" && strR.value
+      ? strR.value[num] : null;
+    const orig = (str && str.l) || (lem && lem.o) || "";
+    const translit = str && str.t ? str.t : "";
+    const gloss = lem && Array.isArray(lem.g) && lem.g.length
+      ? lem.g.join("; ") : "";
+    const parts = [
+      "Definition for this verse\u2019s aligned word \u2014 " +
+      "aligned in this verse, not form-traced: \u201c" + phrase +
+      "\u201d renders " + num +
+      (orig ? " " + orig : "") +
+      (translit ? " (" + translit + ")" : "") + "."
+    ];
+    if (gloss) parts.push("STEPBible gloss: " + gloss + ".");
+    if (str && str.m) parts.push(
+      "Strong\u2019s " + (hebrew ? "Hebrew" : "Greek") +
+      " Dictionary (" + (hebrew ? "1894" : "1890") +
+      "): " + str.m + (str.m.endsWith(".") ? "" : "."));
+    else if (str && (str.d || str.k)) parts.push(
+      "Strong\u2019s " + (hebrew ? "Hebrew" : "Greek") +
+      " Dictionary (" + (hebrew ? "1894" : "1890") + "): " +
+      [str.d ? "derivation " + str.d : "",
+       str.k ? "KJV renderings " + str.k : ""]
+        .filter(Boolean).join("; "));
+    else parts.push("No entry in Strong\u2019s " +
+      (hebrew ? "Hebrew" : "Greek") + " Dictionary (" +
+      (hebrew ? "1894" : "1890") + ") for " + num +
+      " in this copy \u2014 named, not guessed.");
+    if (str && str.m && str.k) parts.push(
+      "KJV renderings: " + str.k);
+    if (!gloss && !str) parts.push(
+      "No bundled definition stands for this number yet.");
+    parts.push("This definition belongs to this " +
+      "occurrence\u2019s aligned original word; the same " +
+      "English word can render other roots elsewhere.");
+    box.textContent = parts.join(" ");
+  });
+  return box;
+}
 function appendAlignment(parent, word) {
   if (diveMode === "kid" || !studyOrigin) return Promise.resolve(false);
   const meta = BOOKMETA[studyOrigin[0]];
@@ -42026,6 +42092,7 @@ function appendAlignment(parent, word) {
                 studyReturnAction = sra; showPanel();
               }
             }), "chip untraced-dig-chip"));
+          appendAlignedDefinition(rowEl, h.span.num, phrase);
         });
         pill.body.appendChild(rowEl);
         return true;
@@ -42089,7 +42156,9 @@ function appendAlignment(parent, word) {
           studyReturnAction = sra; showPanel();
         }
       }), "chip untraced-dig-chip"));
-    pill.body.append(body, note, rowEl);
+    const defHost = document.createElement("div");
+    appendAlignedDefinition(defHost, span.num, phrase);
+    pill.body.append(body, defHost, note, rowEl);
     return true;
   }).catch(() => false);
 }
@@ -51611,7 +51680,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v841";
+const OFFLINE_CACHE = "radar-reference-completion-v842";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

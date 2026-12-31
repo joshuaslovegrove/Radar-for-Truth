@@ -1,4 +1,5 @@
-/* First stage v841: untraced First dock never blank. Cache v841. */
+/* Aligned definitions v842: untraced aligned definition in seed. Cache v842. */
+/* First stage v842: untraced First dock never blank. Cache v842. */
 /* Read tracking v840: Guides sections + Ebooks parts read marks, progress, finished counts, clear roads. Cache v840. */
 /* Guide seeds v839: all 108 guides read by seeds, lazy per-guide data, Full offline only. Cache v839. */
 /* Root more door v833: Expand Root ends More roots in Reference; Guided Root More roots in Expand. Cache v835. */
@@ -1039,7 +1040,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v841";
+const CACHE = "radar-reference-completion-v842";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1119,7 +1120,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 841 });
+          build: 842 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });
