@@ -9236,3 +9236,23 @@ body.first-run-value #marksLegend{display:none !important}
 /* Bloat21 v855: local strip toggle + fold. */
 .local-strip-toggle{margin:4px 0}
 .local-strip-fold{margin-top:6px}
+
+/* Guided info circles pilot v856 */
+.info-circle{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;min-width:28px;border-radius:50%;border:2px solid var(--accent);background:var(--surface);color:var(--text);font-weight:700;font-style:italic;font-size:15px;line-height:1;cursor:pointer;padding:0;flex:none}
+.info-circle:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.flow-node{position:relative}
+.info-circle-dock{position:absolute;top:2px;right:2px;width:22px;height:22px;min-width:22px;font-size:12px;border-width:1.5px}
+.compare-kjv-row{display:inline-flex;align-items:center;gap:8px}
+.teacher-info{text-align:center;padding:6px 2px}
+.teacher-info-who{font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px}
+.teacher-info-visual{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:0 0 14px}
+.teacher-info-chip{border:2px solid var(--border);border-radius:999px;padding:6px 12px;font-weight:600}
+.teacher-info-here{border-color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.teacher-info-here-label{font-weight:700}
+.teacher-info-arrow{font-weight:700}
+.teacher-info-line{font-size:1.08em;line-height:1.45;margin:0}
+html[data-easy="on"] .info-circle{width:36px;height:36px;min-width:36px}
+html[data-easy="on"] .info-circle-dock{width:28px;height:28px;min-width:28px}
+
+.info-circle{vertical-align:middle;margin-left:6px}
+.seed-pill-row .info-circle,.learn-more-wrap .info-circle{margin-left:8px}
