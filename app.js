@@ -1,3 +1,4 @@
+/* Friction review v834 (Joshua Dec 30 2026 tapped Fix what's real, review 78 static-only): Doctrine caveat once (subtitle + lens fold, duplicate line rests); Journal overflow grouped Exports/Locks, backup warning only after a note exists; Journal duplicate verse-insert rests (+Current Verse covers reading place and Listen verse), chapter note button named @chapter true; Settings Plain sense only + ? lesson marks home in Word panel group, Study marks + Clean page in Reading page; Guide Find an answer stands before More about Radar fold (Acts 17:11 / Or Matthew 6:33 choice stands). Static technical notice already noscript-only, Backup one Export road, Guided locks, Search - verified standing, untouched. APK 1.0.68/v834. Cache v834. */
 /* Root more door v833 (Joshua Dec 30 2026 screenshot Acts 17:18 philosophers Root Expand: "At the bottom here. Needs to say more roots in Reference. Branch has it already. Check Guided mode also"): Expand Root ends with More roots in Reference, mirroring Branch; Guided Root ends with More roots in Expand (Open all stands on Word, Branch locked line names its road, so no duplicate there); Word onward is the dock, Fruit is the end - no doors added there. APK 1.0.67/v833. Cache v833. */
 /* Doctrine Read back v832 (Joshua Dec 30 2026 screenshot Follow the Doctrine, "The Read is broken. No way back"): Study section popup snapshot names its node, Back re-presents that exact popup/scroll; jump closes every popup layer; return pill says Back and never stretches under hidden header. Siblings Doctrine/Topical/Plans/Trails/Garden/Ebooks/Concordance same road. APK 1.0.66/v832. Cache v832. */
 /* Guide beside Build v831 (Joshua Dec 30 2026 screenshot: Guide seed bottom left cut off behind tabs, "I can't get to it. Put it next to Build. Seems like a better spot for it"): Guide stands in Settings head row beside Build, same popup/return; phone Settings sheet reserves tab-bar clear room so no seed hides behind tabs. APK 1.0.65/v831. Cache v831. */
@@ -5229,9 +5230,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 833;
-const ANDROID_RELEASE = "1.0.67"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 833;
+const RADAR_BUILD = 834;
+const ANDROID_RELEASE = "1.0.68"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 834;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -10296,7 +10297,15 @@ function paintLastBackup() {
     if (el) el.textContent = t;
   };
   set("settingsLastBackup", health);
-  set("journalLastBackup", text);
+  /* Friction v834: Journal backup warning stands
+     only once a note exists (or a backup does). */
+  const jl = document.getElementById("journalLastBackup");
+  if (jl) {
+    const show = !!backupSafetyState().lastExportAt ||
+      meaningfulJournalCount(journalEntriesRaw()) > 0;
+    jl.textContent = show ? " \u00b7 " + text : "";
+    jl.classList.toggle("hidden", !show);
+  }
   set("settingsBackupStatus", health);
   set("settingsBackupStatusTop", health);
   const tog = document.getElementById(
@@ -12265,12 +12274,18 @@ function paintReadWhisper() {
   const readVisible = !$("view-read").classList.contains("hidden");
   /* Welcome pulse v133: the prompt rests while a
      guided walk runs — coach and pulse never fight. */
-  els.readWhisper.classList.toggle("hidden",
+  const whisperHidden =
     !!hints.read || !readVisible || !!walk ||
     inAppBannerStanding() ||
     firstChapterActive() || firstChapterDoneShowing ||
     (typeof deepLinkLanding !== "undefined" &&
-      deepLinkLanding));
+      deepLinkLanding);
+  els.readWhisper.classList.toggle("hidden", whisperHidden);
+  /* Friction v834 second review: tap-any-word
+     carries first open; legend rests beneath it. */
+  const legend = document.getElementById("marksLegend");
+  if (legend) legend.classList.toggle(
+    "legend-rests-whisper", !whisperHidden);
 }
 /* Welcome pulse v133: soft pulse on "created" —
    outline + weight, never color alone. Three
@@ -13607,7 +13622,7 @@ if (els.themeToggle) els.themeToggle.addEventListener("click", () => {
    Text size, Bold text, Level, Easy reading, Prose reading - so updates
    stop moving muscle memory; verify pins the order. One-line change note
    shows only when this copy is newer than the last one seen here. */
-const CHANGE_NOTE = "New in this copy: Read from Follow the Doctrine and the other Study sections brings you Back to that exact popup and place \u2014 no starting over."; /* Doctrine Read back v832 */ /* Settings v775: one combined status line */
+const CHANGE_NOTE = "New in this copy: Guide Find an answer stands sooner, Journal menu grouped Exports and Locks, and duplicate lines rest \u2014 less friction, same roads."; /* Friction review v834 */ /* Settings v775: one combined status line */
 (function paintChangeNote(){
   try {
     const seen = Number(localStorage.getItem("radar.seenBuild") || 0);
@@ -13660,7 +13675,7 @@ const CONTROL_HOMES = { Level: "Settings", "Text size": "Settings", Offline: "Se
   const keep=keepIds.map(id=>{const e=document.getElementById(id);return e&&e.closest(".settings-switch-row,.settings-core-row");}).filter(Boolean);
   const note=document.getElementById("diveModeNote");
   const adv=document.getElementById("settingsAdvancedBody");
-  const toggles=adv&&adv.querySelector(".settings-toggles");
+  const toggles=adv&&adv.querySelector(".settings-reading-toggles");
   [...reading.children].forEach(el=>{
     if(!keep.includes(el)&&el!==note&&toggles)
       toggles.insertBefore(el,toggles.firstChild);
@@ -23863,8 +23878,9 @@ function openVersePill(v, numEl) {
       () => btn.setAttribute("aria-expanded", "false"));
   });
   if (typeof diveMode === "undefined" || diveMode !== "kid") {
-    mk("Compare KJV", "Compare the King James Version beside the BSB for " +
+    const cmpBtn = mk("Compare KJV", "Compare the King James Version beside the BSB for " +
       ref, btn => openCompareKJV(pill, b, c, v, ref, btn));
+    cmpBtn.classList.add("verse-compare-btn");
     /* One-time onboarding v434 (Joshua Dec 27
        2026 12:50 PM): first verse-number tap
        carries one quiet line pointing at
@@ -23948,12 +23964,13 @@ function openVersePill(v, numEl) {
         }, 1800);
       });
   });
-  mk("✎ + Note", "Write a journal note on " + ref, () => {
+  const noteBtn = mk("✎ + Note", "Write a journal note on " + ref, () => {
     closeVersePill();
     showView("journal");
     setJournalMode("note");
     prefillJournalContext(ref);
   }, !listenSupported);
+  noteBtn.classList.add("verse-note-btn");
   /* Top-10 take v498 (Joshua Dec 28 2026
      6:30 AM): secondary verse actions rest
      behind one More pill, same fold pattern
@@ -30671,12 +30688,23 @@ function applySimplePanel(node) {
   if (heb && !root.body.querySelector(".root-head-line")) {
     const headLine = document.createElement("p");
     headLine.className = "root-head-line";
-    headLine.textContent = [...heb.childNodes]
+    const headText = [...heb.childNodes]
       .filter(n => n.nodeType === 3 || !(n.classList && n.classList.contains("micro-tip-wrap")))
       .map(n => n.textContent).join(" ").trim()
       .replace(/\s+/g, " ").slice(0, 120);
+    /* Friction v834: original first, counts/source
+       quiet on the second line. */
+    const cut = headText.indexOf(" \u00b7 ");
+    if (cut > 0) {
+      headLine.append(document.createTextNode(
+        headText.slice(0, cut)));
+      const meta = document.createElement("span");
+      meta.className = "root-head-meta";
+      meta.textContent = headText.slice(cut + 3);
+      headLine.appendChild(meta);
+    } else headLine.textContent = headText;
     headLine.setAttribute("aria-label",
-      "Original word: " + headLine.textContent);
+      "Original word: " + headText);
     root.body.prepend(headLine);
   }
   showOnly("seed"); /* Panel v811: Plain sense only first */
@@ -50785,7 +50813,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v833";
+const OFFLINE_CACHE = "radar-reference-completion-v834";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

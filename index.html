@@ -106,7 +106,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
            control keeps its id and handler. -->
       <div id="settingsBuildInfo" class="settings-build-info hidden">
         <p class="note hidden" id="changeNote" role="status"></p>
-        <p class="note" id="settingsBuildNote">This copy: Web v833. Android 1.0.67 carries Web v833 — the same build, no skew. Scripture and your place are unaffected.</p>
+        <p class="note" id="settingsBuildNote">This copy: Web v834. Android 1.0.68 carries Web v834 — the same build, no skew. Scripture and your place are unaffected.</p>
       </div>
       <p class="settings-group-head">Everyday reading — text size and Level first</p> <!-- Settings v790/v796 -->
       <div id="settingsReadingBody" class="settings-reading-open settings-core" role="group" aria-label="Reading settings">
@@ -179,7 +179,6 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
            opens its own capped popup; nothing expands
            inline. Close returns to the seed exact. -->
       <div id="settingsSeedsGrid" class="settings-seeds-grid" role="group" aria-label="Settings sections">
-      <button id="settingsBackupStatusPill" class="settings-seed-pill settings-backup-status-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup status</strong><span id="settingsBackupStatusTop">Never backed up</span></button>
       <button id="settingsAdvancedBtn" class="settings-seed-pill settings-advanced-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsAdvancedBody"><strong>Word Panel &amp; Marks</strong><span id="settingsWordPanelStatus">Guided · Marks off</span><span class="settings-seed-sub">Theme · Marks · Writing</span></button>
       <div id="settingsAdvancedBody" class="settings-advanced-body hidden">
       <!-- Classroom options v214 (Joshua, Dec 25 2026,
@@ -195,25 +194,27 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="classroomOpenBtn" class="btn aa-half classroom-option" type="button" aria-pressed="true" aria-label="Word Panel classroom: Everything open (chosen)">✓ Everything open</button>
       </div>
       <p class="aa-note settings-advanced-note" id="classroomNote" role="status">Scripture never locks.</p>
-      <p class="settings-group-head">Reading page — marks and clean reading</p>
-      <div class="settings-toggles" role="group" aria-label="Quick switches">
-      <div class="settings-switch-row">
-        <span class="settings-switch-label" id="studyMarksToggleLabel">Study marks <span class="settings-effect">traced underlined, untraced dotted</span></span>
-        <button id="studyMarksToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="studyMarksToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
-      </div>
-      <div class="settings-switch-row">
+      <div class="settings-toggles" role="group" aria-label="Word panel switches">
+<div class="settings-switch-row">
         <span class="settings-switch-label" id="readerModeToggleLabel">Plain sense only — word panel shows meaning only</span>
         <button id="readerModeToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="readerModeToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
-      <div class="settings-switch-row">
-        <span class="settings-switch-label" id="readersViewToggleLabel">Clean page — page clean, no marks</span>
-        <button id="readersViewToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="readersViewToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
-      </div>
-      <div class="settings-switch-row">
+<div class="settings-switch-row">
         <span class="settings-switch-label" id="questionSwitchLabel">? lesson marks</span>
         <button id="questionSwitch" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="questionSwitchLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
       </div>
       </div>
+      <p class="settings-group-head">Reading page — marks and clean reading</p>
+      <div class="settings-toggles settings-reading-toggles" role="group" aria-label="Reading page switches">
+      <div class="settings-switch-row">
+        <span class="settings-switch-label" id="studyMarksToggleLabel">Study marks <span class="settings-effect">traced underlined, untraced dotted</span></span>
+        <button id="studyMarksToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="studyMarksToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
+      </div>
+            <div class="settings-switch-row">
+        <span class="settings-switch-label" id="readersViewToggleLabel">Clean page — page clean, no marks</span>
+        <button id="readersViewToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="readersViewToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
+      </div>
+            </div>
       <p class="aa-note">Both show the exact BSB text — Plain sense only quiets the word panel, Clean page quiets the page.</p>
       <p class="settings-group-head">Writing &amp; feel — prompts and display</p>
       <div class="settings-toggles" role="group" aria-label="Writing and feel switches">
@@ -251,15 +252,16 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       <div class="settings-seeds settings-summary-rows" role="group" aria-label="Settings sections">
         <button id="settingsListenSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Listen</strong><span id="settingsListenStatus">Normal speed</span></button>
         </div>
-      <div class="settings-seeds settings-summary-rows" role="group" aria-label="Your copy sections">
-        <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup &amp; Portability</strong><span id="settingsBackupStatus">Never backed up · Auto-save off</span></button>
-        <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline Library &amp; Install</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
-        </div>
       <div class="settings-seeds settings-summary-rows" role="group" aria-label="Help and credits sections">
         <button id="settingsSourcesSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Sources, Audit &amp; Requests</strong><span id="settingsSourcesStatus">BSB · public domain / CC BY</span><span class="settings-seed-sub">Licenses · credits</span></button>
         <button id="settingsRequestSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Make a request</strong><span>Ideas · problems</span></button>
         <button id="settingsAuditorSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Auditor &amp; Legal Specs</strong><span>Technical details</span></button>
       </div>
+      <button id="settingsBackupStatusPill" class="settings-seed-pill settings-backup-status-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup status</strong><span id="settingsBackupStatusTop">Never backed up</span></button>
+      <div class="settings-seeds settings-summary-rows" role="group" aria-label="Your copy sections">
+        <button id="settingsBackupSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Backup &amp; Portability</strong><span id="settingsBackupStatus">Never backed up · Auto-save off</span></button>
+        <button id="settingsOfflineSeed" class="settings-seed-pill" type="button" aria-haspopup="dialog" aria-expanded="false"><strong>Offline Library &amp; Install</strong><span id="settingsOfflineStatus">Offline: checking…</span></button>
+        </div>
       </div><div id="aaSettingsOffline" class="settings-popup-bodies">
       <div id="settingsJournalBody" class="settings-popup-body hidden">
         <p class="note" id="settingsJournalLockNote">PIN is a screen lock only. A journal passphrase seals the journal on this device. Neither unlocks the other, and neither opens a backup file.</p>
@@ -1351,7 +1353,7 @@ What happened, or what I wish for:</textarea>
       <div class="capture-actions note-footer">
         <div class="note-footer-left">
           <button id="chapterNoteRef" class="btn ref-insert-btn" type="button"
-            aria-label="Insert reference to this chapter">@verse</button>
+            aria-label="Insert reference to this chapter">@chapter</button>
           <button id="chapterNoteCurrent" class="btn current-verse-btn" type="button"
             aria-label="Insert the current verse">+ Current Verse</button>
           <button id="chapterNoteVoice" class="btn note-voice-btn hidden" type="button"
@@ -1388,7 +1390,6 @@ What happened, or what I wish for:</textarea>
       <div id="studyPlace" class="study-place">
         <p class="study-place-label">Your place in Scripture</p>
         <p class="study-place-ref" id="studyPlaceRef">Matthew 6:33</p>
-        <p class="study-place-path">Scripture → Understanding → Response</p>
         <div class="study-place-roads">
           <button class="btn primary study-place-road" type="button" data-study-place="read">★ Continue Reading — Matthew 6:33</button>
           <button class="btn study-place-road" type="button" data-study-place="dig">Tap a word in Read</button>
@@ -1401,8 +1402,7 @@ What happened, or what I wish for:</textarea>
            then four doors only. Every seed waits
            whole inside its door; summary on the
            face, aria-expanded, nothing removed. -->
-      <p class="note" id="studyOrderNote">Doors are ordered for your Level.</p> <!-- Study v697 subtraction: taxonomy sentence cut, door summaries carry it -->
-      <div class="study-doors" role="group" aria-label="Study doors" aria-describedby="studyOrderNote">
+      <div class="study-doors" role="group" aria-label="Study doors">
       <section class="study-door" data-study-door="begin">
         <button class="study-door-head" type="button" data-study-door-btn="begin"
           aria-expanded="false" aria-controls="studyDoor-begin">
@@ -1670,9 +1670,6 @@ What happened, or what I wish for:</textarea>
            five lines stay Joshua's verbatim. -->
       <!-- Layered v156: one calm line stands; the
            full lens note folds one tap deeper. -->
-      <p class="note doctrine-lens-note">About these five: one
-        plain summary, not a creed — check each line against
-        its anchor verses below.</p>
       <details class="honesty-fold">
         <summary>About this lens</summary>
         <p class="note">About these five: they are one plain
@@ -1768,10 +1765,10 @@ What happened, or what I wish for:</textarea>
            running search folds the starters away so
            results own the screen; Clear restores them. -->
       <div id="searchHinge" class="search-hinge"></div>
-      <p id="searchStatus" class="note" role="status"></p>
       <!-- Guide bar off v316 (Joshua Dec 26, 2026 ~3:08 AM): no tab Guide dock; top Guide opens full Guide, Settings Guide seed popup. -->
     </div>
     <div id="searchResults"></div>
+      <p id="searchStatus" class="note" role="status"></p>
   </section>
 
   <section id="view-lemma" class="view hidden" hidden aria-hidden="true" inert>
@@ -1818,10 +1815,12 @@ What happened, or what I wish for:</textarea>
             aria-label="Journal export and more">••• More</button>
           <div id="journalOverflowMenu" class="journal-overflow-menu hidden" role="menu"
             aria-label="Journal export">
+            <p class="journal-overflow-head" aria-hidden="true">Exports</p>
             <button id="journalExportMd" class="btn secondary-action" type="button" role="menuitem">Keep a copy — readable (.md)</button>
             <button id="journalExportMatching" class="btn secondary-action hidden" type="button" role="menuitem">Export matching entries (.md)</button>
             <button id="journalShareMd" class="btn secondary-action hidden" type="button" role="menuitem">Share journal</button>
             <button id="journalExportBackup" class="btn secondary-action" type="button" role="menuitem">Keep a copy — restore on a new phone (.json)</button>
+            <p class="journal-overflow-head" aria-hidden="true">Locks</p>
             <button id="journalLockSet" class="btn secondary-action" type="button" role="menuitem">Lock screen with a PIN — set</button>
             <button id="journalLockNow" class="btn secondary-action hidden" type="button" role="menuitem">Lock screen now (PIN)</button>
             <button id="journalLockRemove" class="btn secondary-action hidden" type="button" role="menuitem">Remove screen-lock PIN</button>
@@ -1830,23 +1829,6 @@ What happened, or what I wish for:</textarea>
             <button id="journalEncryptRemove" class="btn secondary-action hidden" type="button" role="menuitem">Remove journal encryption</button>
           </div>
         </div>
-      </div>
-      <div class="journal-privacy-row">
-        <p class="note journal-privacy-line">Saved on this device
-          · <span id="journalLockState">journal open on this device</span> · <span id="journalLastBackup">Never
-          backed up</span></p>
-        <details class="honesty-fold journal-privacy-fold">
-          <summary>Learn more</summary>
-          <p class="note">Saved on this device. PIN = screen
-            lock, not encryption (Guide → Backup holds the
-            whole). If you tap
-            🎙 Speak, the browser's dictation may send your voice
-            to the browser maker's service to make text; Radar
-            stores no audio, and you can type instead. An exported
-            .json backup is plain readable — anyone who has it can
-            read or import it — so store it somewhere private,
-            like the journal itself.</p>
-        </details>
       </div>
       <!-- Backup milestone v514: quiet single
            line inside Journal at 3 saved notes
@@ -1901,8 +1883,6 @@ What happened, or what I wish for:</textarea>
       <textarea id="journalText" rows="3" placeholder="Write a note…"></textarea>
       <div id="journalRefSuggest" class="journal-ref-suggest hidden" role="group" aria-label="Verse reference suggestions"></div>
       <div class="journal-add-row">
-        <button id="journalRefInsert" class="btn secondary-action ref-insert-btn" type="button"
-          aria-label="Insert reference to where you are reading">@verse</button>
         <button id="journalCurrentVerse" class="btn secondary-action current-verse-btn" type="button"
           aria-label="Insert the current verse">+ Current Verse</button>
         <button id="journalVoice" class="btn secondary-action note-voice-btn hidden" type="button"
@@ -1913,6 +1893,23 @@ What happened, or what I wish for:</textarea>
         <button id="journalSave" class="btn primary note-save-btn" type="button"
           aria-label="Save">Save</button>
         <p id="journalStatus" class="note journal-save-status" role="status"></p>
+      </div>
+      <div class="journal-privacy-row">
+        <p class="note journal-privacy-line">Saved on this device
+          · <span id="journalLockState">journal open on this device</span><span id="journalLastBackup"> · Never
+          backed up</span></p>
+        <details class="honesty-fold journal-privacy-fold">
+          <summary>Learn more</summary>
+          <p class="note">Saved on this device. PIN = screen
+            lock, not encryption (Guide → Backup holds the
+            whole). If you tap
+            🎙 Speak, the browser's dictation may send your voice
+            to the browser maker's service to make text; Radar
+            stores no audio, and you can type instead. An exported
+            .json backup is plain readable — anyone who has it can
+            read or import it — so store it somewhere private,
+            like the journal itself.</p>
+        </details>
       </div>
       <button id="checkinReturnLink" class="btn help-link hidden"
         type="button">← Back to Follow the Doctrine</button>
@@ -1954,32 +1951,7 @@ What happened, or what I wish for:</textarea>
           <li>Open <strong>Root — original word</strong>.</li>
           <li><strong>Save to Journal</strong> — done. Skip anytime; Scripture is never locked.</li>
         </ol>
-        <details class="honesty-fold" id="guideStartMore">
-          <summary>More about Radar</summary>
-          <details class="honesty-fold" id="top20Honest"><summary>Honest limits</summary>
-            <ul class="bullet-list">
-              <li>Reminders stay optional. No cloud sync — a backup file moves your copy.</li>
-              <li>Listen voice and lock-screen play depend on your device.</li>
-              <li>Kept offline files can be cleared by the browser.</li>
-              <li>Real-reader and screen-reader journeys are still open — not called proven.</li>
-            </ul>
-          </details>
-          <p class="note"><button class="btn secondary-action" type="button" data-settings-link="build">Build and changes → Settings</button></p>
-          <details class="honesty-fold">
-            <summary>Levels — one goal each</summary>
-            <ul class="bullet-list level-lines"><!-- Guide v792 one line each -->
-              <li><strong>Kid</strong> — retell the story.</li>
-              <li><strong>Guided</strong> — learn the tools.</li>
-              <li><strong>Expand</strong> — study one word whole.</li>
-              <li><strong>Reference</strong> — trace the evidence yourself.</li>
-            </ul>
-            <p class="note">Depth only, never maturity. Move freely; BSB words never change. No streaks.</p>
-          </details>
-          <section class="guide-mission" aria-label="Our mission">
-            <h3>Mission</h3>
-            <p><strong>Help everyday readers know what the Bible
-              actually says — and live it.</strong></p>
-          </section>
+      </section>
         </details>
       </section>
       <!-- Mode walks v72 (Joshua, Dec 24 2026, 11:54 AM:
@@ -2036,7 +2008,32 @@ What happened, or what I wish for:</textarea>
         </details>
       </div>
       <div id="guideSearchResults" class="guide-search-results hidden" role="group" aria-label="Matching Guide answers"></div>
-      <!-- Guide Trail below answers v382 (Meta fresh audit, Joshua Dec 26 2026 9:27 PM): mission, principles, Find an answer lead; Word Walks, Trail, Settings stand below, so help comes before leaving Radar. -->
+        <details class="honesty-fold" id="guideStartMore">
+          <summary>More about Radar</summary>
+          <details class="honesty-fold" id="top20Honest"><summary>Honest limits</summary>
+            <ul class="bullet-list">
+              <li>Reminders stay optional. No cloud sync — a backup file moves your copy.</li>
+              <li>Listen voice and lock-screen play depend on your device.</li>
+              <li>Kept offline files can be cleared by the browser.</li>
+              <li>Real-reader and screen-reader journeys are still open — not called proven.</li>
+            </ul>
+          </details>
+          <p class="note"><button class="btn secondary-action" type="button" data-settings-link="build">Build and changes → Settings</button></p>
+          <details class="honesty-fold">
+            <summary>Levels — one goal each</summary>
+            <ul class="bullet-list level-lines"><!-- Guide v792 one line each -->
+              <li><strong>Kid</strong> — retell the story.</li>
+              <li><strong>Guided</strong> — learn the tools.</li>
+              <li><strong>Expand</strong> — study one word whole.</li>
+              <li><strong>Reference</strong> — trace the evidence yourself.</li>
+            </ul>
+            <p class="note">Depth only, never maturity. Move freely; BSB words never change. No streaks.</p>
+          </details>
+          <section class="guide-mission" aria-label="Our mission">
+            <h3>Mission</h3>
+            <p><strong>Help everyday readers know what the Bible
+              actually says — and live it.</strong></p>
+          <!-- Guide Trail below answers v382 (Meta fresh audit, Joshua Dec 26 2026 9:27 PM): mission, principles, Find an answer lead; Word Walks, Trail, Settings stand below, so help comes before leaving Radar. -->
       <details class="guide-more">
         <summary>More</summary>
       <div class="help-settings-links" role="group"
@@ -2143,7 +2140,7 @@ What happened, or what I wish for:</textarea>
         <p class="note" data-bulletized="1">• <strong>Verses the BSB leaves blank.</strong> Sixteen verses stand blank in the BSB because the earliest manuscripts do not carry them. The KJV carries them, and Compare KJV says so plainly instead of hiding the difference.</p>
         <p class="note" data-bulletized="1">• <strong>Psalm titles.</strong> Where the KJV carries a title above a psalm, Compare KJV shows it labeled above verse 1 — never counted as a verse.</p>
         <p class="note" data-bulletized="1">• <strong>Word-by-word.</strong> Each English word with the Hebrew or Greek behind it. In Reference, a word study's <strong>Original order · word structure (morphology)</strong> shows the verse in original word order with each word's grammar. Untraced words say so plainly — nothing guessed.</p>
-        <p class="note" data-bulletized="1">• <strong>Plain sense only.</strong> Settings → Word Panel &amp; Marks seed → Reading page seed → Plain sense only: a clean page (no verse numbers, headings, or study marks), and tapping a word shows the word and its Plain sense only — no Strong's, Root, or Save foot. Untraced words still say so plainly, never guessed. Turn it off and Kid · Guided · Expand · Reference returns whole.</p>
+        <p class="note" data-bulletized="1">• <strong>Plain sense only.</strong> Settings → Word Panel &amp; Marks seed → Word panel seed → Plain sense only: a clean page (no verse numbers, headings, or study marks), and tapping a word shows the word and its Plain sense only — no Strong's, Root, or Save foot. Untraced words still say so plainly, never guessed. Turn it off and Kid · Guided · Expand · Reference returns whole.</p>
         <p class="note" data-bulletized="1">• <strong>Companion · Clean page.</strong> The Berean Reader's Bible idea on Radar's exact BSB words: Settings → Word Panel &amp; Marks seed → Reading page seed → Clean page rests verse numbers, editorial headings, and surrounding chrome for distraction-free clean reading; place, Prev/Next, Listen, Settings, and the eye exit stand. Every word still taps; tap the eye to exit and bring everything back.</p>
       </details>
       <details class="faq-details">

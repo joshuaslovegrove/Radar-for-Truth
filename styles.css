@@ -9137,3 +9137,15 @@ html[data-easy="on"] .settings-seeds-grid .settings-seed-pill{min-height:72px}
    when header/tabs hide — top rests, height is its own. */
 body.header-hidden .return-bar{top:auto;height:auto}
 .return-bar{height:auto;align-self:end}
+
+/* Friction v834: Journal overflow groups. */
+.journal-overflow-head{margin:4px 6px 0;color:var(--muted);font-weight:bold;font-size:.85em;letter-spacing:.04em;text-transform:uppercase}
+/* Friction v834 second review: quiet admin/resting. */
+.legend-rests-whisper{display:none}
+.root-head-meta{display:block;font-size:.78em;font-weight:600;color:var(--muted);margin-top:2px}
+.verse-pill .verse-pill-head{order:-4}
+.verse-pill .verse-pill-btn.primary{order:-3}
+.verse-pill .verse-compare-btn{order:-2}
+.verse-pill .verse-note-btn{order:-1}
+.study-door-summary{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.guide-more>summary,.guide-topics>summary{font-weight:600}

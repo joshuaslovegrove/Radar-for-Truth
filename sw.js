@@ -1,4 +1,4 @@
-/* Root more door v833: Expand Root ends More roots in Reference; Guided Root More roots in Expand. Cache v833. */
+/* Root more door v833: Expand Root ends More roots in Reference; Guided Root More roots in Expand. Cache v834. */
 /* Guide beside Build v831: Guide in Settings head row, tab-bar clear room. Cache v831. */
 /* Study seeds v829: Study doors open capped popups, less scrolling. Cache v829. */
 /* Cognitive quiet v827: Compare hierarchy, Word-by-word grouping, picker anchor. Cache v827. */
@@ -1036,7 +1036,7 @@
      so a stale capture heals itself on the next online load,
    - big data files (books, traced lexicons, word index) stay
      cache-first once loaded, for fast offline reading. */
-const CACHE = "radar-reference-completion-v833";
+const CACHE = "radar-reference-completion-v834";
 const CORE = [
   "index.html", "styles.css", "app.js", "manifest.json", "icon.svg",
   /* icon-192.png / icon-512.png are listed in the manifest
@@ -1116,7 +1116,7 @@ self.addEventListener("activate", e => {
          claim() already fired. */
       try {
         client.postMessage({ type: "radar-build-active",
-          build: 833 });
+          build: 834 });
       } catch (e) { /* tab already gone */ }
     })).catch(() => {})));
 });
