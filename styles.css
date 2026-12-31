@@ -9209,6 +9209,10 @@ body{overflow-x:clip}
   .guide-print-sub,.guide-print-ref{font-style:italic}
 }
 
+/* Definition first v844: definition under badge, one quiet line. */
+.align-top-slot{margin-top:10px}
+.align-top-slot .align-slot{margin-top:0}
+.align-quiet-line{margin-top:10px}
 /* Aligned definition plain v843: definition stands
    plain in Word stage; glance heading never clipped
    under the dock. */

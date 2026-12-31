@@ -12311,4 +12311,6 @@ Guide seeds pilot v838: The Talents (Stewardship 3) draft read-by-seeds in its L
 
 Guides category tap v837: category to study to Open PDF/Print chain fixed (swap onClose rested during swap, Close walks back exact; WebView Open PDF download fallback). Guides & Threads shelf v836: 108 Joshua Lovegrove BSB guides (Thread Studies, topical guides, Five Threads, five series, standalone, New Believer print) in Study Library with Open PDF and Print, lazy per-study, Full Reference offline only (395 files, about 118 MB, 387 pinned digests), Core untouched. Word studies, bundles, Bible Study Library volumes, cards and activity packs rest out.
 
+Definition first v844 (Joshua Dec 31 2026: Yes, then "Don't need wall of text"): untraced aligned definition stands plain first under the Not yet traced badge, one quiet line below it (Aligned in this verse, not form-traced — explanation in the seed), full explanation, source note, and dig road rest in the alignment seed; empty-state and why-note rest when a definition stands. Kid rests, supplied/no-alignment honest one line. Cache v844.
+
 Offline library: 503 files total with the 8 shell files, 495 pinned digests.

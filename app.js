@@ -1,3 +1,4 @@
+/* Definition first v844 (Joshua Dec 31 2026 Yes + "Don't need wall of text"): aligned definition plain first under Not yet traced badge, one quiet line, explanation rest in alignment seed. APK 1.0.78/v844. Cache v844. */
 /* Aligned definition plain v843 (Joshua Dec 31 2026 screenshot Acts 17:5 formed Expand: Word stage said no meaning shown, alignment seed buried in Root, heading clipped): aligned definition stands plain in Word stage, copy names it, glance heading clear room. APK 1.0.77/v843. Cache v843. */
 /* Aligned definitions v842 (Joshua Dec 31 2026 tapped Show aligned definitions): untraced aligned words show original + STEPBible gloss + Strong definition inside existing alignment seed, labeled aligned in this verse not form-traced, phrase whole per occurrence; Kid rests, supplied/no-alignment honest. APK 1.0.76/v842. Cache v842. */
 /* First stage v841 (Joshua Dec 31 2026 screenshot, Acts 17:11 eagerness Guided, "seems untraced words do that"): untraced dock Word/First/Fruit - showOnly("first") hid glance and every door (no door keyed first), blank body. First now shows the Root door behind its First mention popup; dock tap opens that popup; Close lands on honest untraced content. Swept Guided/Expand/Reference/Kid. APK 1.0.75/v841. Cache v841. */
@@ -5239,9 +5240,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 843;
-const ANDROID_RELEASE = "1.0.77"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 843;
+const RADAR_BUILD = 844;
+const ANDROID_RELEASE = "1.0.78"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 844;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -31088,6 +31089,8 @@ function applySimplePanel(node) {
       child.classList.contains("align-none-caution") ||
       (untraced && (child.classList.contains("untraced-badge-row") ||
         child.classList.contains("meaning") ||
+        child.classList.contains("align-quiet-line") ||
+        child.classList.contains("align-top-slot") ||
         child.classList.contains("align-slot")));
     if (!keep) move(root.body, child);
   });
@@ -42003,9 +42006,7 @@ function appendAlignedDefinition(host, num, phrase) {
       "KJV renderings: " + str.k);
     if (!gloss && !str) parts.push(
       "No bundled definition stands for this number yet.");
-    parts.push("This definition belongs to this " +
-      "occurrence\u2019s aligned original word; the same " +
-      "English word can render other roots elsewhere.");
+    /* v844: occurrence caution rests in seed. */
     box.textContent = parts.join(" ");
   });
   return box;
@@ -42096,13 +42097,19 @@ function appendAlignment(parent, word) {
             }), "chip untraced-dig-chip"));
         });
         pill.body.appendChild(rowEl);
-        /* v843: definitions stand plain in Word
-           stage, not only inside the seed. */
+        /* v844: definitions first, before seed. */
+        const defHost = document.createElement("div");
+        defHost.className = "align-plain-definition";
         hits.forEach(h => {
-          if (h.span.num) appendAlignedDefinition(slot,
+          if (h.span.num) appendAlignedDefinition(defHost,
             h.span.num, toks.slice(h.span.start,
               h.span.end + 1).join(" "));
         });
+        const pillRow = pill.body.closest(".seed-pill-body")
+          ?.previousElementSibling;
+        if (pillRow && pillRow.parentNode === slot)
+          slot.insertBefore(defHost, pillRow);
+        else slot.prepend(defHost);
         return "ambiguous";
       }
     }
@@ -42340,10 +42347,8 @@ function renderPlainWord(word) {
       "have not traced it yet \u2014 checked its root " +
       "in the Bible's first language \u2014 so we will " +
       "not guess what it means."
-    : "Traced means this word's Hebrew or Greek " +
-      "root has been verified. This word has not " +
-      "been verified yet, so no meaning is shown " +
-      "\u2014 we will not guess.";
+    : "Not form-traced yet \u2014 checking this " +
+      "verse\u2019s alignment\u2026";
   /* Kid gating v78: an untraced Kid dive carries no
      badge/count/search machinery — same calm shape as
      a traced Kid dive, story card included. Kid
@@ -42458,8 +42463,13 @@ function renderPlainWord(word) {
      paragraph moved into the ? explainer above —
      the glance surface keeps one calm meaning
      line and the dig row. */
-  glance.append(h, badgeRow, p);
-  glance.appendChild(untracedEmptyState());
+  /* v844: definition first under badge; one quiet
+     line below it, explanation rest in seed. */
+  const alignHost = document.createElement("div");
+  alignHost.className = "align-top-slot";
+  glance.append(h, badgeRow, alignHost, p);
+  const emptyState = untracedEmptyState();
+  glance.appendChild(emptyState);
   if (smallNote) glance.appendChild(smallNote);
   /* Who & Where v334: an untraced name or
      place still gets its background card
@@ -42467,21 +42477,22 @@ function renderPlainWord(word) {
   if (/^[A-Z]/.test(word) && !walk) {
     appendWhoWhereCard(glance, bareForm(word), [word]);
   }
-  appendAlignment(glance, word).then(found => {
+  appendAlignment(alignHost, word).then(found => {
     if (!glance.isConnected) return;
     if (found === "aligned" || found === "ambiguous") {
-      p.textContent = "Not form-traced yet \u2014 its root " +
-        "has not been verified as a form. But in this " +
-        "verse the translators aligned it to an " +
-        "original word, and that word\u2019s definition " +
-        "stands below, labeled aligned, not traced. " +
-        "Nothing beyond that is guessed.";
+      p.className = "note align-quiet-line";
+      p.textContent = "Aligned in this verse, not " +
+        "form-traced \u2014 explanation in the seed.";
+      emptyState.remove();
+      if (smallNote) smallNote.remove();
     } else if (found === "supplied") {
-      p.textContent = "Not form-traced yet. In this " +
-        "verse this is supplied English \u2014 no " +
-        "separate original word stands behind it, " +
-        "so no definition is claimed. We will not guess.";
+      p.className = "note align-quiet-line";
+      p.textContent = "Supplied English in this verse " +
+        "\u2014 no separate original word, nothing guessed.";
     } else {
+      p.className = "note align-quiet-line";
+      p.textContent = "Not form-traced yet \u2014 no " +
+        "aligned definition stands here; nothing guessed.";
       appendVerseMatch(glance, word);
     }
   });
@@ -51711,7 +51722,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v843";
+const OFFLINE_CACHE = "radar-reference-completion-v844";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
