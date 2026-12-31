@@ -1,3 +1,4 @@
+/* Guides & Threads shelf v836: 108 Joshua BSB guides in Study Library, category/study seeds, Open PDF + Print, lazy, Full offline only. APK 1.0.70/v836. Cache v836. */
 /* Audit v835 seed/popup state machine (Joshua Dec 30 2026 tapped Run that audit, Meta plan; settled seed popups audited for return fidelity only, no redesign): rapid double-tap seed/Close rests one level (350ms transition guard); Echoes cycle A>B>A truncates instead of stacking identical steps; Back prev-chain reopens each level's popup at depth 3; Study door parent survives section navigation (Quiet Read + presented sections, Back then Close lands door exact); 320px 160% Bold overflow wraps (Read overview/legend/book-flow/panel head/Study doors, panel Close on-screen, popup slot never sideways). Capped popup internal scroll stands by settled design, head/Close always reachable. APK 1.0.69/v835. Cache v835. */
 /* Friction review v834 (Joshua Dec 30 2026 tapped Fix what's real, review 78 static-only): Doctrine caveat once (subtitle + lens fold, duplicate line rests); Journal overflow grouped Exports/Locks, backup warning only after a note exists; Journal duplicate verse-insert rests (+Current Verse covers reading place and Listen verse), chapter note button named @chapter true; Settings Plain sense only + ? lesson marks home in Word panel group, Study marks + Clean page in Reading page; Guide Find an answer stands before More about Radar fold (Acts 17:11 / Or Matthew 6:33 choice stands). Static technical notice already noscript-only, Backup one Export road, Guided locks, Search - verified standing, untouched. APK 1.0.68/v834. Cache v834. */
 /* Root more door v833 (Joshua Dec 30 2026 screenshot Acts 17:18 philosophers Root Expand: "At the bottom here. Needs to say more roots in Reference. Branch has it already. Check Guided mode also"): Expand Root ends with More roots in Reference, mirroring Branch; Guided Root ends with More roots in Expand (Open all stands on Word, Branch locked line names its road, so no duplicate there); Word onward is the dock, Fruit is the end - no doors added there. APK 1.0.67/v833. Cache v833. */
@@ -237,7 +238,7 @@
 /* Ease + security v597 (Joshua Dec 29 2026, Gemini strict 7.6/7.6 lowest first, Job 2 of 3): encryption footprint note now names Foundations answers and reflect notes and Guided Trail notes too - personal writing that stood plain beside the sealed journal unnamed; Share backup/journal and Backup + readable copy now say plain readable, anyone with the file can read it, keep it private (only Export warned so, and only the encrypted-unlocked note rode Share); journal passphrase field now offers the password-manager road (new-password on set/change, current-password on unlock, PIN stays off) like the backup password already did, against self-lockout. Fact-checked standing: three secrets named at point of use with no-reset warnings, passphrase change form and status prompt fresh encrypted backup and name older backups keeping their old password, plain Export warns readable and names Export encrypted, Study Begin door open v594, ebook tap rule top v590 and Load & search / Note this page v595, PBKDF2 310k async WebCrypto deriveKey (no main-thread freeze), CSP meta frame-src none with frame-ancestors not claimed (GitHub Pages cannot set that header), journal and drafts sealed v590. Cache v597. */
 /* Reliability + word panel v596 (Joshua Dec 29 2026 2:09 AM, Gemini strict 7.5/7.5 lowest first): storage meter now also measures the saved-words space (journal, place, settings in localStorage) against its small browser ceiling (often about 5-10 MB) and warns while there is still room to export - the origin quota it showed before can read gigabytes while the journal nears refusal. Gesenius/Fuerst/Thayer dated notes now name that they were written before the Dead Sea Scrolls (1946-47) were found, at point of use like Easton/Smith already did. Fact-checked standing: alignment dashed/legend/Root labeled, 372 alignNone caution glance/credit/share, form-traced 79.8/81.1 vs occurrence-aligned 99.8/100 never blended, Nestle-Aland tags + Majority companion counterweight the dated books, Safari eviction named, Listen watchdog/voice-change/role=status, quota refusal + recovery store, atomic PWA. APK lag is Joshua's gate, no APK. Cache v596. */
 /* Lowest priority v595 (Joshua Dec 29 2026 1:57 AM, queued Gemini v593; lowest first — ease/first-time): cold ebook search chip is now one tap — Load & search loads that book shard on the reader's tap, searches its text, and opens the hit page (or the kept place, named, when the words stand nowhere in it); ebook page gains Note this page into Journal, prefilled with book and page, locked journal never prefilled. Fact-checked standing: scrubber already core Settings v594, Prose core + first-run legend, footprint/secrets/quota/dated/speech named, PBKDF2 async WebCrypto, About/APK Joshua gates no APK. Cache v595. */
-/* Lowest first v594 (Joshua Dec 29 2026 1:57 AM: tackle the lowest first — ease 7.4, first-time 7.5): Study Begin door stands open so Quiet Read, Trails, and Plans need no extra tap; chapter scrubber row moves from Advanced to core Settings beside Prose reading; iPhone install names the separate home-screen journal before the steps, not after; install popup points first-timers to Core (about 11 MB) instead of Download All (about 111 MB). Subtraction and shorter roads only, no new chrome, default Read screen untouched. Fact-checked standing: Prose reading already core Settings and on the first-run legend; first-run banners already never stack; three secrets named at point of use; word-panel alignment/dated limits honestly labeled, not fixable by chrome. Cache v594. */
+/* Lowest first v594 (Joshua Dec 29 2026 1:57 AM: tackle the lowest first — ease 7.4, first-time 7.5): Study Begin door stands open so Quiet Read, Trails, and Plans need no extra tap; chapter scrubber row moves from Advanced to core Settings beside Prose reading; iPhone install names the separate home-screen journal before the steps, not after; install popup points first-timers to Core (about 11 MB) instead of Download All (about 121 MB). Subtraction and shorter roads only, no new chrome, default Read screen untouched. Fact-checked standing: Prose reading already core Settings and on the first-run legend; first-run banners already never stack; three secrets named at point of use; word-panel alignment/dated limits honestly labeled, not fixable by chrome. Cache v594. */
 /* Gemini round 4 v593 (Joshua Dec 29 2026 1:51 AM): ebook search chip names when the book text is not loaded here (title/author hit no longer reads as full-text searched); Guide names the chapter scrubber road (Settings, Advanced) and the ebook-search limit. Fact-checked standing: About/APK lag/sideload Joshua gates, no APK without order; passphrase-change form and status already prompt a fresh encrypted backup, older backups keep old password; unsealed footprint, quota/recovery/meter, dated scholarship, device voices/short pronunciation list, hidden display:none all named. Cache v593. */
 /* Gemini round 3 v592 (Joshua Dec 29 2026 1:43 AM): journal passphrase can change in place while unlocked — entries reseal under the new passphrase in one write, never a plaintext remove-then-set window, other tabs relock, drafts reseal, older encrypted backups keep their old password and the form says so; chapter scrubber toggle now persists (it read a saved value it never wrote); ebook search finds title and author (Spurgeon, Bunyan, Pilgrim) and, where the book shard already stands loaded, its text — opening the hit page, never downloading to search or claiming unloaded text was searched. Fact-checked standing: About/APK lag/sideload are Joshua's gates (no APK without his order, version.json names 1.0.16/v543 plainly, install steps + Obtainium/F-Droid-prepared named); unsealed footprint and dated scholarship (Dead Sea Scrolls note) named at point of use; localStorage quota refusal + recovery + storage meter stand; Listen voices device-named, short pronunciation list named in Guide; hidden panels display:none. Cache v592. */
 /* Gemini round 2 v591 (Joshua Dec 29 2026 1:37 AM): encryption note names the unsealed study footprint (saved words, trails, collections, bookmarks, plans, place, settings) beside sealed journal and drafts; a shared link landing in a non-BSB tier no longer says tap any word — word taps rest outside BSB, the word panel still opens on the exact BSB verse; Guide shortcuts name PageDown/PageUp ten-verse jumps. Fact-checked standing: NT coverage 81.1% unified in UI (81.0% only in old changelog), repo About is Joshua's GitHub tap, PBKDF2 runs in async WebCrypto, plain export warns readable at export, shard loads parallel, Compare prints labeled, ebook tap rule at page top, iOS eviction named. Cache v591. */
@@ -5231,9 +5232,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 835;
-const ANDROID_RELEASE = "1.0.69"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 835;
+const RADAR_BUILD = 836;
+const ANDROID_RELEASE = "1.0.70"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 836;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -14328,7 +14329,7 @@ const SETTINGS_SEEDS = [
   ["backup", "settingsBackupSeed", "settingsBackupBody",
    "Backup & Portability — export and import"],
   ["offline", "settingsOfflineSeed", "settingsOfflineBody",
-   "Offline Library & Install — Core (about 11 MB) / Full (about 111 MB)"],
+   "Offline Library & Install — Core (about 11 MB) / Full (about 121 MB)"],
   ["sources", "settingsSourcesSeed", "settingsSourcesBody",
    "Sources, Audit & Requests"],
   ["request", "settingsRequestSeed", "settingsRequestBody",
@@ -14675,6 +14676,7 @@ const STUDY_SEED_TITLES = {
   "topics-foundations": "Topical Index — choose a subject",
   concordance: "Concordance — follow a word",
   ebooks: "Ebooks — stories that teach",
+  guides: "Guides & Threads — Joshua's BSB studies",
   plans: "Plans — choose a pace"
 };
 let studyOpenSeed = null;
@@ -14688,7 +14690,7 @@ let studyPopupSeed = null;
 const STUDY_DOOR_OF_SEED = { trails: "begin",
   plans: "begin", concordance: "discover",
   "topics-foundations": "discover",
-  doctrine: "discover", ebooks: "library" };
+  doctrine: "discover", ebooks: "library", guides: "library" };
 const studyDoorsOpen = new Set(["begin"]); /* v594 lowest first: Begin stands open */
 let studyDoorSeedSeen = null;
 /* Study v658: doors order by Level - Kid and
@@ -14863,7 +14865,7 @@ function paintStudySeeds() {
         "in Branch (Expand & Reference). " +
         "Concordance starts with a word; " +
         "Topical Index starts with a subject.";
-  ["concordance", "ebooks"].forEach(seedName => {
+  ["concordance", "ebooks", "guides"].forEach(seedName => {
     const pill = document.querySelector(
       '[data-study-seed="' + seedName + '"]');
     if (pill) pill.classList.toggle("hidden",
@@ -14884,7 +14886,7 @@ function paintStudySeeds() {
       pill.classList.toggle("open", popupOpen || sectionOpen);
     });
   ["trails", "doctrine", "topics-foundations", "plans",
-   "concordance", "ebooks"]
+   "concordance", "ebooks", "guides"]
     .forEach(seed => {
       const panel = $("studySeedPanel-" + seed);
       if (panel) panel.classList.toggle("hidden",
@@ -16252,6 +16254,188 @@ function openEbooks(page, bookId) {
   }
   focusStudyTarget($("studySeedPanel-ebooks"));
 }
+
+/* Guides & Threads shelf v836 (Joshua Dec 30 2026: "All my BSB studies from my store can they go on here in libraries. With the option to print" / "keep all the word studies out for now" / "I want only guides and threads"): 108 guides, category seeds, study seeds, Open PDF + Print, lazy per-study, Full offline only, Core untouched. Joshua's own work, exact BSB, beside Scripture never Scripture itself. */
+const GUIDE_SHELF = [
+["Thread Studies", "NT Thread 01 — Descent Ascent", "data/guides/nt-01-descent-ascent-bsb.pdf.b64", 23, 91],
+["Thread Studies", "NT Thread 02 — Kingdom Inversion", "data/guides/nt-02-kingdom-inversion-bsb.pdf.b64", 23, 92],
+["Thread Studies", "NT Thread 03 — Matthews Fulfillment", "data/guides/nt-03-matthews-fulfillment-bsb.pdf.b64", 23, 92],
+["Thread Studies", "NT Thread 04 — Pentecost Pivot", "data/guides/nt-04-pentecost-pivot-bsb.pdf.b64", 23, 92],
+["Thread Studies", "NT Thread 05 — Adam Christ", "data/guides/nt-05-adam-christ-bsb.pdf.b64", 23, 93],
+["Thread Studies", "NT Thread 06 — Already Not Yet", "data/guides/nt-06-already-not-yet-bsb.pdf.b64", 23, 94],
+["Thread Studies", "NT Thread 07 — Shadow Substance", "data/guides/nt-07-shadow-substance-bsb.pdf.b64", 23, 93],
+["Thread Studies", "NT Thread 08 — Acts18 Blueprint", "data/guides/nt-08-acts18-blueprint-bsb.pdf.b64", 23, 92],
+["Thread Studies", "NT Thread 09 — Faith Works", "data/guides/nt-09-faith-works-bsb.pdf.b64", 23, 91],
+["Thread Studies", "NT Thread 10 — Summing Up", "data/guides/nt-10-summing-up-bsb.pdf.b64", 23, 92],
+["Thread Studies", "Thread 01 — Cycle", "data/guides/thread-01-cycle-bsb.pdf.b64", 16, 79],
+["Thread Studies", "Thread 02 — Seed", "data/guides/thread-02-seed-bsb.pdf.b64", 16, 78],
+["Thread Studies", "Thread 03 — Shadows", "data/guides/thread-03-shadows-bsb.pdf.b64", 16, 78],
+["Thread Studies", "Thread 04 — Substitute", "data/guides/thread-04-substitute-bsb.pdf.b64", 16, 78],
+["Thread Studies", "Thread 05 — Remnant", "data/guides/thread-05-remnant-bsb.pdf.b64", 16, 79],
+["Thread Studies", "Thread 06 — Reversal", "data/guides/thread-06-reversal-bsb.pdf.b64", 16, 81],
+["Thread Studies", "Thread 07 — Unfolding", "data/guides/thread-07-unfolding-bsb.pdf.b64", 16, 81],
+["Thread Studies", "Thread 08 — Tension", "data/guides/thread-08-tension-bsb.pdf.b64", 16, 79],
+["Thread Studies", "Thread 09 — Dwelling", "data/guides/thread-09-dwelling-bsb.pdf.b64", 16, 80],
+["Thread Studies", "Thread 10 — Turn", "data/guides/thread-10-turn-bsb.pdf.b64", 16, 79],
+["Thread Studies", "Thread 11 — Wilderness", "data/guides/thread-11-wilderness-bsb.pdf.b64", 16, 83],
+["Thread Studies", "Thread 12 — Exile", "data/guides/thread-12-exile-bsb.pdf.b64", 16, 83],
+["Thread Studies", "Thread 13 — Two Ways", "data/guides/thread-13-two-ways-bsb.pdf.b64", 16, 82],
+["Thread Studies", "Thread 14 — Headship", "data/guides/thread-14-headship-bsb.pdf.b64", 16, 81],
+["Thread Studies", "Thread 15 — Prophecy", "data/guides/thread-15-prophecy-bsb.pdf.b64", 16, 84],
+["Thread Studies", "Thread 16 — Suffering", "data/guides/thread-16-suffering-bsb.pdf.b64", 16, 78],
+["Thread Studies", "Thread 17 — Vulnerable", "data/guides/thread-17-vulnerable-bsb.pdf.b64", 16, 78],
+["Thread Studies", "Thread 18 — Story", "data/guides/thread-18-story-bsb.pdf.b64", 16, 78],
+["Thread Studies", "Thread 19 — Word", "data/guides/thread-19-word-bsb.pdf.b64", 16, 78],
+["Thread Studies", "Thread 20 — Nations", "data/guides/thread-20-nations-bsb.pdf.b64", 16, 78],
+["Topical Guides", "Study Abide", "data/guides/study-abide-bsb.pdf.b64", 18, 76],
+["Topical Guides", "Study Calm", "data/guides/study-calm-bsb.pdf.b64", 17, 74],
+["Topical Guides", "Study Content", "data/guides/study-content-bsb.pdf.b64", 17, 77],
+["Topical Guides", "Study Courage", "data/guides/study-courage-bsb.pdf.b64", 17, 76],
+["Topical Guides", "Study Family", "data/guides/study-family-bsb.pdf.b64", 18, 80],
+["Topical Guides", "Study Forgiven", "data/guides/study-forgiven-bsb.pdf.b64", 17, 76],
+["Topical Guides", "Study Formed Filled", "data/guides/study-formed-filled-bsb.pdf.b64", 17, 76],
+["Topical Guides", "Study Grateful", "data/guides/study-grateful-bsb.pdf.b64", 18, 78],
+["Topical Guides", "Study Known", "data/guides/study-known-bsb.pdf.b64", 17, 71],
+["Topical Guides", "Study Patient", "data/guides/study-patient-bsb.pdf.b64", 17, 74],
+["Topical Guides", "Study Power In The Blood", "data/guides/study-power-in-the-blood-bsb.pdf.b64", 18, 80],
+["Topical Guides", "Study Renewed", "data/guides/study-renewed-bsb.pdf.b64", 17, 75],
+["Topical Guides", "Study Rooted", "data/guides/study-rooted-bsb.pdf.b64", 17, 73],
+["Topical Guides", "Study Strengthened", "data/guides/study-strengthened-bsb.pdf.b64", 17, 74],
+["Topical Guides", "Study Women Of Faith", "data/guides/study-women-of-faith-bsb.pdf.b64", 17, 74],
+["Topical Guides", "Anchored Topical Studies", "data/guides/anchored-topical-studies-bsb.pdf.b64", 11, 82],
+["Topical Guides", "Shelter Topical Studies", "data/guides/shelter-topical-studies-bsb.pdf.b64", 26, 114],
+["Topical Guides", "Advent Waiting With Hope", "data/guides/advent-waiting-with-hope-bsb.pdf.b64", 54, 143],
+["Topical Guides", "Psalm 119 22Day Study", "data/guides/psalm119-22day-study-bsb.pdf.b64", 48, 146],
+["Five Threads", "Five Threads 01 — Redemption", "data/guides/ft-01-redemption-bsb.pdf.b64", 17, 78],
+["Five Threads", "Five Threads 02 — Justified", "data/guides/ft-02-justified-bsb.pdf.b64", 17, 80],
+["Five Threads", "Five Threads 03 — Better-Things", "data/guides/ft-03-better-things-bsb.pdf.b64", 17, 79],
+["Five Threads", "Five Threads 04 — Bold-Access", "data/guides/ft-04-bold-access-bsb.pdf.b64", 17, 78],
+["Five Threads", "Five Threads 05 — Overcomers", "data/guides/ft-05-overcomers-bsb.pdf.b64", 17, 78],
+["Stewardship Series", "1. It All Belongs to God", "data/guides/it-all-belongs-to-god-bsb-stewardship-series-study-1.pdf.b64", 7, 49],
+["Stewardship Series", "2. Found Faithful", "data/guides/found-faithful-bsb-stewardship-series-study-2.pdf.b64", 6, 47],
+["Stewardship Series", "3. The Talents", "data/guides/the-talents-bsb-stewardship-series-study-3.pdf.b64", 7, 48],
+["Stewardship Series", "4. First, Not Leftovers", "data/guides/first-not-leftovers-bsb-stewardship-series-study-4.pdf.b64", 7, 48],
+["Stewardship Series", "5. The Cheerful Giver", "data/guides/the-cheerful-giver-bsb-stewardship-series-study-5.pdf.b64", 7, 48],
+["Stewardship Series", "6. Contentment: Enough", "data/guides/contentment-enough-bsb-stewardship-series-study-6.pdf.b64", 6, 47],
+["Stewardship Series", "7. Owe No Man", "data/guides/owe-no-man-bsb-stewardship-series-study-7.pdf.b64", 6, 47],
+["Stewardship Series", "8. Diligent Hands", "data/guides/diligent-hands-bsb-stewardship-series-study-8.pdf.b64", 6, 47],
+["Stewardship Series", "9. Count the Cost", "data/guides/count-the-cost-bsb-stewardship-series-study-9.pdf.b64", 6, 47],
+["Stewardship Series", "10. Treasure in Heaven", "data/guides/treasure-in-heaven-bsb-stewardship-series-study-10.pdf.b64", 7, 48],
+["Hands to the Plow", "1. The Hand to the Plow", "data/guides/the-hand-to-the-plow-bsb-hands-to-the-plow-study-1.pdf.b64", 7, 49],
+["Hands to the Plow", "2. Break Up the Fallow Ground", "data/guides/break-up-the-fallow-ground-bsb-hands-to-the-plow-study-2.pdf.b64", 6, 47],
+["Hands to the Plow", "3. The Yoke", "data/guides/the-yoke-bsb-hands-to-the-plow-study-3.pdf.b64", 6, 46],
+["Hands to the Plow", "4. Keep the Furrow Straight", "data/guides/keep-the-furrow-straight-bsb-hands-to-the-plow-study-4.pdf.b64", 6, 46],
+["Hands to the Plow", "5. Sowing in Tears", "data/guides/sowing-in-tears-bsb-hands-to-the-plow-study-5.pdf.b64", 6, 46],
+["Hands to the Plow", "6. The Seed and the Soil", "data/guides/the-seed-and-the-soil-bsb-hands-to-the-plow-study-6.pdf.b64", 6, 46],
+["Hands to the Plow", "7. Waiting for the Rain", "data/guides/waiting-for-the-rain-bsb-hands-to-the-plow-study-7.pdf.b64", 6, 46],
+["Hands to the Plow", "8. Weary Not", "data/guides/weary-not-bsb-hands-to-the-plow-study-8.pdf.b64", 6, 46],
+["Hands to the Plow", "9. The Ox That Treads", "data/guides/the-ox-that-treads-bsb-hands-to-the-plow-study-9.pdf.b64", 6, 47],
+["Hands to the Plow", "10. The Finish", "data/guides/the-finish-bsb-hands-to-the-plow-study-10.pdf.b64", 6, 46],
+["A Family That Prays Together", "1. The Table That Prays", "data/guides/the-table-that-prays-bsb-a-family-that-prays-together-study-1.pdf.b64", 6, 47],
+["A Family That Prays Together", "2. Morning Altar", "data/guides/morning-altar-bsb-a-family-that-prays-together-study-2.pdf.b64", 6, 46],
+["A Family That Prays Together", "3. The Husband Who Prays", "data/guides/the-husband-who-prays-bsb-a-family-that-prays-together-study-3.pdf.b64", 6, 46],
+["A Family That Prays Together", "4. The Wife Who Prays", "data/guides/the-wife-who-prays-bsb-a-family-that-prays-together-study-4.pdf.b64", 6, 46],
+["A Family That Prays Together", "5. Little Ones Who Pray", "data/guides/little-ones-who-pray-bsb-a-family-that-prays-together-study-5.pdf.b64", 5, 45],
+["A Family That Prays Together", "6. Praying Through the Storm", "data/guides/praying-through-the-storm-bsb-a-family-that-prays-together-study-6.pdf.b64", 6, 46],
+["A Family That Prays Together", "7. The Forgiving Table", "data/guides/the-forgiving-table-bsb-a-family-that-prays-together-study-7.pdf.b64", 6, 46],
+["A Family That Prays Together", "8. The Blessing Spoken", "data/guides/the-blessing-spoken-bsb-a-family-that-prays-together-study-8.pdf.b64", 6, 45],
+["A Family That Prays Together", "9. As for Me and My House", "data/guides/as-for-me-and-my-house-bsb-a-family-that-prays-together-study-9.pdf.b64", 6, 46],
+["A Family That Prays Together", "10. The Legacy of Prayer", "data/guides/the-legacy-of-prayer-bsb-a-family-that-prays-together-study-10.pdf.b64", 6, 46],
+["Holiness Series", "1. The First Holy Thing", "data/guides/the-first-holy-thing-bsb-holiness-series-study-1.pdf.b64", 7, 48],
+["Holiness Series", "2. Holy Ground", "data/guides/holy-ground-bsb-holiness-series-study-2.pdf.b64", 6, 46],
+["Holiness Series", "3. The First Offering", "data/guides/the-first-offering-bsb-holiness-series-study-3.pdf.b64", 6, 46],
+["Holiness Series", "4. The Heart", "data/guides/the-heart-bsb-holiness-series-study-4.pdf.b64", 6, 46],
+["Holiness Series", "5. Blameless", "data/guides/blameless-bsb-holiness-series-study-5.pdf.b64", 6, 46],
+["Holiness Series", "6. Clean and Unclean", "data/guides/clean-and-unclean-bsb-holiness-series-study-6.pdf.b64", 6, 46],
+["Holiness Series", "7. Set Apart", "data/guides/set-apart-bsb-holiness-series-study-7.pdf.b64", 6, 46],
+["Holiness Series", "8. The Living Sacrifice", "data/guides/the-living-sacrifice-bsb-holiness-series-study-8.pdf.b64", 6, 46],
+["Holiness Series", "9. Pursue Holiness", "data/guides/pursue-holiness-bsb-holiness-series-study-9.pdf.b64", 6, 46],
+["Holiness Series", "10. Made Holy Forever", "data/guides/made-holy-forever-bsb-holiness-series-study-10.pdf.b64", 6, 46],
+["Christmas Series", "1. The First Promise", "data/guides/the-first-promise-bsb-christmas-series-study-1.pdf.b64", 7, 48],
+["Christmas Series", "2. The Virgin Shall Conceive", "data/guides/the-virgin-shall-conceive-bsb-christmas-series-study-2.pdf.b64", 6, 46],
+["Christmas Series", "3. Unto Us a Child Is Born", "data/guides/unto-us-a-child-is-born-bsb-christmas-series-study-3.pdf.b64", 6, 45],
+["Christmas Series", "4. Bethlehem", "data/guides/bethlehem-bsb-christmas-series-study-4.pdf.b64", 6, 46],
+["Christmas Series", "5. The Angel's Message", "data/guides/the-angel-s-message-bsb-christmas-series-study-5.pdf.b64", 6, 45],
+["Christmas Series", "6. Joseph's Dream", "data/guides/joseph-s-dream-bsb-christmas-series-study-6.pdf.b64", 6, 46],
+["Christmas Series", "7. The Manger", "data/guides/the-manger-bsb-christmas-series-study-7.pdf.b64", 6, 45],
+["Christmas Series", "8. The Shepherds", "data/guides/the-shepherds-bsb-christmas-series-study-8.pdf.b64", 6, 45],
+["Christmas Series", "9. The Wise Men", "data/guides/the-wise-men-bsb-christmas-series-study-9.pdf.b64", 6, 46],
+["Christmas Series", "10. God With Us", "data/guides/god-with-us-bsb-christmas-series-study-10.pdf.b64", 6, 45],
+["Standalone & Kit", "Patchwork", "data/guides/patchwork-bsb.pdf.b64", 15, 69],
+["Standalone & Kit", "Rest Through the Night", "data/guides/rest-through-the-night-bsb.pdf.b64", 18, 80],
+["Standalone & Kit", "House Built on the Word", "data/guides/study-house-built-on-the-word-bsb.pdf.b64", 71, 177],
+["Standalone & Kit", "New Believer Kit (Print)", "data/guides/new-believer-kit-print-bsb.pdf.b64", 37, 114]
+].map(r => ({ cat: r[0], title: r[1], file: r[2], pages: r[3], kb: r[4] }));
+function guideStudyPopup(btn, g) {
+  const body = document.createElement("div");
+  body.className = "study-seed-popup-body guide-study-body";
+  const intro = document.createElement("p");
+  intro.className = "study-popup-intro";
+  intro.textContent = g.cat + " · " + g.pages + " pages · about " + g.kb + " KB · Joshua Lovegrove's own study, exact BSB — beside Scripture, never Scripture itself.";
+  body.appendChild(intro);
+  const open = document.createElement("button");
+  open.type = "button";
+  open.className = "btn primary guide-open-pdf";
+  open.dataset.guideFile = g.file;
+  open.textContent = "Open PDF";
+  open.addEventListener("click", () => openGuidePdf(g));
+  body.appendChild(open);
+  const print = document.createElement("button");
+  print.type = "button"; print.className = "btn guide-print-pdf";
+  print.textContent = "Print";
+  print.addEventListener("click", () => printGuidePdf(g));
+  body.appendChild(print);
+  const note = document.createElement("p");
+  note.className = "note guide-lazy-note";
+  note.textContent = "Downloads only when you open it. Full Reference Library keeps all 108 offline; Core stays light. Print opens the print road — if this device blocks it, Open PDF and use its print icon.";
+  body.appendChild(note);
+  openNestedStudyPopup(btn, body, g.title);
+}
+async function guidePdfUrl(g) {
+  const res = await fetch(g.file);
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  const b64 = (await res.text()).replace(/\s+/g, "");
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return URL.createObjectURL(
+    new Blob([bytes], { type: "application/pdf" }));
+}
+async function openGuidePdf(g) {
+  const win = window.open("", "_blank");
+  try {
+    const url = await guidePdfUrl(g);
+    if (win) win.location = url;
+    else window.open(url, "_blank", "noopener");
+  } catch (e) { if (win) win.close(); }
+}
+async function printGuidePdf(g) {
+  const frame = document.createElement("iframe");
+  frame.className = "guide-print-frame";
+  frame.title = "Print " + g.title;
+  frame.src = await guidePdfUrl(g);
+  frame.addEventListener("load", () => {
+    try { frame.contentWindow.focus(); frame.contentWindow.print(); }
+    catch (e) { openGuidePdf(g); }
+    setTimeout(() => frame.remove(), 60000);
+  });
+  document.body.appendChild(frame);
+}
+function guideCategoryPopup(btn, cat) {
+  const body = document.createElement("div");
+  body.className = "study-seed-popup-body";
+  const intro = document.createElement("p");
+  intro.className = "study-popup-intro";
+  const items = GUIDE_SHELF.filter(g => g.cat === cat);
+  intro.textContent = items.length + " studies · tap one for Open PDF and Print.";
+  body.appendChild(intro);
+  const list = studyPopupGroup(body, cat);
+  items.forEach(g => list.appendChild(studyPopupChoice(
+    g.title, g.cat, g.pages + " pages · about " + g.kb + " KB",
+    b => guideStudyPopup(b, g), false, { preview: true })));
+  openNestedStudyPopup(btn, body, cat + " — guides");
+}
+
 function buildStudyPopupBody(seed) {
   const body = document.createElement("div");
   body.className = "study-seed-popup-body";
@@ -16467,6 +16651,43 @@ function buildStudyPopupBody(seed) {
       "Original trail, labeled",
       () => openConcordance("H2617"),
       concordanceWord === "H2617"));
+    return body;
+  }
+
+  if (seed === "guides") {
+    intro.textContent = kid
+      ? "A grown-up guide shelf — it rests in Kid level."
+      : "108 guides and Threads by Joshua Lovegrove, exact BSB — beside Scripture, never Scripture itself. Open PDF or Print; each downloads only when opened.";
+    const search = document.createElement("input");
+    search.type = "search"; search.className = "guide-shelf-search";
+    search.placeholder = "Search guide titles";
+    search.setAttribute("aria-label", "Search guide titles");
+    body.appendChild(search);
+    const results = document.createElement("div");
+    results.className = "guide-shelf-results";
+    body.appendChild(results);
+    const cats = studyPopupGroup(body, "Categories");
+    [...new Set(GUIDE_SHELF.map(g => g.cat))].forEach(cat => {
+      const n = GUIDE_SHELF.filter(g => g.cat === cat).length;
+      cats.appendChild(studyPopupChoice(cat,
+        "Guides and Threads, exact BSB", n + " studies",
+        btn => guideCategoryPopup(btn, cat), false,
+        { preview: true }));
+    });
+    search.addEventListener("input", () => {
+      const q = search.value.trim().toLowerCase();
+      results.textContent = "";
+      if (!q) return;
+      const hits = GUIDE_SHELF.filter(g =>
+        (g.title + " " + g.cat).toLowerCase().includes(q));
+      const list = studyPopupGroup(results,
+        hits.length ? "Matching guides" : "No guide title matches");
+      hits.slice(0, 30).forEach(g =>
+        list.appendChild(studyPopupChoice(g.title, g.cat,
+          g.pages + " pages · about " + g.kb + " KB",
+          btn => guideStudyPopup(btn, g), false,
+          { preview: true })));
+    });
     return body;
   }
 
@@ -50895,7 +51116,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v835";
+const OFFLINE_CACHE = "radar-reference-completion-v836";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -50903,7 +51124,7 @@ const OFFLINE_CACHE = "radar-reference-completion-v835";
    supply. Shell files (index/styles/app) are excluded — app.js
    cannot pin its own hash. Manifest digest (sorted
    "path sha256" lines) published in README and Sources. */
-const OFFLINE_MANIFEST_DIGEST = "47c0b81df42d4515085d2a5ec08906b348cdf101deba98c8f588795aa918ccbe";
+const OFFLINE_MANIFEST_DIGEST = "d31bfafb8a532a4a0b05ef684ba412bb55180b9d4666c72146cbe2c2d4b48396";
 const OFFLINE_DATA_DIGESTS = {
   "data/align-nt.js":"0a0c6e3a40f0c7008dae57287e42a52834809f061faab0d7ccc30cebd9001e89",   "data/align-ot.js":"f91567b8383549890249fcdd3924e45331ec93870fcbf8135211f6b9d9fbe69a",
   "data/bookmeta.js":"d5b28a0695899eddcb061063e1c9e9fed4fa3dabd9fafe217b7df58174c85f13",   "data/books/1-chronicles.js":"46b2276ffb343a48ecec933237e0477a3c9659c707b57ef58c742931c35e50c1",
@@ -51044,7 +51265,115 @@ const OFFLINE_DATA_DIGESTS = {
   "data/tsk-nt1.js":"4e5812db8b1623dfd02be527ff32b3571b2c5dde7d22576831fca1f5c9338e52",   "data/tsk-nt2.js":"59419994750374b6177c5cf66bf69bd2b6082ead91147d09d1a109c91056cdeb",
   "data/tsk-ot1.js":"ac130566abfd4738becec75a8bd0c097dfd7b2398596b223fd0fd05beb613933",   "data/tsk-ot2.js":"4e7d3a06ffc19f7ca489c2166efa845ef9d58873c36ceb29082566598da27359",
   "data/verse-match-nt.js":"44d4b70ba450d08cad2b4245edd22f5bc1a4a701aad3b5edfa5499186c6a21c0",   "data/verse-match-ot.js":"ccff3faaca31dd4c954b586c9c377bf7815a712e2592a2201df1245a98c9a297",
-  "data/wordindex.js":"b33dec2656dfd8a6fdbd2c99b22162deb7f5120cbbf11ca1fb39ec5b280d1f00"
+  "data/wordindex.js":"b33dec2656dfd8a6fdbd2c99b22162deb7f5120cbbf11ca1fb39ec5b280d1f00",
+  "data/guides/nt-01-descent-ascent-bsb.pdf.b64":"fcb715ef1729d0229feb6e826938800777751a8054b549922454b95689bf1bc9",
+  "data/guides/nt-02-kingdom-inversion-bsb.pdf.b64":"c85d192bd91cde469fdf263fd539bbaf7e3f3f0f083752ff60229feacf81755e",
+  "data/guides/nt-03-matthews-fulfillment-bsb.pdf.b64":"75bff5c693ff22d122a54c83216552b57471cc06018ba709b56b45ad4b915237",
+  "data/guides/nt-04-pentecost-pivot-bsb.pdf.b64":"5594106f5a3b303c39b972cabdc098794b8013f0c435e78bd911d0b6a4d36c33",
+  "data/guides/nt-05-adam-christ-bsb.pdf.b64":"c58854710464864f45982d9d72a16d3a79bcd82717aad1c010afd1e0795dbb47",
+  "data/guides/nt-06-already-not-yet-bsb.pdf.b64":"b4f8a4bb0ac5276fd10f9f9992cb7faaa7e704d828dc4728e4ce6ef14509573f",
+  "data/guides/nt-07-shadow-substance-bsb.pdf.b64":"e1b63f2fa403be4440156e987fea64f0d478ca248cd81169b4733b4b1aa48fb0",
+  "data/guides/nt-08-acts18-blueprint-bsb.pdf.b64":"e46dc0d1ccf6e8c0a5d40ae3ded5c20f470979fd46d3da8a2003f060959ac1a4",
+  "data/guides/nt-09-faith-works-bsb.pdf.b64":"ae1556cd080b21f822c9e7e49512dd3e567d7b3b5691bcd9f8aca660acc829d0",
+  "data/guides/nt-10-summing-up-bsb.pdf.b64":"5f5353b80689757dfb4989575209155d0870bc7c06b7c36f3024d01403e6c1a7",
+  "data/guides/thread-01-cycle-bsb.pdf.b64":"314837ebf369c531193d02ee20b18a90316aa1f498c5b0dc76acf182c4422c36",
+  "data/guides/thread-02-seed-bsb.pdf.b64":"9f0baba25297f15eed946e30b5a86e96c9e095481ca999e7563b031034cfaf61",
+  "data/guides/thread-03-shadows-bsb.pdf.b64":"48ecfc571b06813cc061a794aebdbe17382e3173073e18158f9fe21ebc5fa301",
+  "data/guides/thread-04-substitute-bsb.pdf.b64":"3215d19d820568787c27ada7fec70db31cd42071f82affa1009012fe76465632",
+  "data/guides/thread-05-remnant-bsb.pdf.b64":"e9d272fc040ef50eabe6d02358a75d425e838460ed64af6632ff49e03f1c4647",
+  "data/guides/thread-06-reversal-bsb.pdf.b64":"536cdc58ee5c3b2fad257c9359f499adac0bfedc3d2b0515a5d5ebf08c2e5d77",
+  "data/guides/thread-07-unfolding-bsb.pdf.b64":"c8363b329e04174620d9f865ad26bcc7cc559310147651abd0e58d974b8c1a6a",
+  "data/guides/thread-08-tension-bsb.pdf.b64":"f093ca2e264ed8bfecf85d5f1ffa94956a73e024b87cee3d340ecda81550c37b",
+  "data/guides/thread-09-dwelling-bsb.pdf.b64":"7ced496fb92b81ac90d7d00fde96086d4ad4fc613ca345e079046193bd5fb7d8",
+  "data/guides/thread-10-turn-bsb.pdf.b64":"471c28f29e23d818a67d9e31e507ede7d9e5d967daf6e078e671884298f2c14b",
+  "data/guides/thread-11-wilderness-bsb.pdf.b64":"08452b642054e8e26ab37f9debfb8f8b95eb15181ca130d22dd4207d292487c6",
+  "data/guides/thread-12-exile-bsb.pdf.b64":"4ef6dd6b335019310a350a58f2aa3b7af0a752b80baf0f5b5c250b55c5429e2c",
+  "data/guides/thread-13-two-ways-bsb.pdf.b64":"bea7abf42b960f3e4530db7d78fe473e8f9baab8e85b94767d1309f490b5d972",
+  "data/guides/thread-14-headship-bsb.pdf.b64":"52b02c5ba250daf9f0cdd1f6b2205de386faf1ff59286f3cb1536d269fd1d9b7",
+  "data/guides/thread-15-prophecy-bsb.pdf.b64":"995d80b2c1b4e547047d3d2da3c0a59d42d9a854e6a768f2efe9475feaa4e2dc",
+  "data/guides/thread-16-suffering-bsb.pdf.b64":"405d35e597d30b2eb7db8a60e2dd684c6e88b9455590f6eb8132601af1af56a3",
+  "data/guides/thread-17-vulnerable-bsb.pdf.b64":"9a4239938e8811b9fde31db568522ff86c45814c3b2ee7ea92ed37040df3199c",
+  "data/guides/thread-18-story-bsb.pdf.b64":"b740968ecacfa892a36ce9b0b1f673ae23de30c15e805c768a2cce5e595877f8",
+  "data/guides/thread-19-word-bsb.pdf.b64":"14cb6d8d6f333f32bf03b10a8e87487485e831ab14466371499a43c3ee0c2823",
+  "data/guides/thread-20-nations-bsb.pdf.b64":"fb1cd679875bb92d03c0d87ce0051c05ab9979800a5a24ab76142aaf230cb5ba",
+  "data/guides/study-abide-bsb.pdf.b64":"398702cbd8e44936eee6ecb6c9b7cdf25417432275f8d37e40d03addf6be1974",
+  "data/guides/study-calm-bsb.pdf.b64":"ada83ebacbccfb0bb85f2eca5dd1151b3da7d58f6c28e9f23107ab4de0e9494a",
+  "data/guides/study-content-bsb.pdf.b64":"2c8f08fc3757fb014babf44e02c947754fc363e2b5fa2b400ef19a6f141a6e0f",
+  "data/guides/study-courage-bsb.pdf.b64":"5f46e14e227e8ce2fbc72a11739cb0c357078604a12e53dae80bebf78bd15805",
+  "data/guides/study-family-bsb.pdf.b64":"14a723f6832a000f911cdacdb70dad8e7c42561f66975fc7f8f2107554caf674",
+  "data/guides/study-forgiven-bsb.pdf.b64":"4082d084d3c0a3d0801ebd7eba51d73d8e22109a44114034084f57cc1fd03487",
+  "data/guides/study-formed-filled-bsb.pdf.b64":"2806b6e74f22d95ddf4b01a25bec1dad0838cd79d505fb51a7d84917213f8e0d",
+  "data/guides/study-grateful-bsb.pdf.b64":"4e4c34aa8863a12b00992da94043c8af73ad96b5538c935e581fd53e6548a937",
+  "data/guides/study-known-bsb.pdf.b64":"9cc9de223854c3d68c5e95942a563bb07bcd2e1091b4fb7ced6b03aaeb56aa82",
+  "data/guides/study-patient-bsb.pdf.b64":"ab5403bf9c741b6bb3a70d674381007225bdc234acaa9dd14bfdb40b6d7a68f1",
+  "data/guides/study-power-in-the-blood-bsb.pdf.b64":"ecf51e262f120c26ca0214b00eb3a5861f3d6b46f8eb638cd6e7563d26f8a11c",
+  "data/guides/study-renewed-bsb.pdf.b64":"3847efcd5a2d4adb237a27e82dc4f01710dd9f068cc2860a8b0aa8fd2eda4f1e",
+  "data/guides/study-rooted-bsb.pdf.b64":"21900fe8fb990be1465f46d8cb14419d8d06e8ac615027ff36d78182e5e62131",
+  "data/guides/study-strengthened-bsb.pdf.b64":"f1a4db629e5531202e00564f84aa688c2e5186b6efa1d0f4b6a077804170179e",
+  "data/guides/study-women-of-faith-bsb.pdf.b64":"78fc898d1ba0cec2a0839ce709420ba2a33b73834b1424ff9988fabdcd39e29a",
+  "data/guides/anchored-topical-studies-bsb.pdf.b64":"4bd6559af265d6a67b1f929069b86981834379432bddcabb0bcd40690ac944cb",
+  "data/guides/shelter-topical-studies-bsb.pdf.b64":"7fb7647e5b392c96e46a8e90f9f77d85293babce875bdbc854ec849eb0c82a85",
+  "data/guides/advent-waiting-with-hope-bsb.pdf.b64":"c56dc973e9e95b90cb86126d64ba5a2d7908607ea0c4183cacea1ef06dc6ff6a",
+  "data/guides/psalm119-22day-study-bsb.pdf.b64":"6f5bbeee9bdaa85dc244bcedbe03f08ad8c410bb77ca85b109fa1476f7f51477",
+  "data/guides/ft-01-redemption-bsb.pdf.b64":"f82cdb9caedbfcd4113345f282f42fd52f83fae11313057c706f37d2ae1d24c8",
+  "data/guides/ft-02-justified-bsb.pdf.b64":"03ba9cc5c45f6876ae9d2af41fb7ea2df2e03d3efdeb8a0f8ef445fe47962a3c",
+  "data/guides/ft-03-better-things-bsb.pdf.b64":"197c31fc3cbdfd2d24aee198bc5a741ccf0d833449222ece5412f41c71187006",
+  "data/guides/ft-04-bold-access-bsb.pdf.b64":"20415c82e7bf342ad59b9345a2cfd3e3bd15c98f2ff2a8dd1f4d185ef9858d73",
+  "data/guides/ft-05-overcomers-bsb.pdf.b64":"35dc522368a792cdb71eaa29cad2b91fd0e9e8f17264a00272ade8d17845d528",
+  "data/guides/it-all-belongs-to-god-bsb-stewardship-series-study-1.pdf.b64":"f016502e1fc2d2d9e1d39f90e35dac7501a3e0e00de9a554202cfaec3831058e",
+  "data/guides/found-faithful-bsb-stewardship-series-study-2.pdf.b64":"7c118375c20b33b56c224a3db9ec75470e3cd9a8eb19dae791c8bcb3b990ed36",
+  "data/guides/the-talents-bsb-stewardship-series-study-3.pdf.b64":"774b460511f83e263059bfe426f729a1937aa5e427aa4be963a1cb221130b759",
+  "data/guides/first-not-leftovers-bsb-stewardship-series-study-4.pdf.b64":"cdfa590c9edef323b589f7d3aa57db0f9db53ba892afb7359b7579d91fd341de",
+  "data/guides/the-cheerful-giver-bsb-stewardship-series-study-5.pdf.b64":"51f81d77dfec914166244cb1cff34415b6458136ad16f15af1f11db2dad48128",
+  "data/guides/contentment-enough-bsb-stewardship-series-study-6.pdf.b64":"0a778a3b0045202e956e68484f7f8dddf2764bec648d9c8dbce146e342fe8e6d",
+  "data/guides/owe-no-man-bsb-stewardship-series-study-7.pdf.b64":"d8e91331d973bfa7218c462db1bdcd8bb052d00747c4eec25f031e39f7afddad",
+  "data/guides/diligent-hands-bsb-stewardship-series-study-8.pdf.b64":"ef9da8266bc572146aaf29507885d9532f6d00e3a6b26acf5f2a53ea4acabe10",
+  "data/guides/count-the-cost-bsb-stewardship-series-study-9.pdf.b64":"d1ee6ab263c921d0a5f503329be1c8c6b09ad5efb22eaeb0c62c04988cb59ca9",
+  "data/guides/treasure-in-heaven-bsb-stewardship-series-study-10.pdf.b64":"ae5b1751993dc1a2fe78a68c63f6bd506843e65e3c1ac7d08c4b77db4e3e1db9",
+  "data/guides/the-hand-to-the-plow-bsb-hands-to-the-plow-study-1.pdf.b64":"a1696a24fb2092824472d5eeb0dc0c02f92ead6305d02107c90ef74cb6662912",
+  "data/guides/break-up-the-fallow-ground-bsb-hands-to-the-plow-study-2.pdf.b64":"7d33216487e4f6a05ca36e7459aac78d4460e28443c6267303469b2f11a468e7",
+  "data/guides/the-yoke-bsb-hands-to-the-plow-study-3.pdf.b64":"4e5e8cb31ef98193a1a182d2af148c542a82ee238672ccded007717070e6fcd9",
+  "data/guides/keep-the-furrow-straight-bsb-hands-to-the-plow-study-4.pdf.b64":"de177718936df35f87c07193653d477c6fc08c4010be509dcd2cfad2d8b869f6",
+  "data/guides/sowing-in-tears-bsb-hands-to-the-plow-study-5.pdf.b64":"3d6b15fa02d8674da2ae2bf58e355c29f7f2e80e7abcdbda8b154cd2dee4cc1e",
+  "data/guides/the-seed-and-the-soil-bsb-hands-to-the-plow-study-6.pdf.b64":"e4f41113197f3a321a4c770657b8a5c5cd749be2245ba165342ba19f89e78861",
+  "data/guides/waiting-for-the-rain-bsb-hands-to-the-plow-study-7.pdf.b64":"41b672f07e9cf3425955c880312d5b3f829bea12223e7cfcba0ef509b3c3a54e",
+  "data/guides/weary-not-bsb-hands-to-the-plow-study-8.pdf.b64":"94894845164471604af6b1859397ddf98ff3fd08f19fe682127661934336a8e8",
+  "data/guides/the-ox-that-treads-bsb-hands-to-the-plow-study-9.pdf.b64":"f7cea1f2c9b7d069f06d36471df235888d1cca65bef5e7a45baab6ea26787f78",
+  "data/guides/the-finish-bsb-hands-to-the-plow-study-10.pdf.b64":"c9bff412435d94e473d6d023519634a06fd4cff9ff75f8bdfb35d7edae1277ec",
+  "data/guides/the-table-that-prays-bsb-a-family-that-prays-together-study-1.pdf.b64":"ade3a6cfffdf2570ee588056659c08d87df7fd3dcdaa63ec0ec575058390e333",
+  "data/guides/morning-altar-bsb-a-family-that-prays-together-study-2.pdf.b64":"92d776dd2f7cb6682f40b8176f51f61c83f46462c7f53045217c57b4bf7b26ac",
+  "data/guides/the-husband-who-prays-bsb-a-family-that-prays-together-study-3.pdf.b64":"3b83f1b6fdf6babe8ba8022a7e9e98d6f5f904e987fb4bcdc562fe7c1c6dabcd",
+  "data/guides/the-wife-who-prays-bsb-a-family-that-prays-together-study-4.pdf.b64":"0844564b0ab06d7d92365238702d4728aaeac24ad19306d43cd9758b5972d74d",
+  "data/guides/little-ones-who-pray-bsb-a-family-that-prays-together-study-5.pdf.b64":"5199b6a1137ad9d36fcbcd9d864195595c213290646c5137aefc9b9e70a8539c",
+  "data/guides/praying-through-the-storm-bsb-a-family-that-prays-together-study-6.pdf.b64":"49702010834bda7bd76c37b34ac2663054e843eda9a35ef35012615ad218f11a",
+  "data/guides/the-forgiving-table-bsb-a-family-that-prays-together-study-7.pdf.b64":"2120e95864360cbae4e985583e4710d43e28445ddeaae7530dd92e06b5b71556",
+  "data/guides/the-blessing-spoken-bsb-a-family-that-prays-together-study-8.pdf.b64":"0bc4c19152d448b6fd9d4c330cc28296fee15ccceedb95b620bef906301128a0",
+  "data/guides/as-for-me-and-my-house-bsb-a-family-that-prays-together-study-9.pdf.b64":"d4395b63d499ed7a0ccece43599a2465d649549dea6d6f42695569ab096326c8",
+  "data/guides/the-legacy-of-prayer-bsb-a-family-that-prays-together-study-10.pdf.b64":"e3b98f73c0e1b88b252c891013f61ae8aad948299274a7f0af6d85282e31d38a",
+  "data/guides/the-first-holy-thing-bsb-holiness-series-study-1.pdf.b64":"70ab5edaa6ee80ba670c12076eed1253b984455eed6211a139faca4b34c37b6e",
+  "data/guides/holy-ground-bsb-holiness-series-study-2.pdf.b64":"f9f479907d6fc972b2ddfe5727f9c7d59ac20ac1f4e2108c0cf742433036c1a8",
+  "data/guides/the-first-offering-bsb-holiness-series-study-3.pdf.b64":"d026e27ea3bbc12ac5fb74439e93cd3702f18e978bb670d5bd7480a402a314fa",
+  "data/guides/the-heart-bsb-holiness-series-study-4.pdf.b64":"a3284e5609eb54f72e11eb129fc06628e198498b2dcc6feaed3ba52c1ba073f3",
+  "data/guides/blameless-bsb-holiness-series-study-5.pdf.b64":"45d58064e6f90769ae63773c768162b46e2c07ee9dd5e1780e2e8a49b3b503cd",
+  "data/guides/clean-and-unclean-bsb-holiness-series-study-6.pdf.b64":"ae1ed05dce77c71269e0a8c4e25a9b3f6f7116d78a4f9db673ff72b2537f80d8",
+  "data/guides/set-apart-bsb-holiness-series-study-7.pdf.b64":"8320ca1ab8af4a0cc622d9af9f04c35f4e70c63fb35faa3493e7775fc9cd1537",
+  "data/guides/the-living-sacrifice-bsb-holiness-series-study-8.pdf.b64":"f7a5a73cc96151067a039233fd41ecd064b79e765099f025f0bbe9b76a83696f",
+  "data/guides/pursue-holiness-bsb-holiness-series-study-9.pdf.b64":"2c7635723ed96968874549ffd0096c69aac0a580a6a2b62931fd9a91e87eaa9e",
+  "data/guides/made-holy-forever-bsb-holiness-series-study-10.pdf.b64":"8298924ae0957222c3ffc76b654490aa5206bbecff7d38f8902eba9ee7b1e2f7",
+  "data/guides/the-first-promise-bsb-christmas-series-study-1.pdf.b64":"d7f3724f83e9ef56fa419022b0c34ed067d871e56577188979a1dbe0aa2211a3",
+  "data/guides/the-virgin-shall-conceive-bsb-christmas-series-study-2.pdf.b64":"41290dead4bdaefb7cb35a6efff1a5bb5da1777015b7caf2bdef48600a14ab37",
+  "data/guides/unto-us-a-child-is-born-bsb-christmas-series-study-3.pdf.b64":"801a041f723e84ea5587a8378ac593ae0702a51d009ca1bd49c54ed8d2128b67",
+  "data/guides/bethlehem-bsb-christmas-series-study-4.pdf.b64":"f0565bed7cb77e21ea730a442c4d7ffa7a56cd565a9688d46152056fcdf84456",
+  "data/guides/the-angel-s-message-bsb-christmas-series-study-5.pdf.b64":"8e7c33d09478201b6dc3ce1b288c469bf16cec07b0c3df045eb83e8ac08d4592",
+  "data/guides/joseph-s-dream-bsb-christmas-series-study-6.pdf.b64":"4c877aec3c0df6fcda387694e746efd65f14689bf74f6d204573503740efffae",
+  "data/guides/the-manger-bsb-christmas-series-study-7.pdf.b64":"986e1ad3349f2be06be45517f30b0d38270fb0c0137117816e933c9257ab29c7",
+  "data/guides/the-shepherds-bsb-christmas-series-study-8.pdf.b64":"423723332745916f38296d704e44223aa9f14c6ca7f27955900b4517d0d9777a",
+  "data/guides/the-wise-men-bsb-christmas-series-study-9.pdf.b64":"9dc79b99363320d6406700425b297bae519c3c3273ae32de301c0a889f250b6e",
+  "data/guides/god-with-us-bsb-christmas-series-study-10.pdf.b64":"059ce0692389a4d1bfc3b4340326d5f9921ba8784db91129fed0d01339e71b4c",
+  "data/guides/patchwork-bsb.pdf.b64":"858dd4ca360e1120aad61d48ad05d6d7a90116f67781a6d95c36612a28aabe37",
+  "data/guides/rest-through-the-night-bsb.pdf.b64":"1cfe176f5625efb8277c55fbe0a05b3b7b739bb6d0e576c9eec6cd300266a6bc",
+  "data/guides/study-house-built-on-the-word-bsb.pdf.b64":"09d7eb7c61ccf79b2be31329ce881a6ddb85366a7908482167b21bb9d203bfc7",
+  "data/guides/new-believer-kit-print-bsb.pdf.b64":"4ec1fcc7a2a986e4d8af5ab2a7ce4e60166ace41218fe5bbe1bac006b11a5755"
 };
 
 function offlineFileList() {
@@ -51107,6 +51436,8 @@ function offlineFileList() {
   BOOKMETA.forEach(b => files.push("data/morph/" + b.slug + ".js"));
   /* KJV compare v822 shards, Compare KJV only */
   BOOKMETA.forEach(b => files.push("data/kjv/" + b.slug + ".js"));
+  /* Guides & Threads v836: Full only, Core untouched */
+  GUIDE_SHELF.forEach(g => files.push(g.file));
   return files;
 }
 /* Offline status v175 (Joshua, Dec 25 2026,
@@ -51215,7 +51546,7 @@ function offlineStatusText(kept, total, downloaded,
   }
   return kid
     ? "Offline: not downloaded yet"
-    : "Offline: not downloaded yet — Core Bible & Guided keeps about 11 MB; Full Reference Library keeps about 111 MB";
+    : "Offline: not downloaded yet — Core Bible & Guided keeps about 11 MB; Full Reference Library keeps about 121 MB";
 }
 let offlineKeptLast = null;
 function offlineShortText() {
@@ -51573,18 +51904,18 @@ function setupDownloadAll() {
         " \u2014 re-download before travel" +
         await persistedNote());
     } else if (kept > 0) {
-      btn.textContent = "Full Reference Library — Download All (about 111 MB)";
+      btn.textContent = "Full Reference Library — Download All (about 121 MB)";
       const wasDownloaded = !!store.get("offlineDownloadedAt", "") ||
         !!store.get("offlineCoreDownloadedAt", "");
       say((wasDownloaded && kept < offlineCoreFileList().length
           ? "Partially cleared by browser \u2014 "
           : "") + kept + " of " + total +
         " files kept; one tap keeps the rest " +
-        "(about 111 MB, Wi-Fi best).");
+        "(about 121 MB, Wi-Fi best).");
     } else {
-      btn.textContent = "Full Reference Library — Download All (about 111 MB)";
+      btn.textContent = "Full Reference Library — Download All (about 121 MB)";
       say("One tap keeps all " + total + " files " +
-        "(about 111 MB, Wi-Fi best).");
+        "(about 121 MB, Wi-Fi best).");
     }
   }
   /* Hardened v49: ask the browser to keep the offline files
@@ -51639,7 +51970,7 @@ function setupDownloadAll() {
       btn.textContent =
         "Tap again to download on this connection";
       say("This connection looks like cellular or " +
-        "Data Saver — Full is about 111 MB. " +
+        "Data Saver — Full is about 121 MB. " +
         "Wi-Fi is best; tap again to go ahead anyway.");
       return;
     }
@@ -51681,7 +52012,7 @@ function setupDownloadAll() {
         "re-download before travel" +
         persistNote(persistGranted));
     } else {
-      btn.textContent = "Try again — Full Reference Library — Download All (about 111 MB)";
+      btn.textContent = "Try again — Full Reference Library — Download All (about 121 MB)";
       say("Not finished: " + failed.length + " of " + total +
         " files did not download \u2014 check the " +
         "connection and tap Try again" +
@@ -54120,7 +54451,7 @@ setupGuideStartChoices();
       "installing, <strong>Settings → Offline → Core " +
       "Bible & Guided (about 11 MB)</strong> keeps the " +
       "Bible for no-connection reading; the Full " +
-      "Library (about 111 MB) can wait for Wi-Fi.</p>";
+      "Library (about 121 MB) can wait for Wi-Fi.</p>";
     const nativeBtn =
       document.getElementById("installNativeBtn");
     if (nativeBtn) nativeBtn.addEventListener("click",

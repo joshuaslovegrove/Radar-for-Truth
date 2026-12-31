@@ -9181,3 +9181,8 @@ body{overflow-x:clip}
 .study-doors>*{min-width:0}
 .study-door-head{max-width:100%;min-width:0}
 .study-door-summary{min-width:0}
+
+/* Guides shelf v836 */
+.guide-shelf-search{width:100%;min-height:52px;font:inherit;padding:.6em .8em;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);margin:.4em 0}
+.guide-study-body .btn{display:block;width:100%;text-align:center;margin:.5em 0}
+.guide-print-frame{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none}
