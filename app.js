@@ -1,3 +1,4 @@
+/* First stage v841 (Joshua Dec 31 2026 screenshot, Acts 17:11 eagerness Guided, "seems untraced words do that"): untraced dock Word/First/Fruit - showOnly("first") hid glance and every door (no door keyed first), blank body. First now shows the Root door behind its First mention popup; dock tap opens that popup; Close lands on honest untraced content. Swept Guided/Expand/Reference/Kid. APK 1.0.75/v841. Cache v841. */
 /* Read tracking v840 (Joshua Dec 31 2026 "Next I would build a system where they know what they read already" / tapped Build read tracking): Guides sections and Ebooks parts carry \u2713 Read marks when opened through, guide/book progress x of y, category finished counts, grace no streaks or guilt, marks stored on this device under radar.readMarks so backup carries them, clear/reset roads per guide, per book, and all; shape plus label, never color alone, Bold stands. APK 1.0.74/v840. Cache v840. */
 /* Guide seeds v839 (Joshua Dec 31 2026 "Seed all 108 guides"): every Guides & Threads guide read by seeds - lazy per-guide data, section seeds, passage + inline verse seeds exact BSB Open in Read Back exact, Print whole stands. APK 1.0.73/v839. Cache v839. */
 /* Guide seeds pilot v838 (Joshua Dec 31 2026 draft): The Talents read by seeds - 7 section seeds, verse seed exact BSB, Open in Read Back exact, Print whole stands. APK 1.0.72/v838. Cache v838. */
@@ -5236,9 +5237,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 840;
-const ANDROID_RELEASE = "1.0.74"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 840;
+const RADAR_BUILD = 841;
+const ANDROID_RELEASE = "1.0.75"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 841;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -30637,8 +30638,14 @@ function buildJumpBar(node) {
       /* Untraced word: no Root or Branch to claim —
          the first mention stands in their place. */
       addFlowNode("first", "\u2605", "First", "",
-        "First mention — jump there",
-        () => jumpToPanelTarget(first), first);
+        "First mention — open its popup",
+        /* First stage v841: the dock tap opens
+           the First mention popup itself (v833
+           capped popup); showOnly("first") shows
+           the Root door behind it, where the pill
+           stands, so Close lands on content,
+           never an empty room. */
+        () => first.click(), first);
     }
   }
   const ask = els.panelBody.querySelector(
@@ -31232,13 +31239,23 @@ function applySimplePanel(node) {
      boxes are the only doors. */
   showOnly = key => {
     const k = key === "ask" ? "fruit" : key;
+    /* First stage v841 (Joshua Dec 31 screenshot,
+       Acts 17:11 eagerness Guided): an untraced
+       word's dock is Word/First/Fruit, but no
+       door is keyed "first", so showOnly hid
+       glance and every door - blank body. The
+       First mention pill stands in the Root
+       door, so First shows that door; crumb and
+       dock still name First. */
+    const doorKey = k === "first" ? "root" : k;
     body.dataset.panelOnlyOwn = k;
     glance.classList.toggle("hidden", k !== "seed");
     doorRegistry.forEach(d => {
-      const on = d.key === k;
+      const on = d.key === doorKey;
       d.section.classList.toggle("hidden", !on);
       d.setDoor(on);
-      if (on && (k === "root" || k === "branch")) {
+      if (on && (doorKey === "root" ||
+          doorKey === "branch")) {
         const inner = d.body.querySelector(
           ".drawer-head[aria-expanded='false']");
         if (inner) inner.click();
@@ -31264,7 +31281,8 @@ function applySimplePanel(node) {
        it whole. Typing state never sticks past
        a stage change - the verse returns. */
     if (els.panelVerse) {
-      const oneLine = k === "root" || k === "branch";
+      const oneLine = doorKey === "root" ||
+        doorKey === "branch";
       els.panelVerse.classList.toggle(
         "verse-one-line", oneLine);
       els.panelVerse.classList
@@ -51593,7 +51611,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v840";
+const OFFLINE_CACHE = "radar-reference-completion-v841";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
