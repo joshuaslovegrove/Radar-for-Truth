@@ -1,3 +1,4 @@
+/* Guides category tap v837 (Joshua Dec 30 2026 11:43 PM phone: Guides categories visible, tapping would not enter - swap onClose refilled stack, study tap bounced to categories; rest swapped-out onClose during swap, Close walks back exact; popup slot flex min-height 0 so path/intro never overlap at large text): category -> study -> Open/Print -> Close exact. APK 1.0.71/v837. Cache v837. */
 /* Guides & Threads shelf v836: 108 Joshua BSB guides in Study Library, category/study seeds, Open PDF + Print, lazy, Full offline only. APK 1.0.70/v836. Cache v836. */
 /* Audit v835 seed/popup state machine (Joshua Dec 30 2026 tapped Run that audit, Meta plan; settled seed popups audited for return fidelity only, no redesign): rapid double-tap seed/Close rests one level (350ms transition guard); Echoes cycle A>B>A truncates instead of stacking identical steps; Back prev-chain reopens each level's popup at depth 3; Study door parent survives section navigation (Quiet Read + presented sections, Back then Close lands door exact); 320px 160% Bold overflow wraps (Read overview/legend/book-flow/panel head/Study doors, panel Close on-screen, popup slot never sideways). Capped popup internal scroll stands by settled design, head/Close always reachable. APK 1.0.69/v835. Cache v835. */
 /* Friction review v834 (Joshua Dec 30 2026 tapped Fix what's real, review 78 static-only): Doctrine caveat once (subtitle + lens fold, duplicate line rests); Journal overflow grouped Exports/Locks, backup warning only after a note exists; Journal duplicate verse-insert rests (+Current Verse covers reading place and Listen verse), chapter note button named @chapter true; Settings Plain sense only + ? lesson marks home in Word panel group, Study marks + Clean page in Reading page; Guide Find an answer stands before More about Radar fold (Acts 17:11 / Or Matthew 6:33 choice stands). Static technical notice already noscript-only, Backup one Export road, Guided locks, Search - verified standing, untouched. APK 1.0.68/v834. Cache v834. */
@@ -5232,9 +5233,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 836;
-const ANDROID_RELEASE = "1.0.70"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 836;
+const RADAR_BUILD = 837;
+const ANDROID_RELEASE = "1.0.71"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 837;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -15000,6 +15001,17 @@ function openNestedStudyPopup(head, body, label) {
     const slot = document.querySelector(
       "#seedPopup .seed-popup-slot");
     const topScroll = slot ? slot.scrollTop : 0;
+    /* Guides tap v837 (Joshua Dec 30 2026 phone
+       screenshot: categories visible, "won't let
+       me in"): the swapped-out top's onClose
+       reopens its parent, so closing it for the
+       next swap refilled the stack and the new
+       popup was refused - study tap bounced back
+       to categories. Rest that onClose during
+       the swap close; the new popup's onClose
+       below reopens top with its onClose whole,
+       so Close walks back level by level. */
+    top.suppressOnClose = true;
     closeSeedPopup(false);
     const ok = openSeedPopup(head, body, label, () => {
       done();
@@ -16402,11 +16414,21 @@ async function guidePdfUrl(g) {
     new Blob([bytes], { type: "application/pdf" }));
 }
 async function openGuidePdf(g) {
+  /* Guides tap v837 WebView: window.open blank
+     can return null in the Android app, leaving
+     Open PDF dead. Fall back to a download
+     anchor on the same blob - the PDF lands
+     either way, reader keeps their place. */
   const win = window.open("", "_blank");
   try {
     const url = await guidePdfUrl(g);
-    if (win) win.location = url;
-    else window.open(url, "_blank", "noopener");
+    if (win && !win.closed) { win.location = url; return; }
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = g.title.replace(/[^\w -]+/g, "") + ".pdf";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
   } catch (e) { if (win) win.close(); }
 }
 async function printGuidePdf(g) {
@@ -18786,7 +18808,7 @@ function closeSeedPopup(refocus, fromBack) {
     if (els.panel) els.panel.classList
       .remove("panel-typing");
   }
-  if (st.onClose) st.onClose();
+  if (st.onClose && !st.suppressOnClose) st.onClose();
   if (refocus !== false) {
     const target = (st.head &&
         document.contains(st.head)) ? st.head
@@ -51116,7 +51138,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v836";
+const OFFLINE_CACHE = "radar-reference-completion-v837";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
