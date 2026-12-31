@@ -1,3 +1,4 @@
+/* Root more door v833 (Joshua Dec 30 2026 screenshot Acts 17:18 philosophers Root Expand: "At the bottom here. Needs to say more roots in Reference. Branch has it already. Check Guided mode also"): Expand Root ends with More roots in Reference, mirroring Branch; Guided Root ends with More roots in Expand (Open all stands on Word, Branch locked line names its road, so no duplicate there); Word onward is the dock, Fruit is the end - no doors added there. APK 1.0.67/v833. Cache v833. */
 /* Doctrine Read back v832 (Joshua Dec 30 2026 screenshot Follow the Doctrine, "The Read is broken. No way back"): Study section popup snapshot names its node, Back re-presents that exact popup/scroll; jump closes every popup layer; return pill says Back and never stretches under hidden header. Siblings Doctrine/Topical/Plans/Trails/Garden/Ebooks/Concordance same road. APK 1.0.66/v832. Cache v832. */
 /* Guide beside Build v831 (Joshua Dec 30 2026 screenshot: Guide seed bottom left cut off behind tabs, "I can't get to it. Put it next to Build. Seems like a better spot for it"): Guide stands in Settings head row beside Build, same popup/return; phone Settings sheet reserves tab-bar clear room so no seed hides behind tabs. APK 1.0.65/v831. Cache v831. */
 /* Settings seeds v830 (Joshua Dec 30 2026: "I think the Settings needs a simple seeds and popup system. I find so much scrolling"): everyday top five compact grid; every other section one standing seed opening capped popup (Word Panel & Marks groups are nested seeds; Theme/Reading/Scrubber homed in Reading page group); Build info popup; More inline expansion rests. APK 1.0.64/v830. Cache v830. */
@@ -5228,9 +5229,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 832;
-const ANDROID_RELEASE = "1.0.66"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 832;
+const RADAR_BUILD = 833;
+const ANDROID_RELEASE = "1.0.67"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 833;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -15871,9 +15872,7 @@ function renderEbooks(page, bookId) {
       "Key words here (" + wordsHere.length + ")", body => {
         const intro = document.createElement("p");
         intro.className = "note";
-        intro.textContent = "Key words on this page " +
-          "\u2014 tap one for its plain meaning. " +
-          "Radar's plain words, not Scripture.";
+        intro.textContent = "Tap one for its plain meaning.";
         body.appendChild(intro);
         wordsHere.forEach(word => {
           const seed = document.createElement("button");
@@ -23618,6 +23617,34 @@ function kjvProvenanceSeed() {
   });
   return btn;
 }
+/* v833 Plain sense Compare KJV pill (Joshua:
+   "Plain sense need a Compare KJV pill"): the
+   Word stage carries its own Compare seed for
+   this verse; capped popup, Close exact back
+   to Plain sense. Kid keeps the rested line. */
+function compareKjvSeed(origin) {
+  if (!origin) return null;
+  const [b, c, v] = origin;
+  const ref = refText(origin);
+  if (diveMode === "kid") {
+    const rested = document.createElement("p");
+    rested.className = "note kid-compare-rested";
+    rested.textContent =
+      "Compare rests in Kid \u2014 finished BSB only.";
+    return rested;
+  }
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn secondary-action compare-kjv-seed";
+  btn.textContent = "Compare KJV \u00b7 " + ref;
+  btn.setAttribute("aria-haspopup", "dialog");
+  btn.setAttribute("aria-expanded", "false");
+  btn.setAttribute("aria-label",
+    "Compare the King James Version beside the BSB for " + ref);
+  btn.addEventListener("click", () =>
+    openCompareKJV(null, b, c, v, ref, btn));
+  return btn;
+}
 function openCompareKJV(pill, b, c, v, ref, btn) {
   /* Compare popup v823 (Joshua Dec 30 2026:
      "one window seems stretched", then "Just
@@ -23933,18 +23960,23 @@ function openVersePill(v, numEl) {
      as Copy / Share — primary actions stand,
      nothing removed. */
   const moreGroup = [];
+  /* Root more door v833 (Joshua screenshot verse
+     bar Acts 17:1 More expanded clipped bottom,
+     duplicate Practice roads): More opens a capped
+     popup - every item reachable above the tabs,
+     Close returns exact to the verse bar. */
+  const moreBody = document.createElement("div");
+  moreBody.className = "verse-more-body hidden";
   const moreToggle = mk("More \u25be",
     "More actions for " + ref, btn => {
-      const open = moreGroup.some(
-        x => !x.classList.contains("hidden"));
-      moreGroup.forEach(x =>
-        x.classList.toggle("hidden", open));
-      btn.setAttribute("aria-expanded",
-        open ? "false" : "true");
-      btn.textContent = open
-        ? "More \u25be" : "More \u25b4";
+      btn.setAttribute("aria-expanded", "true");
+      const ok = openSeedPopup(btn, moreBody,
+        "More actions \u2014 " + ref,
+        () => btn.setAttribute("aria-expanded", "false"));
+      if (!ok) btn.setAttribute("aria-expanded", "false");
     });
   moreToggle.setAttribute("aria-expanded", "false");
+  moreToggle.setAttribute("aria-haspopup", "dialog");
   const mkMore = (text, aria, onTap) => {
     const btn = mk(text, aria, onTap);
     btn.classList.add("hidden");
@@ -24056,6 +24088,13 @@ function openVersePill(v, numEl) {
       quoteBsbVerse(text, ref) + "\n" +
       shareUrl(b, c, v, ""), btn);
   });
+  moreGroup.forEach(x => {
+    x.classList.remove("hidden");
+    moreBody.appendChild(x);
+  });
+  moreBody.appendChild(copyToggle);
+  copyGroup.forEach(x => moreBody.appendChild(x));
+  pill.appendChild(moreBody);
   /* Inline, right below the block holding the verse —
      no permanent icons, nothing floats over text. */
   const host = numEl.closest("p") || numEl.parentElement;
@@ -28525,10 +28564,10 @@ function insertFirstPill(glance, info) {
   if (!row || !wrap || !info || !info.ref ||
       row.querySelector(".glance-first-pill")) return;
   const ref = refText(info.ref);
-  const preview = firstMentionPreview(info.ref, info.forms);
+  const preview = firstMentionPreview(info.ref, info.forms, info);
   preview.id = "glanceFirstPreview";
   preview.classList.add("glance-first-preview");
-  if (!info.openDefault) preview.classList.add("hidden");
+  preview.classList.add("hidden"); /* v833: popup, never inline */
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "btn glance-first-pill";
@@ -28537,23 +28576,32 @@ function insertFirstPill(glance, info) {
     : info.aligned ? "First aligned mention \u00b7 "
     : "First mention \u00b7 ") + ref;
   btn.setAttribute("aria-controls", "glanceFirstPreview");
+  btn.setAttribute("aria-haspopup", "dialog");
   const paint = () => {
-    const open = !preview.classList.contains("hidden");
+    const open = !preview.classList.contains("hidden") &&
+      !!preview.closest("#seedPopup");
     btn.setAttribute("aria-expanded", open ? "true" : "false");
     btn.setAttribute("aria-label", info.kid
       ? (open ? "Hide the first verse this word shows up in, "
               : "See the first verse this word shows up in, ") + ref
       : (info.aligned ? "First aligned mention " : "First mention ") + ref +
         (info.scopeNote ? " " + info.scopeNote : "") +
-        (open ? " — tap to hide the verse"
-              : " — tap to peek at the verse"));
+        (open ? " — tap to close"
+              : " — tap to open its popup"));
   };
   btn.addEventListener("click", () => {
-    const opening = preview.classList.contains("hidden");
-    /* Level hierarchy v512: Kid/Guided strict
-       single-open — the First peek collapses
-       any open panel pill, and they collapse it. */
-    if (opening) collapseLevelSiblings(null);
+    /* v833: capped popup like every seed; Close
+       returns exact to this seed and stage, Open
+       in Read inside returns Back exact (refJump
+       seed-return snapshot). */
+    if (typeof openSeedPopup === "function") {
+      const nested = !!(typeof seedPopupState !== "undefined" &&
+        seedPopupState && seedPopupState.body.contains(btn));
+      const ok = openSeedPopup(btn, preview,
+        btn.textContent.trim(), () => paint(),
+        nested ? { nested: true } : undefined);
+      if (ok) { paint(); return; }
+    }
     preview.classList.toggle("hidden");
     paint();
   });
@@ -29929,7 +29977,7 @@ function applyQuietPanel(node) {
        "Branch — related verses, where the word travels.",
        "Fruit — save a note to your Journal."]],
      ["Compare KJV", [
-       "Compare KJV (tap a verse number) — the BSB stays home, and the King James Version stands beside it, each labeled, never blended."]],
+       "Compare KJV (Plain sense pill, or tap a verse number) — the BSB stays home, and the King James Version stands beside it, each labeled, never blended."]],
      ["Teacher's map — word books", [
        "Teacher's map — every Reference resource, and what it is for:",
        "Dictionaries (Easton, Smith) — who, where, and what things were. Wait in Expand.",
@@ -29986,7 +30034,7 @@ function applyQuietPanel(node) {
       ["2. Plain sense first", "Radar's plain words for the meaning — labeled, never Scripture."],
       ["3. Root", "The original Hebrew or Greek word, and where it first shows up. Its number (like H2617) is just a catalog label for that word."],
       ["4. Branch and Fruit", "Branch: related verses. Fruit: save a note to your Journal."],
-      ["5. Compare KJV", "Tap a verse number, then Compare KJV — BSB home, King James beside it."],
+      ["5. Compare KJV", "The Compare KJV pill under Plain sense — BSB home, King James beside it."],
       ["6. Level up when ready", "Each Level has one goal: Guided learn the tools, Expand study one word whole, Reference trace the evidence yourself. Level up when it feels done \u2014 your call, no streaks. Level is depth of digging, never spiritual maturity — move freely. Guided stays here whenever you want the teacher."]];
     const tutBox = document.createElement("div");
     tutBox.className = "guided-tutorial";
@@ -30270,27 +30318,45 @@ function applySimplePanel(node) {
      branches, same place in the flow. Expand
      only; Guided keeps its teacher road and
      Reference is already there. */
-  if (diveMode === "expand") {
-    const moreWrap = document.createElement("p");
-    moreWrap.className = "branch-more-reference";
-    const moreLink = document.createElement("button");
-    moreLink.type = "button";
-    moreLink.className = "branch-more-reference-link";
-    moreLink.textContent =
-      "More branches in Reference \u2192";
-    moreLink.setAttribute("aria-label",
-      "More branches in Reference \u2014 switch to " +
-      "Reference Level and stay in Branch for this word");
-    moreLink.addEventListener("click", () => {
-      /* Land at the Branch seed list, not the
-         old Expand scroll depth: the level
-         switch keeps the open Branch door and
-         the scroll place it captures here. */
+  /* Root more door v833 (Joshua screenshot Acts
+     17:18 philosophers Root Expand, bottom here
+     needs more roots in Reference, Branch has it
+     already, check Guided also): one helper, same
+     road every stage. Expand Root and Branch end
+     onward to Reference; Guided Root ends onward
+     to Expand (its Open-all road stands on Word,
+     and Guided Branch's locked line already names
+     tap Root, so no duplicate door there). Word's
+     onward road is the dock and Fruit is the end,
+     so neither grows a door. Tap lands same word,
+     same stage, top of that stage. */
+  const moreDoor = (door, kind, label, levelName, mode) => {
+    const wrap = document.createElement("p");
+    wrap.className = kind + "-more-reference stage-more-door";
+    const link = document.createElement("button");
+    link.type = "button";
+    link.className = kind + "-more-reference-link stage-more-door-link";
+    link.textContent = label + " \u2192";
+    link.setAttribute("aria-label",
+      label + " \u2014 switch to " + levelName +
+      " Level and stay in " +
+      (kind === "root" ? "Root" : "Branch") +
+      " for this word");
+    link.addEventListener("click", () => {
       body.scrollTop = 0;
-      setDiveMode("heavy", { explicit: true });
+      setDiveMode(mode, { explicit: true });
     });
-    moreWrap.appendChild(moreLink);
-    branch.body.appendChild(moreWrap);
+    wrap.appendChild(link);
+    door.body.appendChild(wrap);
+  };
+  if (diveMode === "expand") {
+    moreDoor(root, "root",
+      "More roots in Reference", "Reference", "heavy");
+    moreDoor(branch, "branch",
+      "More branches in Reference", "Reference", "heavy");
+  } else if (diveMode === "light") {
+    moreDoor(root, "root",
+      "More roots in Expand", "Expand", "expand");
   }
   /* Fruit seed pill or its locked seed. */
   seedRowAndBody(body.querySelector(".seed-pill-fruit"))
@@ -30409,6 +30475,13 @@ function applySimplePanel(node) {
     }
     if (els.panel) els.panel.classList
       .remove("panel-typing");
+    /* Root more door v833: stage shown and stage
+       named agree after a Level switch restore -
+       crumb and dock current follow showOnly, not
+       only dock taps. */
+    if (typeof paintFlowCurrent === "function") {
+      paintFlowCurrent(k === "fruit" ? "ask" : k);
+    }
     body.scrollTop = 0;
   };
   /* Smooth v828 (V4): traced-status shape
@@ -32204,16 +32277,28 @@ function rootPictureTexts(strongs) {
    verse text under the star reference, gloss form marked
    only where the BSB uses it, subtle Read link landing
    highlighted with Back returning to the sheet exact. */
-function firstMentionPreview(ref, forms) {
+function firstMentionPreview(ref, forms, info) {
   const box = document.createElement("div");
   box.className = "first-mention-preview-box";
+  /* Root more door v833 (Joshua: "First mention
+     needs its own popup"): why this verse stands
+     first, labeled, above the exact BSB text. */
+  const why = document.createElement("p");
+  why.className = "note first-mention-why";
+  why.textContent = "Why this verse: the first place " +
+    ((info && info.aligned)
+      ? "this word is aligned to its original word"
+      : "this word stands") +
+    ((info && info.scopeNote) ? " " + info.scopeNote : "") +
+    ". Exact BSB text below.";
+  box.appendChild(why);
   const p = document.createElement("p");
   p.className = "ref-preview first-mention-preview";
   p.textContent = "Loading verse\u2026";
   const read = document.createElement("button");
   read.type = "button";
   read.className = "btn first-mention-read";
-  read.textContent = "Read " + refText(ref);
+  read.textContent = "Open in Read \u00b7 " + refText(ref);
   read.setAttribute("aria-label",
     "Read " + refText(ref) + " in the chapter");
   read.addEventListener("click", () => refJump(ref));
@@ -34768,13 +34853,11 @@ function appendMeaningBlock(parent, opts) {
       dictHost.className = "dict-host";
       appendDictionaryEntries(dictHost, opts.label, opts.forms, opts.origin, opts.kind);
       if (diveMode === "heavy" || diveMode === "expand") {
-        if (diveMode === "expand") {
-          const lay = document.createElement("p");
-          lay.className = "note expand-layman";
-          lay.textContent = "In plain words: old dictionaries " +
-            "of the original words. Background, never Scripture.";
-          drawer.appendChild(lay);
-        }
+        /* Root more door v833 dedupe (Joshua screenshot
+           Acts 17:18 Root Expand, "I see something being
+           said twice"): one plain-words line stands, in
+           the heavy slot below; this duplicate rests.
+           Source labels stand in the seeds/popups. */
         appendHeavyLexicon(drawer, opts.label,
           opts.forms, opts.strongs, opts.origin, dictHost);
       } else {
@@ -36937,9 +37020,9 @@ function appendHeavyLexicon(drawer, label, forms, strongs, origin, middleHost) {
   if (expandOnly) {
     const lay = document.createElement("p");
     lay.className = "note expand-layman";
-    lay.textContent = "In plain words: a deeper old " +
-      "dictionary of the original word. Background, " +
-      "never Scripture — Reference holds the rest.";
+    lay.textContent = "In plain words: old dictionaries " +
+      "of the original word. Background, never " +
+      "Scripture — Reference holds the rest.";
     slot.appendChild(lay);
   }
   if (refUxOn() && els.lemmaBody && drawer === els.lemmaBody) {
@@ -37376,21 +37459,29 @@ function appendCommentary(thread, origin) {
       clab.className = "note";
       clab.textContent = "Connected:";
       crow.appendChild(clab);
+      /* Root more door v833 (Joshua screenshot Branch
+         Expand Acts 17:1 Connected seeds: "Connected
+         seeds are broken"): each Connected seed opens
+         its own capped popup, labeled by connection
+         type; Close returns exact to Branch. */
       cNums.forEach(num => {
-        crow.appendChild(chipButton(
+        crow.appendChild(bridgeChip(num,
           "\u25cf " + num,
-          "Open the " + num + " word study — " +
-            "original-language match",
-          () => openDiveByNumber(num, "Search"),
-          "chip commentary-connection-chip"));
+          "Connected word " + num +
+            " — original-language match, open its popup",
+          "Connected \u2014 original-language match: a word " +
+            "in this verse tagged " + num +
+            " in STEPBible word matching."));
       });
       cNames.forEach(name => {
-        crow.appendChild(chipButton(
+        const chip = chipButton(
           "\u25b2 " + name,
           "Person / place profile for " + name +
-            " — historical reference",
-          () => openNameProfile(name),
-          "chip commentary-connection-chip"));
+            " — historical reference, open its popup",
+          () => openNameProfile(name, chip),
+          "chip commentary-connection-chip");
+        chip.setAttribute("aria-haspopup", "dialog");
+        crow.appendChild(chip);
       });
       slot.appendChild(crow);
     }
@@ -38358,6 +38449,56 @@ function branchToNumber(num) {
     });
   });
 }
+/* Root more door v833 (Joshua screenshot Branch
+   Expand Acts 17:18 OT-NT link seed H825: "OT NT
+   link seed broken. Needs popup"): bridge seeds
+   open a capped popup - lemma, connection type
+   labeled, verses inside, Open word study road;
+   Close returns exact to Branch/Echoes popup.
+   Both directions (Greek to Hebrew, Hebrew to
+   Greek) share the road. */
+function bridgeChip(num, label, aria, bridgeLabel) {
+  const host = document.createElement("div");
+  const pill = lemmaSeedPill(host, num, label,
+    { bridgeLabel });
+  const openBtn = document.createElement("button");
+  openBtn.type = "button";
+  openBtn.className = "btn secondary-action bridge-open-study";
+  openBtn.textContent = "Open word study \u00b7 " + num;
+  openBtn.setAttribute("aria-label",
+    "Open the full word study for " + num +
+    ". Back returns to this word study.");
+  openBtn.addEventListener("click", () =>
+    branchToNumber(num));
+  pill.body.insertBefore(openBtn,
+    pill.body.children[1] || null);
+  const chip = chipButton(label, aria, () => {
+    const nested = !!(seedPopupState &&
+      seedPopupState.body.contains(chip));
+    if (nested && seedPopupStack.length >= 2) {
+      const top = seedPopupState;
+      const slot = document.querySelector(
+        "#seedPopup .seed-popup-slot");
+      const topScroll = slot ? slot.scrollTop : 0;
+      closeSeedPopup(false);
+      const okSwap = openSeedPopup(chip, pill.body,
+        label, () => {
+          openSeedPopup(top.head, top.body, top.label,
+            top.onClose, { nested: true });
+          const slot2 = document.querySelector(
+            "#seedPopup .seed-popup-slot");
+          if (slot2) slot2.scrollTop = topScroll;
+        }, { nested: true });
+      if (!okSwap) openSeedPopup(top.head, top.body,
+        top.label, top.onClose, { nested: true });
+      return;
+    }
+    openSeedPopup(chip, pill.body, label, null,
+      nested ? { nested: true } : undefined);
+  }, "chip deep-word bridge-chip");
+  chip.setAttribute("aria-haspopup", "dialog");
+  return chip;
+}
 function branchGroup(box, label) {
   const g = document.createElement("div");
   g.className = "branch-group hidden";
@@ -38469,12 +38610,15 @@ function appendBranchGroups(box, e, threadBody) {
             }
             return;
           }
-          data.x.slice(0, 6).forEach(([hnum, heb]) => {
-            bridge.list.appendChild(chipButton(
-              heb + " · " + hnum,
-              "OT ↔ NT link: in the Septuagint, " + num +
-                " renders Hebrew " + hnum + " — deep word study",
-              () => branchToNumber(hnum), "chip deep-word"));
+                    data.x.slice(0, 6).forEach(([hnum, heb]) => {
+            bridge.list.appendChild(bridgeChip(hnum,
+              heb + " \u00b7 " + hnum,
+              "OT \u2194 NT link: in the Septuagint, " + num +
+                " renders Hebrew " + hnum + " \u2014 open its popup",
+              "OT \u2194 NT link \u2014 original-language match: " +
+                "in the Septuagint (the Greek Old Testament), " +
+                num + " renders Hebrew " + hnum + " (" + heb +
+                "). Abbott-Smith Septuagint bridge data."));
           });
           if (data.x.length) bridge.show();
         }).catch(() => {});
@@ -38499,11 +38643,14 @@ function appendBranchGroups(box, e, threadBody) {
             Number(a.slice(1)) - Number(b.slice(1)));
           const addGreek = g => {
             const target = entryForNumber(g);
-            bridge.list.appendChild(chipButton(
+            bridge.list.appendChild(bridgeChip(g,
               (target ? target.label + " \u00b7 " : "") + g,
               "OT \u2194 NT link: in the Septuagint, Greek " + g +
-                " renders this Hebrew word \u2014 deep word study",
-              () => branchToNumber(g), "chip deep-word"));
+                " renders this Hebrew word \u2014 open its popup",
+              "OT \u2194 NT link \u2014 original-language match: " +
+                "in the Septuagint (the Greek Old Testament), " +
+                "Greek " + g + " renders this Hebrew word. " +
+                "Abbott-Smith Septuagint bridge data."));
           };
           greek.slice(0, 6).forEach(addGreek);
           if (greek.length > 6) {
@@ -38527,7 +38674,7 @@ function appendBranchGroups(box, e, threadBody) {
         }).catch(() => {});
     }
   };
-  if (diveMode === "heavy" ||
+  if (diveMode === "heavy" || diveMode === "expand" ||
       foldIsOpen("foldDrawer", "threads", false) ||
       foldIsOpen("foldDrawer", "thread", false) ||
       foldIsOpen("foldDrawer", "every-verse", false)) load();
@@ -38536,6 +38683,9 @@ function appendBranchGroups(box, e, threadBody) {
       threadBody.previousElementSibling;
     if (head) head.addEventListener("click", load, { once: true });
   }
+  /* v833: opening Echoes itself loads the bridge. */
+  if (echoesPill.head) echoesPill.head.addEventListener(
+    "click", load);
   return echoesSection;
 }
 
@@ -40093,7 +40243,7 @@ function connToggle(label, build, opts) {
    verses, and the map. Family relations are not
    invented — the dictionary text itself is the
    historical reference, dated and named. */
-function openNameProfile(label) {
+function openNameProfile(label, headChip) {
   const body = document.createElement("div");
   body.className = "name-profile";
   const head = document.createElement("h3");
@@ -40110,7 +40260,6 @@ function openNameProfile(label) {
     "are not guessed; what the entry itself " +
     "says stands below, labeled."));
   body.appendChild(contextMiniCards(label));
-  body.appendChild(contextMiniCards(label));
   const dictSlot = document.createElement("div");
   dictSlot.className = "name-profile-dict";
   dictSlot.textContent = "Loading dictionary entries\u2026";
@@ -40120,8 +40269,30 @@ function openNameProfile(label) {
   body.appendChild(verseSlot);
   const mapSlot = document.createElement("div");
   body.appendChild(mapSlot);
-  openSeedPopup(null, body,
-    "Person / place — " + label);
+  const nestedProfile = !!(headChip &&
+    typeof seedPopupState !== "undefined" &&
+    seedPopupState && seedPopupState.body.contains(headChip));
+  if (nestedProfile && seedPopupStack.length >= 2) {
+    const top = seedPopupState;
+    const slotP = document.querySelector(
+      "#seedPopup .seed-popup-slot");
+    const topScroll = slotP ? slotP.scrollTop : 0;
+    closeSeedPopup(false);
+    const okSwap = openSeedPopup(headChip, body,
+      "Person / place — " + label, () => {
+        openSeedPopup(top.head, top.body, top.label,
+          top.onClose, { nested: true });
+        const slot2 = document.querySelector(
+          "#seedPopup .seed-popup-slot");
+        if (slot2) slot2.scrollTop = topScroll;
+      }, { nested: true });
+    if (!okSwap) openSeedPopup(top.head, top.body,
+      top.label, top.onClose, { nested: true });
+  } else {
+    openSeedPopup(headChip || null, body,
+      "Person / place — " + label, null,
+      nestedProfile ? { nested: true } : undefined);
+  }
   Promise.all([
     ensureDictEntry("easton", label, []).catch(() => null),
     ensureDictEntry("smith", label, []).catch(() => null)
@@ -40473,6 +40644,8 @@ function renderEntry(e) {
       meaning: e.meaning, forms: e.forms,
       strongs: e.strongs, uncertain: !!e.alignNone
     });
+    const readerCompare = compareKjvSeed(studyOrigin);
+    if (readerCompare) glance.appendChild(readerCompare);
     els.panelBody.appendChild(glance);
     return;
   }
@@ -40498,6 +40671,8 @@ function renderEntry(e) {
       meaning: e.meaning, forms: e.forms, strongs: e.strongs, uncertain: !!e.alignNone
     });
     glance.appendChild(buildWhyMeaning(e));
+    const kidCompare = compareKjvSeed(studyOrigin);
+    if (kidCompare) glance.appendChild(kidCompare);
     els.panelBody.append(glance, kidBlock);
     /* Kid digging v100: Who/Where card for a person
        or place name, Easton-gated inside; key words
@@ -40564,6 +40739,8 @@ function renderEntry(e) {
   const caution = alignNoneCaution(e);
   if (caution) glance.appendChild(caution);
   glance.appendChild(buildWhyMeaning(e));
+  const compareSeed = compareKjvSeed(studyOrigin);
+  if (compareSeed) glance.appendChild(compareSeed);
   /* Who & Where v334: name/place card at the
      top of the panel, exact headword only. */
   if (e.kind === "name" && !walk &&
@@ -50608,7 +50785,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v832";
+const OFFLINE_CACHE = "radar-reference-completion-v833";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -54509,6 +54686,11 @@ function contextMiniCards(label) {
   }, { passive: true });
   /* Practice verse word-fade in verse pill. */
   function decoratePractice(root) {
+    /* v833 duplicate Practice merge: Practice
+       remembering in the verse More popup is the
+       one home; the standing Practice verse button
+       at the pill bottom rests. */
+    return;
     (root || document).querySelectorAll(
       ".verse-pill:not([data-practice])").forEach(pill => {
       pill.dataset.practice = "1";

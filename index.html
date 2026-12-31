@@ -106,7 +106,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
            control keeps its id and handler. -->
       <div id="settingsBuildInfo" class="settings-build-info hidden">
         <p class="note hidden" id="changeNote" role="status"></p>
-        <p class="note" id="settingsBuildNote">This copy: Web v832. Android 1.0.66 carries Web v832 — the same build, no skew. Scripture and your place are unaffected.</p>
+        <p class="note" id="settingsBuildNote">This copy: Web v833. Android 1.0.67 carries Web v833 — the same build, no skew. Scripture and your place are unaffected.</p>
       </div>
       <p class="settings-group-head">Everyday reading — text size and Level first</p> <!-- Settings v790/v796 -->
       <div id="settingsReadingBody" class="settings-reading-open settings-core" role="group" aria-label="Reading settings">
@@ -202,11 +202,11 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="studyMarksToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="studyMarksToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
       <div class="settings-switch-row">
-        <span class="settings-switch-label" id="readerModeToggleLabel">Reader Mode — panel plain sense only</span>
+        <span class="settings-switch-label" id="readerModeToggleLabel">Plain sense only — word panel shows meaning only</span>
         <button id="readerModeToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="readerModeToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
       <div class="settings-switch-row">
-        <span class="settings-switch-label" id="readersViewToggleLabel">Reader's view — page clean, no marks</span>
+        <span class="settings-switch-label" id="readersViewToggleLabel">Clean page — page clean, no marks</span>
         <button id="readersViewToggle" class="settings-switch" type="button" role="switch" aria-checked="false" aria-labelledby="readersViewToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">Off</span></button>
       </div>
       <div class="settings-switch-row">
@@ -214,7 +214,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="questionSwitch" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="questionSwitchLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
       </div>
       </div>
-      <p class="aa-note">Both Reader switches show the exact BSB text — one quiets the word panel, the other quiets the page.</p>
+      <p class="aa-note">Both show the exact BSB text — Plain sense only quiets the word panel, Clean page quiets the page.</p>
       <p class="settings-group-head">Writing &amp; feel — prompts and display</p>
       <div class="settings-toggles" role="group" aria-label="Writing and feel switches">
       <div class="settings-switch-row">
@@ -325,7 +325,6 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <div id="backupInfo" class="backup-info hidden">
         <p class="note"><strong>★ Export backup file</strong> — place, journal, plans, settings; unencrypted — store private, outside browser.</p>
         <details class="honesty-fold"><summary>Why?</summary>
-          <p class="note">One file: place, journal, plans, settings.</p>
           <p class="note">Store it outside the browser. Plain file is readable — keep it private.</p>
           <p class="note">Encrypted file needs its password. No password, no open. PIN is only a screen lock.</p>
           <p class="note">New phone: Import → Merge. Notes are never duplicated.</p>
@@ -502,7 +501,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <p class="note">In crisis, trusted person or emergency number first.</p>
         <details class="honesty-fold">
           <summary>Learn more — what this road is for</summary>
-          <p class="note">This road is for app problems, ideas, and questions. In a crisis that road is slower than any inbox — a trusted person near you or your local emergency number comes first.</p>
+          <p class="note">This road is for app problems, ideas, and questions.</p>
         </details>
         <details class="honesty-fold">
           <summary>Requesting an ebook? Shelf rule</summary>
@@ -552,7 +551,7 @@ What happened, or what I wish for:</textarea>
             the BSB in Compare KJV, labeled wherever it
             stands — a second familiar voice, never the
             reading text, never blended.</li>
-          <li>Reader's view and Reader Mode present the
+          <li>Clean page and Plain sense only present the
             exact same BSB text — clean reading only,
             no second Bible bundled. Provenance register: every source names its edition, license, and attribution in ATTRIBUTION.md — public-domain and openly licensed (CC BY 4.0 / CC0) material are never presented as the same thing, and independent Hebrew/Greek scholarly review is still outstanding.</li>
         </ul></details>
@@ -787,7 +786,7 @@ What happened, or what I wish for:</textarea>
             Word-by-word stands as original-language
             work plus the Reference Original order ribbon
             (STEPBible, below).</li>
-          <li><strong>Reader's view:</strong> the Berean
+          <li><strong>Clean page:</strong> the Berean
             Reader's Bible presentation on Radar's exact
             BSB words — verse numbers and editorial
             headings rested, no second text bundled,
@@ -2144,8 +2143,8 @@ What happened, or what I wish for:</textarea>
         <p class="note" data-bulletized="1">• <strong>Verses the BSB leaves blank.</strong> Sixteen verses stand blank in the BSB because the earliest manuscripts do not carry them. The KJV carries them, and Compare KJV says so plainly instead of hiding the difference.</p>
         <p class="note" data-bulletized="1">• <strong>Psalm titles.</strong> Where the KJV carries a title above a psalm, Compare KJV shows it labeled above verse 1 — never counted as a verse.</p>
         <p class="note" data-bulletized="1">• <strong>Word-by-word.</strong> Each English word with the Hebrew or Greek behind it. In Reference, a word study's <strong>Original order · word structure (morphology)</strong> shows the verse in original word order with each word's grammar. Untraced words say so plainly — nothing guessed.</p>
-        <p class="note" data-bulletized="1">• <strong>Reader Mode — Plain sense only.</strong> Settings → Word Panel &amp; Marks seed → Reading page seed → Reader Mode: a clean page (no verse numbers, headings, or study marks), and tapping a word shows the word and its Plain sense only — no Strong's, Root, or Save foot. Untraced words still say so plainly, never guessed. Turn it off and Kid · Guided · Expand · Reference returns whole.</p>
-        <p class="note" data-bulletized="1">• <strong>Companion · Reader's view.</strong> The Berean Reader's Bible idea on Radar's exact BSB words: Settings → Word Panel &amp; Marks seed → Reading page seed → Reader's view rests verse numbers, editorial headings, and surrounding chrome for distraction-free clean reading; place, Prev/Next, Listen, Settings, and the eye exit stand. Every word still taps; tap the eye to exit and bring everything back.</p>
+        <p class="note" data-bulletized="1">• <strong>Plain sense only.</strong> Settings → Word Panel &amp; Marks seed → Reading page seed → Plain sense only: a clean page (no verse numbers, headings, or study marks), and tapping a word shows the word and its Plain sense only — no Strong's, Root, or Save foot. Untraced words still say so plainly, never guessed. Turn it off and Kid · Guided · Expand · Reference returns whole.</p>
+        <p class="note" data-bulletized="1">• <strong>Companion · Clean page.</strong> The Berean Reader's Bible idea on Radar's exact BSB words: Settings → Word Panel &amp; Marks seed → Reading page seed → Clean page rests verse numbers, editorial headings, and surrounding chrome for distraction-free clean reading; place, Prev/Next, Listen, Settings, and the eye exit stand. Every word still taps; tap the eye to exit and bring everything back.</p>
       </details>
       <details class="faq-details">
         <summary id="guide-connections">How do connections work?</summary>
@@ -2446,10 +2445,15 @@ What happened, or what I wish for:</textarea>
           before and after for context. Thread
           through Scripture and the Connections map
           are Branch seeds too, and open their own
-          popup the same way. In Expand, Branch ends
-          with a <strong>More branches in Reference</strong>
-          link — tap it and the same word stands in
-          Reference Branch, seed list first. Long Thayer and ISBE
+          popup the same way. In Expand, Root ends
+          with a <strong>More roots in Reference</strong>
+          link and Branch with
+          <strong>More branches in Reference</strong>
+          — tap either and the same word stands in
+          that stage in Reference, seed list first.
+          Guided Root ends with
+          <strong>More roots in Expand</strong> the
+          same way. Long Thayer and ISBE
           articles stand as section seeds inside
           their popup, in order, wording untouched.
           Long Jamieson-Fausset-Brown and Matthew
