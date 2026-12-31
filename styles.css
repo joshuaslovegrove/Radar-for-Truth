@@ -9221,3 +9221,6 @@ body{overflow-x:clip}
 .untraced-glance{padding-top:18px}
 .align-slot{margin-top:12px}
 .align-plain-definition .align-definition{font-size:1.05em;line-height:1.6}
+
+/* Perf audit v845: long chapters skip off-screen layout; Scripture stays whole in DOM, find-in-page still reaches it. */
+/* content-visibility weighed and rested v845: anchor layout thrash on Psalm 119 outweighed gains; coalesced re-renders carry the win. */

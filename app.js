@@ -1,4 +1,5 @@
-/* Definition first v844 (Joshua Dec 31 2026 Yes + "Don't need wall of text"): aligned definition plain first under Not yet traced badge, one quiet line, explanation rest in alignment seed. APK 1.0.78/v844. Cache v844. */
+/* Perf audit v845 (Joshua Yes, some spots laggy): coalesce async chapter re-renders, cache book validation, search scan prefilter + time-sliced index, long-chapter anchor re-land (content-visibility weighed, rested). Scripture whole in DOM, never virtualized. APK 1.0.79/v845. Cache v845. */
+/* Definition first v844 (Joshua Dec 31 2026 Yes + "Don't need wall of text"): aligned definition plain first under Not yet traced badge, one quiet line, explanation rest in alignment seed. APK 1.0.78/v844. Cache v845. */
 /* Aligned definition plain v843 (Joshua Dec 31 2026 screenshot Acts 17:5 formed Expand: Word stage said no meaning shown, alignment seed buried in Root, heading clipped): aligned definition stands plain in Word stage, copy names it, glance heading clear room. APK 1.0.77/v843. Cache v843. */
 /* Aligned definitions v842 (Joshua Dec 31 2026 tapped Show aligned definitions): untraced aligned words show original + STEPBible gloss + Strong definition inside existing alignment seed, labeled aligned in this verse not form-traced, phrase whole per occurrence; Kid rests, supplied/no-alignment honest. APK 1.0.76/v842. Cache v842. */
 /* First stage v841 (Joshua Dec 31 2026 screenshot, Acts 17:11 eagerness Guided, "seems untraced words do that"): untraced dock Word/First/Fruit - showOnly("first") hid glance and every door (no door keyed first), blank body. First now shows the Root door behind its First mention popup; dock tap opens that popup; Close lands on honest untraced content. Swept Guided/Expand/Reference/Kid. APK 1.0.75/v841. Cache v841. */
@@ -4966,8 +4967,10 @@ function forgetShard(src) {
   delete scriptCache[src];
   shardRetry.add(src);
 }
+const validatedBooks = new WeakSet(); /* Perf v845 */
 function validBookData(meta) {
   const data = window.RADAR_BOOKS[meta.name];
+  if (data && validatedBooks.has(data)) return data;
   if (!data || !Array.isArray(data.chapters) ||
       data.chapters.length !== meta.chapters) return null;
   /* Content integrity v562: a truncated or padded
@@ -4981,6 +4984,7 @@ function validBookData(meta) {
         verses.length !== verseCount(bookIdxOfMeta, ci + 1) ||
         verses.some(t => typeof t !== "string")) return null;
   }
+  validatedBooks.add(data); /* Perf v845: validate once per data object */
   return data;
 }
 function ensureBook(bookIdx) {
@@ -5240,9 +5244,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 844;
-const ANDROID_RELEASE = "1.0.78"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 844;
+const RADAR_BUILD = 845;
+const ANDROID_RELEASE = "1.0.79"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 845;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -20839,15 +20843,15 @@ function goTo(b, ch, verse, opts) {
   });
   if (diveMode !== "kid") ensureAlign(meta.testament).then(() => {
     if (token !== renderToken) return;
-    if (validBookData(meta)) rerenderPreservingScroll();
+    if (validBookData(meta)) scheduleRerenderPreservingScroll(token);
   }).catch(() => { /* dotted marks stay honest */ });
   ensureStructure(meta.testament).then(() => {
     if (token !== renderToken) return;
-    if (validBookData(meta)) rerenderPreservingScroll(); /* v248 */
+    if (validBookData(meta)) scheduleRerenderPreservingScroll(token); /* v248 */
   }).catch(() => { /* verse-line fallback stays honest */ });
   ensureLexicon(meta.testament).then(() => {
     if (token !== renderToken) return;
-    if (validBookData(meta)) rerenderPreservingScroll(); /* v248 */
+    if (validBookData(meta)) scheduleRerenderPreservingScroll(token); /* v248 */
   }).catch(() => {
     if (token !== renderToken) return;
     lexiconFailed[meta.testament] = true;
@@ -20859,6 +20863,14 @@ function goTo(b, ch, verse, opts) {
    re-renders keep the reader's exact scroll place;
    Trail arrival scrolls instantly with a steady
    highlight — no smooth glide, no pulse. */
+let rerenderTimer = 0; /* Perf v845: align/structure/lexicon land near together; one re-render, not three */
+function scheduleRerenderPreservingScroll(token) {
+  clearTimeout(rerenderTimer);
+  rerenderTimer = setTimeout(() => {
+    if (token !== renderToken) return;
+    rerenderPreservingScroll();
+  }, 150);
+}
 function rerenderPreservingScroll() {
   const y = window.scrollY;
   const active = document.activeElement;
@@ -20899,6 +20911,22 @@ function scrollToVerse(v, flash) {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     el.scrollIntoView({ block: "start",
       behavior: reduced ? "auto" : "smooth" });
+    /* Perf v845: long-chapter anchor re-land (content-visibility weighed, rested)
+       heights settle as blocks render; re-land
+       until the verse truly stands in view. */
+    if (els.verses.classList.contains("long-chapter")) {
+      let tries = 0;
+      const reland = () => {
+        const t = $("verse-" + v);
+        if (!t || tries++ > 6) return;
+        const top = t.getBoundingClientRect().top;
+        if (top < -40 || top > 320) {
+          t.scrollIntoView({ block: "start", behavior: "auto" });
+          setTimeout(reland, 140);
+        }
+      };
+      setTimeout(reland, 350);
+    }
   }
   if (flash) {
     const segs = els.verses.querySelectorAll('.verse[data-verse="' + v + '"]');
@@ -21233,6 +21261,7 @@ function renderChapter() {
     return;
   }
   const texts = data.chapters[chapter - 1] || [];
+  els.verses.classList.toggle("long-chapter", texts.length > 60); /* Perf v845 */
   /* BSB structure v45: render the BSB's own paragraph
      groupings, poetic lines, lists, and editorial section
      headings. Segments slice the bundled verse text by
@@ -42686,8 +42715,8 @@ function buildSearchIndexIdle() {
   const idx = new Map();
   let bi = 0;
   const step = () => {
-    const end = Math.min(bi + 4, BOOKMETA.length);
-    for (; bi < end; bi++) {
+    const t0 = performance.now(); /* Perf v845 time-sliced, no idle starvation */
+    for (; bi < BOOKMETA.length && performance.now() - t0 < 12; bi++) {
       const data = window.RADAR_BOOKS[BOOKMETA[bi].name];
       data.chapters.forEach((verses, ci) =>
         verses.forEach((text, vi) => {
@@ -42708,16 +42737,16 @@ function buildSearchIndexIdle() {
     }
     if (bi < BOOKMETA.length) {
       if (window.requestIdleCallback)
-        requestIdleCallback(step, { timeout: 1000 });
-      else setTimeout(step, 30);
+        requestIdleCallback(step, { timeout: 200 });
+      else setTimeout(step, 0);
     } else {
       searchIndex = idx;
       searchIndexBuilding = false;
     }
   };
   if (window.requestIdleCallback)
-    requestIdleCallback(step, { timeout: 1000 });
-  else setTimeout(step, 30);
+    requestIdleCallback(step, { timeout: 200 });
+  else setTimeout(step, 0);
 }
 function searchBible(query) {
   const q = query.trim().toLowerCase();
@@ -42764,7 +42793,8 @@ function searchBible(query) {
     data.chapters.forEach((verses, ci) => verses.forEach((text, vi) => {
       let hit = false;
       if (isPhrase) hit = normalizeText(text).includes(needle);
-      else hit = standaloneTokens(text).some(tok => base(tok) === wordBase);
+      else hit = text.toLowerCase().includes(wordBase) && /* Perf v845 prefilter */
+        standaloneTokens(text).some(tok => base(tok) === wordBase);
       if (hit) results.push({ ref: [bi, ci + 1, vi + 1], text });
     }));
   });
@@ -51722,7 +51752,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v844";
+const OFFLINE_CACHE = "radar-reference-completion-v845";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
