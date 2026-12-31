@@ -1,11 +1,13 @@
-/* Scroll v851: Scroll vs Pages cut, continuous scroll only, scrubber stands, Pages setting migrates. Cache v851. */
-/* Reading view v850: grammar shapes Reference only; Clean page+Study marks merge into Reading view Standard/Study marks/Distraction-free, settings migrated. Cache v851. */
-/* Cut v849: Screen PIN/portable zip/auto-save retired; device lock+passphrase, Export json/md, imports stand. Cache v851. */
+/* Bloat v853 (Joshua Dec 31 2026 Fix what's real): txt/guided wizard/dual export/intermediate packs cut; Test merged into import preview; Guide Levels quiet fold, display fold; Collections+Garden one fold, legacy collections/garden data + backup import untouched; Plain sense/Classroom rest, not cut. APK 1.0.86/v853. Cache v853. */
+/* First reader v852 (Joshua Dec 31 2026): step 3 names Fruit; Done coach carries Share + Install decision doors after value; search placeholder names a verse example. APK 1.0.86/v852. Cache v853. */
+/* Scroll v851: Scroll vs Pages cut, continuous scroll only, scrubber stands, Pages setting migrates. Cache v853. */
+/* Reading view v850: grammar shapes Reference only; Clean page+Study marks merge into Reading view Standard/Study marks/Distraction-free, settings migrated. Cache v853. */
+/* Cut v849: Screen PIN/portable zip/auto-save retired; device lock+passphrase, Export json/md, imports stand. Cache v853. */
 /* Merge v848 (Joshua Dec 31 2026): Personal Foundations 10 fill-ins fold into Guided Trails, Topics category removed; 3-Minute Quiet Read is featured starter trail inside Guided Trails, same engine, no separate entry. Content/progress preserved (radar.foundations, radar.guidedTrails unchanged). APK 1.0.82/v848. Cache v848. */
-/* First-run banners v847 (Joshua Dec 31 2026): initial screen prioritizes Start reading / Take a 30-second Word Walk; Install pill+whisper and Prose legend rest until coach/walk done or Start reading chosen, value before install ask. Top Prose skip-link (screen reader) and Settings install road stand. APK 1.0.81/v847. Cache v851. */
-/* Share stubs v846 (Joshua Dec 31 2026): dist/<book>/<chapter>/ stubs all 1,189 chapters, curated verse config, exact BSB OG/Twitter, noscript, ?verse redirect, generic 404. APK 1.0.80/v846. Cache v851. */
-/* Perf audit v845 (Joshua Yes, some spots laggy): coalesce async chapter re-renders, cache book validation, search scan prefilter + time-sliced index, long-chapter anchor re-land (content-visibility weighed, rested). Scripture whole in DOM, never virtualized. APK 1.0.79/v845. Cache v851. */
-/* Definition first v844 (Joshua Dec 31 2026 Yes + "Don't need wall of text"): aligned definition plain first under Not yet traced badge, one quiet line, explanation rest in alignment seed. APK 1.0.78/v844. Cache v851. */
+/* First-run banners v847 (Joshua Dec 31 2026): initial screen prioritizes Start reading / Take a 30-second Word Walk; Install pill+whisper and Prose legend rest until coach/walk done or Start reading chosen, value before install ask. Top Prose skip-link (screen reader) and Settings install road stand. APK 1.0.81/v847. Cache v853. */
+/* Share stubs v846 (Joshua Dec 31 2026): dist/<book>/<chapter>/ stubs all 1,189 chapters, curated verse config, exact BSB OG/Twitter, noscript, ?verse redirect, generic 404. APK 1.0.80/v846. Cache v853. */
+/* Perf audit v845 (Joshua Yes, some spots laggy): coalesce async chapter re-renders, cache book validation, search scan prefilter + time-sliced index, long-chapter anchor re-land (content-visibility weighed, rested). Scripture whole in DOM, never virtualized. APK 1.0.79/v845. Cache v853. */
+/* Definition first v844 (Joshua Dec 31 2026 Yes + "Don't need wall of text"): aligned definition plain first under Not yet traced badge, one quiet line, explanation rest in alignment seed. APK 1.0.78/v844. Cache v853. */
 /* Aligned definition plain v843 (Joshua Dec 31 2026 screenshot Acts 17:5 formed Expand: Word stage said no meaning shown, alignment seed buried in Root, heading clipped): aligned definition stands plain in Word stage, copy names it, glance heading clear room. APK 1.0.77/v843. Cache v843. */
 /* Aligned definitions v842 (Joshua Dec 31 2026 tapped Show aligned definitions): untraced aligned words show original + STEPBible gloss + Strong definition inside existing alignment seed, labeled aligned in this verse not form-traced, phrase whole per occurrence; Kid rests, supplied/no-alignment honest. APK 1.0.76/v842. Cache v842. */
 /* First stage v841 (Joshua Dec 31 2026 screenshot, Acts 17:11 eagerness Guided, "seems untraced words do that"): untraced dock Word/First/Fruit - showOnly("first") hid glance and every door (no door keyed first), blank body. First now shows the Root door behind its First mention popup; dock tap opens that popup; Close lands on honest untraced content. Swept Guided/Expand/Reference/Kid. APK 1.0.75/v841. Cache v841. */
@@ -5250,9 +5252,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 851;
-const ANDROID_RELEASE = "1.0.85"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 851;
+const RADAR_BUILD = 853;
+const ANDROID_RELEASE = "1.0.86"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 853;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -12040,10 +12042,9 @@ function firstChapterText() {
       : "Step 2 of 3 \u2014 Tap a word, done \u2713. " +
         "Now tap Root \u2014 original word.";
   }
-  return "Step 3 of 3 \u2014 Understand and apply " +
-    "it: Plain sense first, then Save to Journal " +
-    "at the foot of the panel. Saving keeps this " +
-    "word for you.";
+  return "Step 3 of 3 \u2014 Tap Fruit \u2014 Live it, " +
+    "then Save to Journal at the foot of the " +
+    "panel. Saving keeps this word for you.";
 }
 function firstChapterNote() {
   /* First-time v680: the Not yet traced honesty
@@ -12131,13 +12132,26 @@ function paintFirstChapter() {
   /* First-run banners v847: Start reading is the
      primary door, the 30-second Word Walk stands
      beside it at step 1; install/prose wait. */
-  els.firstChapterSkip.textContent = "Start reading";
+  /* First reader v852: after value, Done carries
+     the two decisions plain — Share this verse,
+     Install to keep Radar — beside Close. In the
+     installed app the Install door rests. */
+  const installedHere = !!window.RadarAndroid ||
+    window.matchMedia("(display-mode: standalone)").matches;
+  els.firstChapterSkip.textContent =
+    firstChapterDoneShowing
+      ? "Install \u2014 keep Radar" : "Start reading";
   els.firstChapterSkip.classList.toggle("hidden",
-    firstChapterDoneShowing);
+    firstChapterDoneShowing && installedHere);
   if (els.firstChapterWalk) {
+    els.firstChapterWalk.textContent =
+      firstChapterDoneShowing
+        ? "Share this verse"
+        : "Take a 30-second Word Walk";
     els.firstChapterWalk.classList.toggle("hidden",
-      !(firstChapterActive() &&
-        firstChapter.step === 1));
+      !(firstChapterDoneShowing ||
+        (firstChapterActive() &&
+          firstChapter.step === 1)));
   }
   if (typeof paintPanelModeSwitch === "function") {
     paintPanelModeSwitch();
@@ -12219,11 +12233,32 @@ function firstChapterAdvance(step) {
 function setupFirstChapter() {
   if (els.firstChapterSkip) {
     els.firstChapterSkip.addEventListener("click",
-      skipFirstChapter);
+      () => {
+        if (firstChapterDoneShowing) {
+          const pill =
+            document.getElementById("installPillBtn");
+          if (pill) pill.click();
+          return;
+        }
+        skipFirstChapter();
+      });
   }
   if (els.firstChapterWalk) {
     els.firstChapterWalk.addEventListener("click",
       () => {
+        if (firstChapterDoneShowing) {
+          const b = BOOKMETA.findIndex(
+            x => x.name === "Matthew");
+          shareTextSnippet(
+            "\u201cBut seek first the kingdom of God " +
+            "and His righteousness, and all these " +
+            "things will be added unto you.\u201d " +
+            "\u2014 Matthew 6:33 (BSB)\n" +
+            shareUrl(b, 6, 33, null,
+              { word: "kingdom" }),
+            els.firstChapterWalk);
+          return;
+        }
         if (typeof startWalk === "function") {
           startWalk(diveMode);
         }
@@ -13695,7 +13730,7 @@ function paintSearchByLevel() {
   const input = document.getElementById("searchInput");
   if (!input) return;
   input.placeholder = (diveMode === "kid" ||
-      diveMode === "light") ? "Word or verse"
+      diveMode === "light") ? "Word or verse \u2014 e.g. John 3:16"
     : "Word, verse, H2617, or \u05d7\u05e1\u05d3";
   document.querySelectorAll(".search-example").forEach(btn => {
     if (btn.dataset.q === "H2617")
@@ -13864,8 +13899,7 @@ function setSettingsAdvanced(open) {
   const pw=$("backupPassword");
   const pwRow=pw&&pw.closest(".backup-row");
   if(pwRow) exportBody.appendChild(pwRow);
-  ["exportEncryptedBtn"].forEach(id=>{
-    const b=$(id); if(b) b.classList.add("hidden");});
+  /* Bloat v853: wizard cut, direct roads stand. */
   const shareRow=document.createElement("div");
   shareRow.className="backup-row backup-share-row";
   ["shareBackupBtn","shareEncryptedBtn","shareJournalBtn"]
@@ -13891,13 +13925,9 @@ function setSettingsAdvanced(open) {
         /* Make-a-backup row: duplicate export rests,
            recovery sheet road moves to More. */
         const exp=row.querySelector("#exportBackupBtn");
-        if(exp){
-          exp.classList.add("hidden");
-          const lbl=row.querySelector(".backup-row-label");
-          if(lbl) lbl.textContent="Recovery sheet — paper for your password:";
-        }
+        if(exp) exportBody.appendChild(row);
         const jour=row.querySelector("#exportJournalBtn");
-        if(jour) jour.classList.add("hidden");
+        if(jour) exportBody.appendChild(row);
         const zip=row.querySelector("#archiveZipBtn");
         if(zip) zip.classList.add("hidden");
         moreBody.appendChild(row);
@@ -13949,7 +13979,7 @@ function setSettingsAdvanced(open) {
   grid.className="settings-seeds-grid offline-roads";
   grid.setAttribute("role","group");
   grid.setAttribute("aria-label","Offline roads");
-  grid.append(moreSeed,installSeed,checkSeed);
+  grid.append(installSeed,checkSeed); /* Bloat v853 intermediate packs cut */
   const actions=body.querySelector(".offline-actions");
   const meter=$("storageMeter");
   /* Standing: status, meter, Core, Full, seeds,
@@ -13961,7 +13991,7 @@ function setSettingsAdvanced(open) {
     if(dl) checkBody.appendChild(dl);
     if(meter) actions.insertBefore(meter,core);
   }
-  grid.after(moreBody,installBody,checkBody);
+  grid.after(installBody,checkBody);
   /* More: smaller download choices whole. */
   ["downloadLanguagesBtn","downloadCommentariesBtn"]
     .forEach(id=>{const b=$(id); if(b) moreBody.appendChild(b);});
@@ -51812,7 +51842,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v851";
+const OFFLINE_CACHE = "radar-reference-completion-v853";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library

@@ -1,3 +1,7 @@
+- v853 Bloat (Joshua Dec 31 2026): chapter-note .txt, guided export wizard, dual Backup+readable, intermediate language/commentary packs cut (Core/Full stand); Test a backup merged into Import preview-then-choose; Guide Levels quiet fold, Display fold; Collections+Garden one fold, legacy data/import untouched; Plain sense/Classroom rest not cut. Cache v853.
+
+- v852 First reader (Joshua Dec 31 2026): step 3 names Fruit; Done coach carries Share this verse + Install — keep Radar doors after value (Install rests in installed app); search placeholder names a verse example. First-reader test kit in workspace proactivity. Cache v852.
+
 - v851 Cut (Joshua Dec 31 2026): Screen PIN retired (old PIN record removed on sight, journal/passphrase untouched; device lock + Journal Passphrase stand), portable .zip export and auto-save retired (handle/intent cleared, old file untouched), Export .json/.md and backup import stand, quiet note in Backup/Guide. Cache v851.
 
 - v851 Reading view (Joshua Dec 31 2026): grammar shapes Reference level only; Clean page + Study marks merge into one Reading view selector Standard / Study marks / Distraction-free, old settings migrated (Clean page wins, then marks), legacy keys synced for backup. Cache v851.

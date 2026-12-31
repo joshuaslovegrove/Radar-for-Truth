@@ -106,7 +106,7 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
            control keeps its id and handler. -->
       <div id="settingsBuildInfo" class="settings-build-info hidden">
         <p class="note hidden" id="changeNote" role="status"></p>
-        <p class="note" id="settingsBuildNote">This copy: Web v851. Android 1.0.85 carries Web v851 — the same build, no skew. Scripture and your place are unaffected.</p>
+        <p class="note" id="settingsBuildNote">This copy: Web v853. Android 1.0.86 carries Web v853 — the same build, no skew. Scripture and your place are unaffected.</p>
       </div>
       <p class="settings-group-head">Everyday reading — text size and Level first</p> <!-- Settings v790/v796 -->
       <div id="settingsReadingBody" class="settings-reading-open settings-core" role="group" aria-label="Reading settings">
@@ -216,13 +216,13 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
         <button id="journalPromptToggle" class="settings-switch" type="button" role="switch" aria-checked="true" aria-labelledby="journalPromptToggleLabel" ><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span class="switch-word">On</span></button>
       </div>
       <div class="settings-switch-row">
-        <span class="settings-switch-label" id="displayThemeLabel">Display <span class="settings-effect">OLED · sepia · e-ink</span></span>
+        <details class="display-fold"><summary>Display — OLED · sepia · e-ink</summary><span class="settings-switch-label hidden" id="displayThemeLabel">Display <span class="settings-effect">OLED · sepia · e-ink</span></span>
         <div class="aa-row display-theme-row" role="group" aria-labelledby="displayThemeLabel">
           <button class="btn display-theme-btn" type="button" data-display-theme="standard" aria-pressed="true">Standard</button>
           <button class="btn display-theme-btn" type="button" data-display-theme="oled" aria-pressed="false">OLED</button>
           <button class="btn display-theme-btn" type="button" data-display-theme="sepia" aria-pressed="false">Sepia</button>
           <button class="btn display-theme-btn" type="button" data-display-theme="eink" aria-pressed="false">E-Ink</button>
-        </div>
+        </div></details>
       </div>
       <div class="settings-switch-row">
         <span class="settings-switch-label" id="grammarToggleLabel">Grammar shapes <span class="settings-effect">Reference level only</span></span>
@@ -297,25 +297,6 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
           <button id="secretsInfoBtn" class="btn secondary-action backup-info-btn" type="button" aria-expanded="false" aria-controls="threeSecretMap">Two secrets info</button>
           <button id="backupRemindersToggle" class="btn secondary-action" type="button" aria-pressed="true">Reminders on ✓</button>
         </div>
-        <div class="guided-export" id="guidedExport">
-          <p class="aa-label">Guided export — choose in seeds</p>
-          <p class="note"><strong>Step 1 · Scope</strong></p>
-          <div class="aa-row guided-export-row" role="group" aria-label="Guided export scope">
-            <button class="btn aa-third guided-scope-btn primary" type="button" data-guided-scope="full" aria-pressed="true">Full .json</button>
-            <button class="btn aa-third guided-scope-btn" type="button" data-guided-scope="journal" aria-pressed="false">Journal .md</button>
-                      </div>
-          <p class="note"><strong>Step 2 · Protection</strong></p>
-          <div class="aa-row guided-export-row" role="group" aria-label="Guided export protection">
-            <button class="btn aa-half guided-protection-btn primary" type="button" data-guided-protection="plain" aria-pressed="true">Unencrypted — store outside browser</button>
-            <button class="btn aa-half guided-protection-btn" type="button" data-guided-protection="locked" aria-pressed="false">Password-locked</button>
-          </div>
-          <div id="guidedExportStep3" class="guided-export-step3 hidden">
-            <p class="note"><strong>Step 3 · Password cannot be recovered.</strong> Tick the confirmation below, and take the Recovery Sheet before export if you want paper.</p>
-            <button id="guidedRecoverySheetBtn" class="btn secondary-action" type="button">Download Recovery Sheet</button>
-          </div>
-          <button id="guidedExportBtn" class="btn primary aa-full" type="button">Export with these choices</button>
-          <p class="note" id="guidedExportNote" role="status">Full backup, unencrypted — store it private, outside the browser.</p>
-        </div>
         <div id="backupInfo" class="backup-info hidden">
         <p class="note"><strong>★ Export backup file</strong> — place, journal, plans, settings; unencrypted — store private, outside browser.</p>
         <details class="honesty-fold"><summary>Why?</summary>
@@ -340,9 +321,8 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
             <button id="recoverySheetBtn" class="btn secondary-action" type="button" aria-label="Make a printable recovery sheet">Recovery sheet</button>
           </div>
           <div class="backup-row backup-danger">
-            <span class="backup-row-label">Restore from a backup file:</span>
-            <button id="importBackupBtn" class="btn" type="button" aria-label="Import app backup to restore">Import to restore</button>
-            <button id="testBackupBtn" class="btn secondary-action" type="button" aria-label="Test a backup file without restoring">Test a backup</button>
+            <span class="backup-row-label">Restore — preview counts first, nothing touched until you choose Merge or Replace:</span>
+            <button id="importBackupBtn" class="btn" type="button" aria-label="Import app backup to restore">Import — preview, then choose</button>
           </div>
           <div class="backup-row">
             <span class="backup-row-label">Password-locked backup — locks the exported file only. No reset:</span>
@@ -362,11 +342,6 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
             <span class="backup-row-label">Journal copy only — no restore:</span>
             <button id="exportJournalBtn" class="btn" type="button" aria-label="Export journal (.md)">Export (.md)</button>
             <button id="shareJournalBtn" class="btn hidden" type="button" aria-label="Share journal file">Share</button>
-          </div>
-          <div class="backup-row">
-            <span class="backup-row-label">Readable copy:</span>
-                        <button id="dualBackupBtn" class="btn secondary-action" type="button">Backup + readable copy</button>
-            <span class="note" id="archiveStatus" role="status"></span>
           </div>
         </div>
         <input id="importBackupFile" type="file" accept=".json,application/json" class="hidden" aria-label="Choose a Radar backup file to import">
@@ -395,10 +370,6 @@ try{if(localStorage.getItem('radar.legendDismissed')==='true')document.body.clas
       <p id="iosStorageWarning" class="note ios-storage-warning hidden" role="status"><strong>iPhone / Safari:</strong> iOS may reclaim kept files and unbacked-up data. <strong>Export a backup before switching to the Home Screen copy</strong> — it keeps its own journal, separate from Safari.</p>
         <button id="downloadCoreBtn" class="btn primary" type="button">Core Bible &amp; Guided (about 11 MB)</button>
         <button id="downloadAllBtn" class="btn secondary-action" type="button">Full Reference Library — Download All (about 123 MB)</button>
-        <details class="honesty-fold"><summary>More choices — smaller downloads</summary>
-        <button id="downloadLanguagesBtn" class="btn secondary-action" type="button">Original languages &amp; lexicons download (adds about 42 MB)</button>
-        <button id="downloadCommentariesBtn" class="btn secondary-action" type="button">Classic commentaries &amp; encyclopedias download (adds about 53 MB)</button>
-        </details>
         <!-- Offline honesty v147, layered v156 (Joshua,
              Dec 25 2026, 4:54 AM): one quiet line where
              the promise stands; the why folds one tap
@@ -1344,8 +1315,6 @@ What happened, or what I wish for:</textarea>
         </div>
         <button id="chapterNoteSave" class="btn note-save-btn" type="button"
           aria-label="Save note">Save</button>
-        <button id="chapterNoteExport" class="btn" type="button"
-          aria-label="Export this chapter note as a plain text file">Export .txt</button>
       </div>
       <p id="chapterNoteStatus" class="note capture-status" role="status"></p>
     </div>
@@ -1499,10 +1468,6 @@ What happened, or what I wish for:</textarea>
       <div id="pickupCard" class="pickup-card hidden">
         <div id="pickupBody" class="pickup-body"></div>
       </div>
-        <div class="study-garden-card">
-          <p id="gardenPreview" class="garden-preview study-card-subtitle" role="status"></p>
-          <div id="seedGarden" class="seed-garden"></div>
-        </div>
         </div>
       </section>
       <section class="study-door" data-study-door="library" data-study-group="library">
@@ -1531,7 +1496,12 @@ What happened, or what I wish for:</textarea>
       </section>
       </div>
       <details class="collections-fold" id="collectionsFold">
-        <summary>My collections · Worth revisiting</summary>
+        <summary>My collections · Garden · Worth revisiting</summary>
+        <div class="study-garden-card">
+          <p id="gardenPreview" class="garden-preview study-card-subtitle" role="status"></p>
+          <div id="seedGarden" class="seed-garden"></div>
+        </div>
+        
         <div id="collectionsBody"></div>
       </details>
       <div class="study-seed-panel hidden" id="studySeedPanel-trails"></div>
@@ -1726,7 +1696,7 @@ What happened, or what I wish for:</textarea>
       <label class="sr-only" for="searchInput">Search the whole Bible</label>
       <div class="search-row search-main-row">
         <input id="searchInput" type="search" autocomplete="off"
-          placeholder="Word or verse">
+          placeholder="Word or verse — e.g. John 3:16">
         <button id="searchClear" class="btn clear-btn hidden" type="button"
           aria-label="Clear the search and show the starter examples">✕</button>
         <button id="searchGo" class="btn primary" type="button">Search</button>
