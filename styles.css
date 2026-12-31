@@ -9224,3 +9224,11 @@ body{overflow-x:clip}
 
 /* Perf audit v845: long chapters skip off-screen layout; Scripture stays whole in DOM, find-in-page still reaches it. */
 /* content-visibility weighed and rested v845: anchor layout thrash on Psalm 119 outweighed gains; coalesced re-renders carry the win. */
+
+/* First-run banners v847: value before install ask.
+   Start reading / 30-second Word Walk first; Install
+   pill+whisper and Prose legend rest behind gate.
+   Top Prose skip-link stands for screen readers. */
+body.first-run-value #installPillBtn,
+body.first-run-value #installWhisper,
+body.first-run-value #marksLegend{display:none !important}

@@ -1,6 +1,7 @@
-/* Share stubs v846 (Joshua Dec 31 2026): dist/<book>/<chapter>/ stubs all 1,189 chapters, curated verse config, exact BSB OG/Twitter, noscript, ?verse redirect, generic 404. APK 1.0.80/v846. Cache v846. */
-/* Perf audit v845 (Joshua Yes, some spots laggy): coalesce async chapter re-renders, cache book validation, search scan prefilter + time-sliced index, long-chapter anchor re-land (content-visibility weighed, rested). Scripture whole in DOM, never virtualized. APK 1.0.79/v845. Cache v846. */
-/* Definition first v844 (Joshua Dec 31 2026 Yes + "Don't need wall of text"): aligned definition plain first under Not yet traced badge, one quiet line, explanation rest in alignment seed. APK 1.0.78/v844. Cache v846. */
+/* First-run banners v847 (Joshua Dec 31 2026): initial screen prioritizes Start reading / Take a 30-second Word Walk; Install pill+whisper and Prose legend rest until coach/walk done or Start reading chosen, value before install ask. Top Prose skip-link (screen reader) and Settings install road stand. APK 1.0.81/v847. Cache v847. */
+/* Share stubs v846 (Joshua Dec 31 2026): dist/<book>/<chapter>/ stubs all 1,189 chapters, curated verse config, exact BSB OG/Twitter, noscript, ?verse redirect, generic 404. APK 1.0.80/v846. Cache v847. */
+/* Perf audit v845 (Joshua Yes, some spots laggy): coalesce async chapter re-renders, cache book validation, search scan prefilter + time-sliced index, long-chapter anchor re-land (content-visibility weighed, rested). Scripture whole in DOM, never virtualized. APK 1.0.79/v845. Cache v847. */
+/* Definition first v844 (Joshua Dec 31 2026 Yes + "Don't need wall of text"): aligned definition plain first under Not yet traced badge, one quiet line, explanation rest in alignment seed. APK 1.0.78/v844. Cache v847. */
 /* Aligned definition plain v843 (Joshua Dec 31 2026 screenshot Acts 17:5 formed Expand: Word stage said no meaning shown, alignment seed buried in Root, heading clipped): aligned definition stands plain in Word stage, copy names it, glance heading clear room. APK 1.0.77/v843. Cache v843. */
 /* Aligned definitions v842 (Joshua Dec 31 2026 tapped Show aligned definitions): untraced aligned words show original + STEPBible gloss + Strong definition inside existing alignment seed, labeled aligned in this verse not form-traced, phrase whole per occurrence; Kid rests, supplied/no-alignment honest. APK 1.0.76/v842. Cache v842. */
 /* First stage v841 (Joshua Dec 31 2026 screenshot, Acts 17:11 eagerness Guided, "seems untraced words do that"): untraced dock Word/First/Fruit - showOnly("first") hid glance and every door (no door keyed first), blank body. First now shows the Root door behind its First mention popup; dock tap opens that popup; Close lands on honest untraced content. Swept Guided/Expand/Reference/Kid. APK 1.0.75/v841. Cache v841. */
@@ -5245,9 +5246,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 846;
-const ANDROID_RELEASE = "1.0.80"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 846;
+const RADAR_BUILD = 847;
+const ANDROID_RELEASE = "1.0.81"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 847;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -11897,7 +11898,7 @@ const els = {};
  "checkinLines","checkinIntro","checkinPins","journalModeNote","journalModeCheckin",
  "journalTextLabel","journalRefHelp","journalSave","studyDashboard","studySubHead",
  "studySubTitle","studyBackBtn",
- "checkinBridgeBtn","checkinReturnLink","journalFilterClear","readWhisper","readWhisperDismiss","readWhisperWord","readWhisperWalk","firstChapterCoach","firstChapterText","firstChapterAction","firstChapterSkip","walkCoach","walkCoachText","walkCoachAction","walkExit",
+ "checkinBridgeBtn","checkinReturnLink","journalFilterClear","readWhisper","readWhisperDismiss","readWhisperWord","readWhisperWalk","firstChapterCoach","firstChapterText","firstChapterAction","firstChapterSkip","firstChapterWalk","walkCoach","walkCoachText","walkCoachAction","walkExit",
  "foundationsList","foundationsDetail","lemmaBody","topicsList",
  "journalFilter","journalFilterStatus","chapterNote","chapterNoteLabel","chapterNoteStarters","journalStarters",
  "chapterEndNav","chapterNoteToggle","chapterNoteText","chapterNoteSave","chapterNoteStatus","chapterNoteRef",
@@ -11987,6 +11988,25 @@ function firstChapterActive() {
     !firstChapter.skipped &&
     firstChapter.step >= 1 && firstChapter.step <= 3;
 }
+/* First-run banners v847: value before the ask.
+   While a brand-new reader still stands at the
+   first door (coach unstarted/active, Done line
+   up, or a Word Walk running), the Install pill,
+   install whisper, and Prose legend rest. Start
+   reading, finishing the coach, or exiting the
+   walk lifts the gate. The top Prose skip-link
+   (screen-reader road) and the Settings/Guide
+   install road always stand - sought, not pushed. */
+function firstRunValuePending() {
+  return firstChapterActive() ||
+    firstChapterDoneShowing ||
+    (typeof walk !== "undefined" && !!walk) ||
+    (!firstChapter && !hadSavedState);
+}
+function paintFirstRunValue() {
+  document.body.classList.toggle(
+    "first-run-value", firstRunValuePending());
+}
 function firstChapterText() {
   const kid = diveMode === "kid";
   if (firstChapterDoneShowing) {
@@ -12038,6 +12058,7 @@ function paintFirstChapter() {
   document.body.classList.toggle(
     "first-chapter-active",
     firstChapterActive() || firstChapterDoneShowing);
+  paintFirstRunValue();
   if (!els.firstChapterCoach) return;
   const show = (firstChapterActive() ||
     firstChapterDoneShowing) && !walk &&
@@ -12094,8 +12115,21 @@ function paintFirstChapter() {
       : "Go to Matthew 6:33";
   els.firstChapterAction.classList.toggle("hidden",
     !(firstChapterDoneShowing || offPlace));
+  els.firstChapterAction.classList.toggle("primary",
+    firstChapterDoneShowing);
+  els.firstChapterAction.classList.toggle(
+    "secondary-action", !firstChapterDoneShowing);
+  /* First-run banners v847: Start reading is the
+     primary door, the 30-second Word Walk stands
+     beside it at step 1; install/prose wait. */
+  els.firstChapterSkip.textContent = "Start reading";
   els.firstChapterSkip.classList.toggle("hidden",
     firstChapterDoneShowing);
+  if (els.firstChapterWalk) {
+    els.firstChapterWalk.classList.toggle("hidden",
+      !(firstChapterActive() &&
+        firstChapter.step === 1));
+  }
   if (typeof paintPanelModeSwitch === "function") {
     paintPanelModeSwitch();
   }
@@ -12177,6 +12211,14 @@ function setupFirstChapter() {
   if (els.firstChapterSkip) {
     els.firstChapterSkip.addEventListener("click",
       skipFirstChapter);
+  }
+  if (els.firstChapterWalk) {
+    els.firstChapterWalk.addEventListener("click",
+      () => {
+        if (typeof startWalk === "function") {
+          startWalk(diveMode);
+        }
+      });
   }
   if (els.firstChapterAction) {
     els.firstChapterAction.addEventListener("click",
@@ -19932,6 +19974,9 @@ function markWalkComplete(mode) {
 function paintWalkCoach() {
   /* ? lesson v112: walks always show the ?. */
   document.body.classList.toggle("walk-on", !!walk);
+  if (typeof paintFirstRunValue === "function") {
+    paintFirstRunValue();
+  }
   if (!els.walkCoach) return;
   if (!walk) { els.walkCoach.classList.add("hidden"); return; }
   /* v111: a panel in its close glide is closed for
@@ -51753,7 +51798,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v846";
+const OFFLINE_CACHE = "radar-reference-completion-v847";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
@@ -55005,6 +55050,8 @@ setupGuideStartChoices();
       pill.classList.add("hidden");
       return;
     }
+    /* First-run banners v847: pill rests (CSS gate)
+       until Start reading / coach / walk value. */
     pill.classList.remove("hidden");
     pill.textContent = deferred
       ? "⬇ Install app — one tap" : "⬇ Install app";
@@ -55289,6 +55336,8 @@ setupGuideStartChoices();
     if (typeof trailFocus !== "undefined" && trailFocus)
       return;
     const busy =
+      (typeof firstRunValuePending === "function" &&
+        firstRunValuePending()) ||
       (typeof firstChapterActive === "function" &&
         firstChapterActive()) ||
       (typeof walk !== "undefined" && walk) ||
