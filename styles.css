@@ -9191,3 +9191,20 @@ body{overflow-x:clip}
 .guide-seed-body{line-height:1.6;margin:.6em 0}
 .guide-seed-verse-text{line-height:1.65}
 .guide-seed-read{display:block;width:100%;text-align:center;margin:.6em 0}
+
+/* Read tracking v840: shape plus label, never
+   color alone; Bold stands. */
+.read-mark-toggle,.read-marks-clear{display:block;width:100%;text-align:center;margin:.6em 0;min-height:52px;font-weight:700}
+.read-progress{font-weight:700}
+.ebook-part-seed.is-read{border-style:solid}
+
+/* Print distinct v840: print sheet stands only
+   on paper; screen never shows it. */
+.guide-print-sheet{display:none}
+@media print{
+  body.printing-guide>*:not(.guide-print-sheet){display:none !important}
+  body.printing-guide .guide-print-sheet{display:block;color:#000;background:#fff;font-size:14pt;line-height:1.6}
+  .guide-print-sheet h1{font-size:24pt}
+  .guide-print-sheet h2{font-size:18pt;margin-top:1.2em}
+  .guide-print-sub,.guide-print-ref{font-style:italic}
+}

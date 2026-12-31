@@ -1,3 +1,4 @@
+/* Read tracking v840 (Joshua Dec 31 2026 "Next I would build a system where they know what they read already" / tapped Build read tracking): Guides sections and Ebooks parts carry \u2713 Read marks when opened through, guide/book progress x of y, category finished counts, grace no streaks or guilt, marks stored on this device under radar.readMarks so backup carries them, clear/reset roads per guide, per book, and all; shape plus label, never color alone, Bold stands. APK 1.0.74/v840. Cache v840. */
 /* Guide seeds v839 (Joshua Dec 31 2026 "Seed all 108 guides"): every Guides & Threads guide read by seeds - lazy per-guide data, section seeds, passage + inline verse seeds exact BSB Open in Read Back exact, Print whole stands. APK 1.0.73/v839. Cache v839. */
 /* Guide seeds pilot v838 (Joshua Dec 31 2026 draft): The Talents read by seeds - 7 section seeds, verse seed exact BSB, Open in Read Back exact, Print whole stands. APK 1.0.72/v838. Cache v838. */
 /* Guides category tap v837 (Joshua Dec 30 2026 11:43 PM phone: Guides categories visible, tapping would not enter - swap onClose refilled stack, study tap bounced to categories; rest swapped-out onClose during swap, Close walks back exact; popup slot flex min-height 0 so path/intro never overlap at large text): category -> study -> Open/Print -> Close exact. APK 1.0.71/v837. Cache v837. */
@@ -5235,9 +5236,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 839;
-const ANDROID_RELEASE = "1.0.73"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 839;
+const RADAR_BUILD = 840;
+const ANDROID_RELEASE = "1.0.74"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 840;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -15518,6 +15519,98 @@ const EBOOK_GRACE_KEYWORDS = {
   savior: ["Jesus, who rescues sinners", "Savior"],
   law: ["God's commands, which show our need of grace", "law"]
 };
+/* Read tracking v840: one device store for
+   Guides sections and Ebooks parts. Opening a
+   section/part through marks it read; the toggle
+   inside can unmark it. Grace: knowing your
+   place, no streaks, no guilt, nothing withers.
+   radar.readMarks rides every backup export
+   (all radar.* keys) and restore. */
+function readMarksAll() {
+  const all = store.get("readMarks", {});
+  return all && typeof all === "object" &&
+    !Array.isArray(all) ? all : {};
+}
+function readMarkSet(kind, id) {
+  const all = readMarksAll();
+  const list = all[kind] && Array.isArray(all[kind][id])
+    ? all[kind][id] : [];
+  return new Set(list.filter(x => typeof x === "string"));
+}
+function setReadMark(kind, id, key, on) {
+  const all = readMarksAll();
+  const next = { ...all,
+    [kind]: { ...(all[kind] || {}) } };
+  const set = readMarkSet(kind, id);
+  if (on) set.add(key); else set.delete(key);
+  next[kind][id] = [...set].sort();
+  store.set("readMarks", next);
+  return on;
+}
+function markReadThrough(kind, id, key) {
+  if (!readMarkSet(kind, id).has(key))
+    setReadMark(kind, id, key, true);
+}
+function clearReadMarks(kind, id) {
+  const all = readMarksAll();
+  if (kind && id) {
+    const next = { ...all,
+      [kind]: { ...(all[kind] || {}) } };
+    delete next[kind][id];
+    store.set("readMarks", next);
+  } else {
+    store.set("readMarks", {});
+  }
+}
+function readProgressText(done, total, unit) {
+  if (!total) return "";
+  if (done >= total)
+    return "\u2713 Finished \u00b7 " + done +
+      " of " + total + " " + unit + " read";
+  if (!done) return "Not started \u00b7 " +
+    total + " " + unit;
+  return done + " of " + total + " " + unit +
+    " read \u2713";
+}
+function readMarkToggle(kind, id, key, unitLabel, after) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn read-mark-toggle";
+  const paint = () => {
+    const on = readMarkSet(kind, id).has(key);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.textContent = on
+      ? "\u2713 Read \u2014 tap to unmark"
+      : "\u25cb Mark this " + unitLabel + " read";
+  };
+  btn.addEventListener("click", () => {
+    setReadMark(kind, id, key,
+      !readMarkSet(kind, id).has(key));
+    paint();
+    if (after) after(readMarkSet(kind, id).has(key));
+  });
+  paint();
+  return btn;
+}
+function clearReadMarksButton(label, kind, id, after) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn read-marks-clear";
+  btn.textContent = label;
+  btn.addEventListener("click", () => {
+    if (btn.dataset.armed !== "1") {
+      btn.dataset.armed = "1";
+      btn.textContent = "Tap again to clear \u2014 " +
+        "marks only, your place and notes stand";
+      return;
+    }
+    clearReadMarks(kind, id);
+    btn.dataset.armed = "";
+    btn.textContent = "\u2713 Cleared";
+    if (after) after();
+  });
+  return btn;
+}
 /* Ebook shelf registry v588: each book keeps its own
    place, key words, and teaching note; Pilgrim pages
    by 8 sections, Grace by chapter. */
@@ -15525,7 +15618,7 @@ const EBOOKS = [
   { id: "pilgrim", title: "The Pilgrim's Progress",
     authorLine: "John Bunyan (1678)",
     file: "data/ebook-pilgrim.js", global: "RADAR_EBOOK_PILGRIM", sizeLabel: "about 312 KB",
-    pageKey: "ebookPilgrimPage", maxPage: 60, pageSections: 8,
+    pageKey: "ebookPilgrimPage", maxPage: 60, pageSections: 8, totalParts: 403, partUnit: "sections",
     minSections: 400, keywords: EBOOK_KEYWORDS,
     kind: "Allegory · public domain · place kept",
     teachLight: "Teacher: this is a story, not Scripture. Bunyan wrote it as a dream-allegory — every place and person stands for something in the Christian walk. Only key words and Bunyan's own Scripture references tap; the rest is plain reading. Tap a reference to check the story against the Bible itself.",
@@ -15537,7 +15630,7 @@ const EBOOKS = [
   { id: "grace", title: "All of Grace",
     authorLine: "Charles Spurgeon (1886)",
     file: "data/ebook-grace.js", global: "RADAR_EBOOK_GRACE", sizeLabel: "about 183 KB",
-    pageKey: "ebookGracePage", maxPage: 20, pageSections: 1,
+    pageKey: "ebookGracePage", maxPage: 20, pageSections: 1, totalParts: 78, partUnit: "parts",
     minSections: 21, keywords: EBOOK_GRACE_KEYWORDS,
     kind: "Teaching · CC0 public domain · place kept",
     teachLight: "Teacher: this is Spurgeon teaching, not Scripture. He wrote it to be given away, pointing seekers to Christ. Only key words and Scripture references tap; the rest is plain reading. Tap a reference to check his words against the Bible itself.",
@@ -15728,15 +15821,27 @@ function ebookContentsSeed(def, book, pages) {
       (def.pageSections === 1
         ? " \u2014 tap a chapter seed to go there. "
         : " \u2014 tap a part seed to go there. ") +
-      "Your place is kept on this device.";
+      "Your place is kept on this device. " +
+      "\u2713 Read marks show what you have " +
+      "opened through \u2014 grace, no streaks.";
     body.appendChild(intro);
+    const readSet = readMarkSet("ebooks", def.id);
+    const prog = document.createElement("p");
+    prog.className = "note read-progress";
+    prog.textContent = readProgressText(
+      readSet.size, def.totalParts, def.partUnit);
+    body.appendChild(prog);
     for (let i = 0; i < pages; i++) {
       const seed = document.createElement("button");
       seed.type = "button";
       seed.className = "btn ebook-contents-seed" +
         (i === ebookPage ? " primary" : "");
-      seed.textContent = (i === ebookPage ? "\u2713 " : "") +
-        ebookPageLabel(def, book, i);
+      const pageRead = [...readSet].filter(k =>
+        k.startsWith(i + ":")).length;
+      seed.textContent = (i === ebookPage ? "\u25b6 " : "") +
+        ebookPageLabel(def, book, i) +
+        (pageRead ? " \u00b7 " + pageRead +
+          " read \u2713" : "");
       if (i === ebookPage)
         seed.setAttribute("aria-current", "page");
       const target = i;
@@ -15773,7 +15878,10 @@ function renderEbooks(page, bookId) {
     pill.setAttribute("aria-pressed",
       b.id === def.id ? "true" : "false");
     pill.textContent = b.title + " — " + b.authorLine +
-      (window[b.global] ? "" : " · " + b.sizeLabel);
+      (window[b.global] ? "" : " · " + b.sizeLabel) +
+      " · " + readProgressText(
+        readMarkSet("ebooks", b.id).size,
+        b.totalParts, b.partUnit);
     pill.addEventListener("click", () =>
       renderEbooks(ebookPageOf(b), b.id));
     shelf.appendChild(pill);
@@ -15825,7 +15933,9 @@ function renderEbooks(page, bookId) {
         : "Sections " + slice[0].n + "–" +
           slice[slice.length - 1].n + " · ") +
       "page " + (ebookPage + 1) + " of " + pages +
-      " · your place is kept on this device.";
+      " · your place is kept on this device · " +
+      readProgressText(readMarkSet("ebooks", def.id).size,
+        def.totalParts, def.partUnit) + ".";
     out.appendChild(where);
     const tapNote = document.createElement("p");
     tapNote.className = "note ebook-tap-note";
@@ -16003,6 +16113,21 @@ function renderEbooks(page, bookId) {
           ? def.teachLight : diveMode === "expand"
           ? def.teachExpand : def.teachRef;
         body.append(kind, sub, teachP);
+        const prog = document.createElement("p");
+        prog.className = "note read-progress";
+        prog.textContent = readProgressText(
+          readMarkSet("ebooks", def.id).size,
+          def.totalParts, def.partUnit) +
+          ". Marks live on this device and ride " +
+          "your backup. Grace \u2014 no streaks, " +
+          "no guilt.";
+        body.appendChild(prog);
+        body.appendChild(clearReadMarksButton(
+          "Clear read marks in this book",
+          "ebooks", def.id, () => {
+            prog.textContent = readProgressText(0,
+              def.totalParts, def.partUnit) + ".";
+          }));
       }, "ebook-about-btn"));
     out.appendChild(seedRow);
     /* Security + ease v600: a tap on plain ebook
@@ -16176,10 +16301,30 @@ function renderEbooks(page, bookId) {
           bodyEl.appendChild(markRow);
       });
     };
-    const partSeed = (label, paraIds, build) => {
-      const seed = ebookSeed(label, build,
-        "ebook-part-seed");
+    const partSeed = (label, paraIds, build, readKey) => {
+      const read = readMarkSet("ebooks", def.id)
+        .has(readKey);
+      let seed;
+      seed = ebookSeed(
+        (read ? "\u2713 Read \u00b7 " : "\u25cb ") + label,
+        body => {
+          markReadThrough("ebooks", def.id, readKey);
+          const paintSeed = on => {
+            seed.textContent =
+              (on ? "\u2713 Read \u00b7 " : "\u25cb ") +
+              label;
+            seed.classList.toggle("is-read", on);
+          };
+          paintSeed(true);
+          body.appendChild(readMarkToggle(
+            "ebooks", def.id, readKey,
+            def.pageSections === 1 ? "part" : "section",
+            paintSeed));
+          build(body);
+        },
+        "ebook-part-seed" + (read ? " is-read" : ""));
       seed.dataset.paras = paraIds.join(" ");
+      seed.dataset.readKey = readKey;
       partsWrap.appendChild(seed);
       return seed;
     };
@@ -16215,10 +16360,10 @@ function renderEbooks(page, bookId) {
               : (sec.heading || "Chapter " + sec.n);
             body.appendChild(head);
             appendParas(body, sec, a, b);
-          });
+          }, ebookPage + ":" + i);
       });
     } else {
-      slice.forEach(sec => {
+      slice.forEach((sec, secIdx) => {
         const label = (sec.n <= 9
           ? "Introduction \u00a7" + sec.n
           : "\u00a7" + sec.n) + " \u00b7 " +
@@ -16234,7 +16379,7 @@ function renderEbooks(page, bookId) {
                 : "\u00a7" + sec.n);
             body.appendChild(head);
             appendParas(body, sec, 0, sec.paras.length);
-          });
+          }, ebookPage + ":" + secIdx);
       });
     }
     out.appendChild(partsWrap);
@@ -16271,115 +16416,115 @@ function openEbooks(page, bookId) {
 
 /* Guides & Threads shelf v836 (Joshua Dec 30 2026: "All my BSB studies from my store can they go on here in libraries. With the option to print" / "keep all the word studies out for now" / "I want only guides and threads"): 108 guides, category seeds, study seeds, Open PDF + Print, lazy per-study, Full offline only, Core untouched. Joshua's own work, exact BSB, beside Scripture never Scripture itself. */
 const GUIDE_SHELF = [
-["Thread Studies", "NT Thread 01 — Descent Ascent", "data/guides/nt-01-descent-ascent-bsb.pdf.b64", 23, 91],
-["Thread Studies", "NT Thread 02 — Kingdom Inversion", "data/guides/nt-02-kingdom-inversion-bsb.pdf.b64", 23, 92],
-["Thread Studies", "NT Thread 03 — Matthews Fulfillment", "data/guides/nt-03-matthews-fulfillment-bsb.pdf.b64", 23, 92],
-["Thread Studies", "NT Thread 04 — Pentecost Pivot", "data/guides/nt-04-pentecost-pivot-bsb.pdf.b64", 23, 92],
-["Thread Studies", "NT Thread 05 — Adam Christ", "data/guides/nt-05-adam-christ-bsb.pdf.b64", 23, 93],
-["Thread Studies", "NT Thread 06 — Already Not Yet", "data/guides/nt-06-already-not-yet-bsb.pdf.b64", 23, 94],
-["Thread Studies", "NT Thread 07 — Shadow Substance", "data/guides/nt-07-shadow-substance-bsb.pdf.b64", 23, 93],
-["Thread Studies", "NT Thread 08 — Acts18 Blueprint", "data/guides/nt-08-acts18-blueprint-bsb.pdf.b64", 23, 92],
-["Thread Studies", "NT Thread 09 — Faith Works", "data/guides/nt-09-faith-works-bsb.pdf.b64", 23, 91],
-["Thread Studies", "NT Thread 10 — Summing Up", "data/guides/nt-10-summing-up-bsb.pdf.b64", 23, 92],
-["Thread Studies", "Thread 01 — Cycle", "data/guides/thread-01-cycle-bsb.pdf.b64", 16, 79],
-["Thread Studies", "Thread 02 — Seed", "data/guides/thread-02-seed-bsb.pdf.b64", 16, 78],
-["Thread Studies", "Thread 03 — Shadows", "data/guides/thread-03-shadows-bsb.pdf.b64", 16, 78],
-["Thread Studies", "Thread 04 — Substitute", "data/guides/thread-04-substitute-bsb.pdf.b64", 16, 78],
-["Thread Studies", "Thread 05 — Remnant", "data/guides/thread-05-remnant-bsb.pdf.b64", 16, 79],
-["Thread Studies", "Thread 06 — Reversal", "data/guides/thread-06-reversal-bsb.pdf.b64", 16, 81],
-["Thread Studies", "Thread 07 — Unfolding", "data/guides/thread-07-unfolding-bsb.pdf.b64", 16, 81],
-["Thread Studies", "Thread 08 — Tension", "data/guides/thread-08-tension-bsb.pdf.b64", 16, 79],
-["Thread Studies", "Thread 09 — Dwelling", "data/guides/thread-09-dwelling-bsb.pdf.b64", 16, 80],
-["Thread Studies", "Thread 10 — Turn", "data/guides/thread-10-turn-bsb.pdf.b64", 16, 79],
-["Thread Studies", "Thread 11 — Wilderness", "data/guides/thread-11-wilderness-bsb.pdf.b64", 16, 83],
-["Thread Studies", "Thread 12 — Exile", "data/guides/thread-12-exile-bsb.pdf.b64", 16, 83],
-["Thread Studies", "Thread 13 — Two Ways", "data/guides/thread-13-two-ways-bsb.pdf.b64", 16, 82],
-["Thread Studies", "Thread 14 — Headship", "data/guides/thread-14-headship-bsb.pdf.b64", 16, 81],
-["Thread Studies", "Thread 15 — Prophecy", "data/guides/thread-15-prophecy-bsb.pdf.b64", 16, 84],
-["Thread Studies", "Thread 16 — Suffering", "data/guides/thread-16-suffering-bsb.pdf.b64", 16, 78],
-["Thread Studies", "Thread 17 — Vulnerable", "data/guides/thread-17-vulnerable-bsb.pdf.b64", 16, 78],
-["Thread Studies", "Thread 18 — Story", "data/guides/thread-18-story-bsb.pdf.b64", 16, 78],
-["Thread Studies", "Thread 19 — Word", "data/guides/thread-19-word-bsb.pdf.b64", 16, 78],
-["Thread Studies", "Thread 20 — Nations", "data/guides/thread-20-nations-bsb.pdf.b64", 16, 78],
-["Topical Guides", "Study Abide", "data/guides/study-abide-bsb.pdf.b64", 18, 76],
-["Topical Guides", "Study Calm", "data/guides/study-calm-bsb.pdf.b64", 17, 74],
-["Topical Guides", "Study Content", "data/guides/study-content-bsb.pdf.b64", 17, 77],
-["Topical Guides", "Study Courage", "data/guides/study-courage-bsb.pdf.b64", 17, 76],
-["Topical Guides", "Study Family", "data/guides/study-family-bsb.pdf.b64", 18, 80],
-["Topical Guides", "Study Forgiven", "data/guides/study-forgiven-bsb.pdf.b64", 17, 76],
-["Topical Guides", "Study Formed Filled", "data/guides/study-formed-filled-bsb.pdf.b64", 17, 76],
-["Topical Guides", "Study Grateful", "data/guides/study-grateful-bsb.pdf.b64", 18, 78],
-["Topical Guides", "Study Known", "data/guides/study-known-bsb.pdf.b64", 17, 71],
-["Topical Guides", "Study Patient", "data/guides/study-patient-bsb.pdf.b64", 17, 74],
-["Topical Guides", "Study Power In The Blood", "data/guides/study-power-in-the-blood-bsb.pdf.b64", 18, 80],
-["Topical Guides", "Study Renewed", "data/guides/study-renewed-bsb.pdf.b64", 17, 75],
-["Topical Guides", "Study Rooted", "data/guides/study-rooted-bsb.pdf.b64", 17, 73],
-["Topical Guides", "Study Strengthened", "data/guides/study-strengthened-bsb.pdf.b64", 17, 74],
-["Topical Guides", "Study Women Of Faith", "data/guides/study-women-of-faith-bsb.pdf.b64", 17, 74],
-["Topical Guides", "Anchored Topical Studies", "data/guides/anchored-topical-studies-bsb.pdf.b64", 11, 82],
-["Topical Guides", "Shelter Topical Studies", "data/guides/shelter-topical-studies-bsb.pdf.b64", 26, 114],
-["Topical Guides", "Advent Waiting With Hope", "data/guides/advent-waiting-with-hope-bsb.pdf.b64", 54, 143],
-["Topical Guides", "Psalm 119 22Day Study", "data/guides/psalm119-22day-study-bsb.pdf.b64", 48, 146],
-["Five Threads", "Five Threads 01 — Redemption", "data/guides/ft-01-redemption-bsb.pdf.b64", 17, 78],
-["Five Threads", "Five Threads 02 — Justified", "data/guides/ft-02-justified-bsb.pdf.b64", 17, 80],
-["Five Threads", "Five Threads 03 — Better-Things", "data/guides/ft-03-better-things-bsb.pdf.b64", 17, 79],
-["Five Threads", "Five Threads 04 — Bold-Access", "data/guides/ft-04-bold-access-bsb.pdf.b64", 17, 78],
-["Five Threads", "Five Threads 05 — Overcomers", "data/guides/ft-05-overcomers-bsb.pdf.b64", 17, 78],
-["Stewardship Series", "1. It All Belongs to God", "data/guides/it-all-belongs-to-god-bsb-stewardship-series-study-1.pdf.b64", 7, 49],
-["Stewardship Series", "2. Found Faithful", "data/guides/found-faithful-bsb-stewardship-series-study-2.pdf.b64", 6, 47],
-["Stewardship Series", "3. The Talents", "data/guides/the-talents-bsb-stewardship-series-study-3.pdf.b64", 7, 48],
-["Stewardship Series", "4. First, Not Leftovers", "data/guides/first-not-leftovers-bsb-stewardship-series-study-4.pdf.b64", 7, 48],
-["Stewardship Series", "5. The Cheerful Giver", "data/guides/the-cheerful-giver-bsb-stewardship-series-study-5.pdf.b64", 7, 48],
-["Stewardship Series", "6. Contentment: Enough", "data/guides/contentment-enough-bsb-stewardship-series-study-6.pdf.b64", 6, 47],
-["Stewardship Series", "7. Owe No Man", "data/guides/owe-no-man-bsb-stewardship-series-study-7.pdf.b64", 6, 47],
-["Stewardship Series", "8. Diligent Hands", "data/guides/diligent-hands-bsb-stewardship-series-study-8.pdf.b64", 6, 47],
-["Stewardship Series", "9. Count the Cost", "data/guides/count-the-cost-bsb-stewardship-series-study-9.pdf.b64", 6, 47],
-["Stewardship Series", "10. Treasure in Heaven", "data/guides/treasure-in-heaven-bsb-stewardship-series-study-10.pdf.b64", 7, 48],
-["Hands to the Plow", "1. The Hand to the Plow", "data/guides/the-hand-to-the-plow-bsb-hands-to-the-plow-study-1.pdf.b64", 7, 49],
-["Hands to the Plow", "2. Break Up the Fallow Ground", "data/guides/break-up-the-fallow-ground-bsb-hands-to-the-plow-study-2.pdf.b64", 6, 47],
-["Hands to the Plow", "3. The Yoke", "data/guides/the-yoke-bsb-hands-to-the-plow-study-3.pdf.b64", 6, 46],
-["Hands to the Plow", "4. Keep the Furrow Straight", "data/guides/keep-the-furrow-straight-bsb-hands-to-the-plow-study-4.pdf.b64", 6, 46],
-["Hands to the Plow", "5. Sowing in Tears", "data/guides/sowing-in-tears-bsb-hands-to-the-plow-study-5.pdf.b64", 6, 46],
-["Hands to the Plow", "6. The Seed and the Soil", "data/guides/the-seed-and-the-soil-bsb-hands-to-the-plow-study-6.pdf.b64", 6, 46],
-["Hands to the Plow", "7. Waiting for the Rain", "data/guides/waiting-for-the-rain-bsb-hands-to-the-plow-study-7.pdf.b64", 6, 46],
-["Hands to the Plow", "8. Weary Not", "data/guides/weary-not-bsb-hands-to-the-plow-study-8.pdf.b64", 6, 46],
-["Hands to the Plow", "9. The Ox That Treads", "data/guides/the-ox-that-treads-bsb-hands-to-the-plow-study-9.pdf.b64", 6, 47],
-["Hands to the Plow", "10. The Finish", "data/guides/the-finish-bsb-hands-to-the-plow-study-10.pdf.b64", 6, 46],
-["A Family That Prays Together", "1. The Table That Prays", "data/guides/the-table-that-prays-bsb-a-family-that-prays-together-study-1.pdf.b64", 6, 47],
-["A Family That Prays Together", "2. Morning Altar", "data/guides/morning-altar-bsb-a-family-that-prays-together-study-2.pdf.b64", 6, 46],
-["A Family That Prays Together", "3. The Husband Who Prays", "data/guides/the-husband-who-prays-bsb-a-family-that-prays-together-study-3.pdf.b64", 6, 46],
-["A Family That Prays Together", "4. The Wife Who Prays", "data/guides/the-wife-who-prays-bsb-a-family-that-prays-together-study-4.pdf.b64", 6, 46],
-["A Family That Prays Together", "5. Little Ones Who Pray", "data/guides/little-ones-who-pray-bsb-a-family-that-prays-together-study-5.pdf.b64", 5, 45],
-["A Family That Prays Together", "6. Praying Through the Storm", "data/guides/praying-through-the-storm-bsb-a-family-that-prays-together-study-6.pdf.b64", 6, 46],
-["A Family That Prays Together", "7. The Forgiving Table", "data/guides/the-forgiving-table-bsb-a-family-that-prays-together-study-7.pdf.b64", 6, 46],
-["A Family That Prays Together", "8. The Blessing Spoken", "data/guides/the-blessing-spoken-bsb-a-family-that-prays-together-study-8.pdf.b64", 6, 45],
-["A Family That Prays Together", "9. As for Me and My House", "data/guides/as-for-me-and-my-house-bsb-a-family-that-prays-together-study-9.pdf.b64", 6, 46],
-["A Family That Prays Together", "10. The Legacy of Prayer", "data/guides/the-legacy-of-prayer-bsb-a-family-that-prays-together-study-10.pdf.b64", 6, 46],
-["Holiness Series", "1. The First Holy Thing", "data/guides/the-first-holy-thing-bsb-holiness-series-study-1.pdf.b64", 7, 48],
-["Holiness Series", "2. Holy Ground", "data/guides/holy-ground-bsb-holiness-series-study-2.pdf.b64", 6, 46],
-["Holiness Series", "3. The First Offering", "data/guides/the-first-offering-bsb-holiness-series-study-3.pdf.b64", 6, 46],
-["Holiness Series", "4. The Heart", "data/guides/the-heart-bsb-holiness-series-study-4.pdf.b64", 6, 46],
-["Holiness Series", "5. Blameless", "data/guides/blameless-bsb-holiness-series-study-5.pdf.b64", 6, 46],
-["Holiness Series", "6. Clean and Unclean", "data/guides/clean-and-unclean-bsb-holiness-series-study-6.pdf.b64", 6, 46],
-["Holiness Series", "7. Set Apart", "data/guides/set-apart-bsb-holiness-series-study-7.pdf.b64", 6, 46],
-["Holiness Series", "8. The Living Sacrifice", "data/guides/the-living-sacrifice-bsb-holiness-series-study-8.pdf.b64", 6, 46],
-["Holiness Series", "9. Pursue Holiness", "data/guides/pursue-holiness-bsb-holiness-series-study-9.pdf.b64", 6, 46],
-["Holiness Series", "10. Made Holy Forever", "data/guides/made-holy-forever-bsb-holiness-series-study-10.pdf.b64", 6, 46],
-["Christmas Series", "1. The First Promise", "data/guides/the-first-promise-bsb-christmas-series-study-1.pdf.b64", 7, 48],
-["Christmas Series", "2. The Virgin Shall Conceive", "data/guides/the-virgin-shall-conceive-bsb-christmas-series-study-2.pdf.b64", 6, 46],
-["Christmas Series", "3. Unto Us a Child Is Born", "data/guides/unto-us-a-child-is-born-bsb-christmas-series-study-3.pdf.b64", 6, 45],
-["Christmas Series", "4. Bethlehem", "data/guides/bethlehem-bsb-christmas-series-study-4.pdf.b64", 6, 46],
-["Christmas Series", "5. The Angel's Message", "data/guides/the-angel-s-message-bsb-christmas-series-study-5.pdf.b64", 6, 45],
-["Christmas Series", "6. Joseph's Dream", "data/guides/joseph-s-dream-bsb-christmas-series-study-6.pdf.b64", 6, 46],
-["Christmas Series", "7. The Manger", "data/guides/the-manger-bsb-christmas-series-study-7.pdf.b64", 6, 45],
-["Christmas Series", "8. The Shepherds", "data/guides/the-shepherds-bsb-christmas-series-study-8.pdf.b64", 6, 45],
-["Christmas Series", "9. The Wise Men", "data/guides/the-wise-men-bsb-christmas-series-study-9.pdf.b64", 6, 46],
-["Christmas Series", "10. God With Us", "data/guides/god-with-us-bsb-christmas-series-study-10.pdf.b64", 6, 45],
-["Standalone & Kit", "Patchwork", "data/guides/patchwork-bsb.pdf.b64", 15, 69],
-["Standalone & Kit", "Rest Through the Night", "data/guides/rest-through-the-night-bsb.pdf.b64", 18, 80],
-["Standalone & Kit", "House Built on the Word", "data/guides/study-house-built-on-the-word-bsb.pdf.b64", 71, 177],
-["Standalone & Kit", "New Believer Kit (Print)", "data/guides/new-believer-kit-print-bsb.pdf.b64", 37, 114]
-].map(r => ({ cat: r[0], title: r[1], file: r[2], pages: r[3], kb: r[4] }));
+["Thread Studies", "NT Thread 01 — Descent Ascent", "data/guides/nt-01-descent-ascent-bsb.pdf.b64", 23, 91, 8],
+["Thread Studies", "NT Thread 02 — Kingdom Inversion", "data/guides/nt-02-kingdom-inversion-bsb.pdf.b64", 23, 92, 8],
+["Thread Studies", "NT Thread 03 — Matthews Fulfillment", "data/guides/nt-03-matthews-fulfillment-bsb.pdf.b64", 23, 92, 8],
+["Thread Studies", "NT Thread 04 — Pentecost Pivot", "data/guides/nt-04-pentecost-pivot-bsb.pdf.b64", 23, 92, 8],
+["Thread Studies", "NT Thread 05 — Adam Christ", "data/guides/nt-05-adam-christ-bsb.pdf.b64", 23, 93, 8],
+["Thread Studies", "NT Thread 06 — Already Not Yet", "data/guides/nt-06-already-not-yet-bsb.pdf.b64", 23, 94, 8],
+["Thread Studies", "NT Thread 07 — Shadow Substance", "data/guides/nt-07-shadow-substance-bsb.pdf.b64", 23, 93, 8],
+["Thread Studies", "NT Thread 08 — Acts18 Blueprint", "data/guides/nt-08-acts18-blueprint-bsb.pdf.b64", 23, 92, 8],
+["Thread Studies", "NT Thread 09 — Faith Works", "data/guides/nt-09-faith-works-bsb.pdf.b64", 23, 91, 8],
+["Thread Studies", "NT Thread 10 — Summing Up", "data/guides/nt-10-summing-up-bsb.pdf.b64", 23, 92, 8],
+["Thread Studies", "Thread 01 — Cycle", "data/guides/thread-01-cycle-bsb.pdf.b64", 16, 79, 8],
+["Thread Studies", "Thread 02 — Seed", "data/guides/thread-02-seed-bsb.pdf.b64", 16, 78, 8],
+["Thread Studies", "Thread 03 — Shadows", "data/guides/thread-03-shadows-bsb.pdf.b64", 16, 78, 8],
+["Thread Studies", "Thread 04 — Substitute", "data/guides/thread-04-substitute-bsb.pdf.b64", 16, 78, 8],
+["Thread Studies", "Thread 05 — Remnant", "data/guides/thread-05-remnant-bsb.pdf.b64", 16, 79, 8],
+["Thread Studies", "Thread 06 — Reversal", "data/guides/thread-06-reversal-bsb.pdf.b64", 16, 81, 8],
+["Thread Studies", "Thread 07 — Unfolding", "data/guides/thread-07-unfolding-bsb.pdf.b64", 16, 81, 8],
+["Thread Studies", "Thread 08 — Tension", "data/guides/thread-08-tension-bsb.pdf.b64", 16, 79, 8],
+["Thread Studies", "Thread 09 — Dwelling", "data/guides/thread-09-dwelling-bsb.pdf.b64", 16, 80, 8],
+["Thread Studies", "Thread 10 — Turn", "data/guides/thread-10-turn-bsb.pdf.b64", 16, 79, 8],
+["Thread Studies", "Thread 11 — Wilderness", "data/guides/thread-11-wilderness-bsb.pdf.b64", 16, 83, 8],
+["Thread Studies", "Thread 12 — Exile", "data/guides/thread-12-exile-bsb.pdf.b64", 16, 83, 8],
+["Thread Studies", "Thread 13 — Two Ways", "data/guides/thread-13-two-ways-bsb.pdf.b64", 16, 82, 8],
+["Thread Studies", "Thread 14 — Headship", "data/guides/thread-14-headship-bsb.pdf.b64", 16, 81, 8],
+["Thread Studies", "Thread 15 — Prophecy", "data/guides/thread-15-prophecy-bsb.pdf.b64", 16, 84, 8],
+["Thread Studies", "Thread 16 — Suffering", "data/guides/thread-16-suffering-bsb.pdf.b64", 16, 78, 8],
+["Thread Studies", "Thread 17 — Vulnerable", "data/guides/thread-17-vulnerable-bsb.pdf.b64", 16, 78, 8],
+["Thread Studies", "Thread 18 — Story", "data/guides/thread-18-story-bsb.pdf.b64", 16, 78, 8],
+["Thread Studies", "Thread 19 — Word", "data/guides/thread-19-word-bsb.pdf.b64", 16, 78, 8],
+["Thread Studies", "Thread 20 — Nations", "data/guides/thread-20-nations-bsb.pdf.b64", 16, 78, 8],
+["Topical Guides", "Study Abide", "data/guides/study-abide-bsb.pdf.b64", 18, 76, 8],
+["Topical Guides", "Study Calm", "data/guides/study-calm-bsb.pdf.b64", 17, 74, 8],
+["Topical Guides", "Study Content", "data/guides/study-content-bsb.pdf.b64", 17, 77, 8],
+["Topical Guides", "Study Courage", "data/guides/study-courage-bsb.pdf.b64", 17, 76, 8],
+["Topical Guides", "Study Family", "data/guides/study-family-bsb.pdf.b64", 18, 80, 8],
+["Topical Guides", "Study Forgiven", "data/guides/study-forgiven-bsb.pdf.b64", 17, 76, 8],
+["Topical Guides", "Study Formed Filled", "data/guides/study-formed-filled-bsb.pdf.b64", 17, 76, 8],
+["Topical Guides", "Study Grateful", "data/guides/study-grateful-bsb.pdf.b64", 18, 78, 8],
+["Topical Guides", "Study Known", "data/guides/study-known-bsb.pdf.b64", 17, 71, 8],
+["Topical Guides", "Study Patient", "data/guides/study-patient-bsb.pdf.b64", 17, 74, 8],
+["Topical Guides", "Study Power In The Blood", "data/guides/study-power-in-the-blood-bsb.pdf.b64", 18, 80, 8],
+["Topical Guides", "Study Renewed", "data/guides/study-renewed-bsb.pdf.b64", 17, 75, 8],
+["Topical Guides", "Study Rooted", "data/guides/study-rooted-bsb.pdf.b64", 17, 73, 8],
+["Topical Guides", "Study Strengthened", "data/guides/study-strengthened-bsb.pdf.b64", 17, 74, 8],
+["Topical Guides", "Study Women Of Faith", "data/guides/study-women-of-faith-bsb.pdf.b64", 17, 74, 8],
+["Topical Guides", "Anchored Topical Studies", "data/guides/anchored-topical-studies-bsb.pdf.b64", 11, 82, 4],
+["Topical Guides", "Shelter Topical Studies", "data/guides/shelter-topical-studies-bsb.pdf.b64", 26, 114, 9],
+["Topical Guides", "Advent Waiting With Hope", "data/guides/advent-waiting-with-hope-bsb.pdf.b64", 54, 143, 26],
+["Topical Guides", "Psalm 119 22Day Study", "data/guides/psalm119-22day-study-bsb.pdf.b64", 48, 146, 24],
+["Five Threads", "Five Threads 01 — Redemption", "data/guides/ft-01-redemption-bsb.pdf.b64", 17, 78, 8],
+["Five Threads", "Five Threads 02 — Justified", "data/guides/ft-02-justified-bsb.pdf.b64", 17, 80, 8],
+["Five Threads", "Five Threads 03 — Better-Things", "data/guides/ft-03-better-things-bsb.pdf.b64", 17, 79, 8],
+["Five Threads", "Five Threads 04 — Bold-Access", "data/guides/ft-04-bold-access-bsb.pdf.b64", 17, 78, 8],
+["Five Threads", "Five Threads 05 — Overcomers", "data/guides/ft-05-overcomers-bsb.pdf.b64", 17, 78, 8],
+["Stewardship Series", "1. It All Belongs to God", "data/guides/it-all-belongs-to-god-bsb-stewardship-series-study-1.pdf.b64", 7, 49, 7],
+["Stewardship Series", "2. Found Faithful", "data/guides/found-faithful-bsb-stewardship-series-study-2.pdf.b64", 6, 47, 7],
+["Stewardship Series", "3. The Talents", "data/guides/the-talents-bsb-stewardship-series-study-3.pdf.b64", 7, 48, 7],
+["Stewardship Series", "4. First, Not Leftovers", "data/guides/first-not-leftovers-bsb-stewardship-series-study-4.pdf.b64", 7, 48, 7],
+["Stewardship Series", "5. The Cheerful Giver", "data/guides/the-cheerful-giver-bsb-stewardship-series-study-5.pdf.b64", 7, 48, 7],
+["Stewardship Series", "6. Contentment: Enough", "data/guides/contentment-enough-bsb-stewardship-series-study-6.pdf.b64", 6, 47, 7],
+["Stewardship Series", "7. Owe No Man", "data/guides/owe-no-man-bsb-stewardship-series-study-7.pdf.b64", 6, 47, 7],
+["Stewardship Series", "8. Diligent Hands", "data/guides/diligent-hands-bsb-stewardship-series-study-8.pdf.b64", 6, 47, 7],
+["Stewardship Series", "9. Count the Cost", "data/guides/count-the-cost-bsb-stewardship-series-study-9.pdf.b64", 6, 47, 7],
+["Stewardship Series", "10. Treasure in Heaven", "data/guides/treasure-in-heaven-bsb-stewardship-series-study-10.pdf.b64", 7, 48, 7],
+["Hands to the Plow", "1. The Hand to the Plow", "data/guides/the-hand-to-the-plow-bsb-hands-to-the-plow-study-1.pdf.b64", 7, 49, 7],
+["Hands to the Plow", "2. Break Up the Fallow Ground", "data/guides/break-up-the-fallow-ground-bsb-hands-to-the-plow-study-2.pdf.b64", 6, 47, 6],
+["Hands to the Plow", "3. The Yoke", "data/guides/the-yoke-bsb-hands-to-the-plow-study-3.pdf.b64", 6, 46, 6],
+["Hands to the Plow", "4. Keep the Furrow Straight", "data/guides/keep-the-furrow-straight-bsb-hands-to-the-plow-study-4.pdf.b64", 6, 46, 6],
+["Hands to the Plow", "5. Sowing in Tears", "data/guides/sowing-in-tears-bsb-hands-to-the-plow-study-5.pdf.b64", 6, 46, 6],
+["Hands to the Plow", "6. The Seed and the Soil", "data/guides/the-seed-and-the-soil-bsb-hands-to-the-plow-study-6.pdf.b64", 6, 46, 6],
+["Hands to the Plow", "7. Waiting for the Rain", "data/guides/waiting-for-the-rain-bsb-hands-to-the-plow-study-7.pdf.b64", 6, 46, 6],
+["Hands to the Plow", "8. Weary Not", "data/guides/weary-not-bsb-hands-to-the-plow-study-8.pdf.b64", 6, 46, 6],
+["Hands to the Plow", "9. The Ox That Treads", "data/guides/the-ox-that-treads-bsb-hands-to-the-plow-study-9.pdf.b64", 6, 47, 6],
+["Hands to the Plow", "10. The Finish", "data/guides/the-finish-bsb-hands-to-the-plow-study-10.pdf.b64", 6, 46, 6],
+["A Family That Prays Together", "1. The Table That Prays", "data/guides/the-table-that-prays-bsb-a-family-that-prays-together-study-1.pdf.b64", 6, 47, 7],
+["A Family That Prays Together", "2. Morning Altar", "data/guides/morning-altar-bsb-a-family-that-prays-together-study-2.pdf.b64", 6, 46, 7],
+["A Family That Prays Together", "3. The Husband Who Prays", "data/guides/the-husband-who-prays-bsb-a-family-that-prays-together-study-3.pdf.b64", 6, 46, 7],
+["A Family That Prays Together", "4. The Wife Who Prays", "data/guides/the-wife-who-prays-bsb-a-family-that-prays-together-study-4.pdf.b64", 6, 46, 7],
+["A Family That Prays Together", "5. Little Ones Who Pray", "data/guides/little-ones-who-pray-bsb-a-family-that-prays-together-study-5.pdf.b64", 5, 45, 7],
+["A Family That Prays Together", "6. Praying Through the Storm", "data/guides/praying-through-the-storm-bsb-a-family-that-prays-together-study-6.pdf.b64", 6, 46, 7],
+["A Family That Prays Together", "7. The Forgiving Table", "data/guides/the-forgiving-table-bsb-a-family-that-prays-together-study-7.pdf.b64", 6, 46, 7],
+["A Family That Prays Together", "8. The Blessing Spoken", "data/guides/the-blessing-spoken-bsb-a-family-that-prays-together-study-8.pdf.b64", 6, 45, 7],
+["A Family That Prays Together", "9. As for Me and My House", "data/guides/as-for-me-and-my-house-bsb-a-family-that-prays-together-study-9.pdf.b64", 6, 46, 7],
+["A Family That Prays Together", "10. The Legacy of Prayer", "data/guides/the-legacy-of-prayer-bsb-a-family-that-prays-together-study-10.pdf.b64", 6, 46, 7],
+["Holiness Series", "1. The First Holy Thing", "data/guides/the-first-holy-thing-bsb-holiness-series-study-1.pdf.b64", 7, 48, 7],
+["Holiness Series", "2. Holy Ground", "data/guides/holy-ground-bsb-holiness-series-study-2.pdf.b64", 6, 46, 6],
+["Holiness Series", "3. The First Offering", "data/guides/the-first-offering-bsb-holiness-series-study-3.pdf.b64", 6, 46, 6],
+["Holiness Series", "4. The Heart", "data/guides/the-heart-bsb-holiness-series-study-4.pdf.b64", 6, 46, 6],
+["Holiness Series", "5. Blameless", "data/guides/blameless-bsb-holiness-series-study-5.pdf.b64", 6, 46, 6],
+["Holiness Series", "6. Clean and Unclean", "data/guides/clean-and-unclean-bsb-holiness-series-study-6.pdf.b64", 6, 46, 6],
+["Holiness Series", "7. Set Apart", "data/guides/set-apart-bsb-holiness-series-study-7.pdf.b64", 6, 46, 6],
+["Holiness Series", "8. The Living Sacrifice", "data/guides/the-living-sacrifice-bsb-holiness-series-study-8.pdf.b64", 6, 46, 6],
+["Holiness Series", "9. Pursue Holiness", "data/guides/pursue-holiness-bsb-holiness-series-study-9.pdf.b64", 6, 46, 6],
+["Holiness Series", "10. Made Holy Forever", "data/guides/made-holy-forever-bsb-holiness-series-study-10.pdf.b64", 6, 46, 6],
+["Christmas Series", "1. The First Promise", "data/guides/the-first-promise-bsb-christmas-series-study-1.pdf.b64", 7, 48, 7],
+["Christmas Series", "2. The Virgin Shall Conceive", "data/guides/the-virgin-shall-conceive-bsb-christmas-series-study-2.pdf.b64", 6, 46, 6],
+["Christmas Series", "3. Unto Us a Child Is Born", "data/guides/unto-us-a-child-is-born-bsb-christmas-series-study-3.pdf.b64", 6, 45, 6],
+["Christmas Series", "4. Bethlehem", "data/guides/bethlehem-bsb-christmas-series-study-4.pdf.b64", 6, 46, 6],
+["Christmas Series", "5. The Angel's Message", "data/guides/the-angel-s-message-bsb-christmas-series-study-5.pdf.b64", 6, 45, 6],
+["Christmas Series", "6. Joseph's Dream", "data/guides/joseph-s-dream-bsb-christmas-series-study-6.pdf.b64", 6, 46, 6],
+["Christmas Series", "7. The Manger", "data/guides/the-manger-bsb-christmas-series-study-7.pdf.b64", 6, 45, 6],
+["Christmas Series", "8. The Shepherds", "data/guides/the-shepherds-bsb-christmas-series-study-8.pdf.b64", 6, 45, 6],
+["Christmas Series", "9. The Wise Men", "data/guides/the-wise-men-bsb-christmas-series-study-9.pdf.b64", 6, 46, 6],
+["Christmas Series", "10. God With Us", "data/guides/god-with-us-bsb-christmas-series-study-10.pdf.b64", 6, 45, 6],
+["Standalone & Kit", "Patchwork", "data/guides/patchwork-bsb.pdf.b64", 15, 69, 9],
+["Standalone & Kit", "Rest Through the Night", "data/guides/rest-through-the-night-bsb.pdf.b64", 18, 80, 9],
+["Standalone & Kit", "House Built on the Word", "data/guides/study-house-built-on-the-word-bsb.pdf.b64", 71, 177, 32],
+["Standalone & Kit", "New Believer Kit (Print)", "data/guides/new-believer-kit-print-bsb.pdf.b64", 37, 114, 20]
+].map(r => ({ cat: r[0], title: r[1], file: r[2], pages: r[3], kb: r[4], sections: r[5] }));
 /* Guide seeds v839 (Joshua Dec 31 2026 "Seed all
    108 guides", after the Talents pilot "Yes I
    like it"): all 108 guides read by seeds. Lazy
@@ -16398,6 +16543,17 @@ function guideSeedSlug(g) {
 }
 function guideSeedFile(g) {
   return "data/guide-seeds/" + guideSeedSlug(g) + ".js";
+}
+function guideReadSet(g) {
+  return readMarkSet("guides", guideSeedSlug(g));
+}
+function guideProgressText(g) {
+  return readProgressText(guideReadSet(g).size,
+    g.sections, "sections");
+}
+function guideFinished(g) {
+  return g.sections > 0 &&
+    guideReadSet(g).size >= g.sections;
 }
 function loadGuideSeeds(g) {
   const slug = guideSeedSlug(g);
@@ -16472,13 +16628,31 @@ function guideVersePopup(btn, g, ref) {
   });
   openNestedStudyPopup(btn, body, label + " — exact BSB");
 }
-function guideSectionPopup(btn, g, sec) {
+function guideSectionPopup(btn, g, sec, secIdx) {
   const body = document.createElement("div");
   body.className = "study-seed-popup-body guide-seed-section";
   const intro = document.createElement("p");
   intro.className = "study-popup-intro";
   intro.textContent = "Joshua Lovegrove's words, beside Scripture — never Scripture itself. Print keeps the whole guide.";
   body.appendChild(intro);
+  if (typeof secIdx === "number") {
+    markReadThrough("guides", guideSeedSlug(g),
+      String(secIdx));
+    const paintOpener = on => {
+      const strong = btn.querySelector("strong");
+      const state = btn.querySelector(".study-popup-state");
+      if (strong) strong.textContent =
+        (on ? "\u2713 Read \u00b7 " : "\u25cb ") + sec.t;
+      if (state) state.textContent =
+        state.textContent.replace(
+          on ? "Not read yet" : "Read \u2713",
+          on ? "Read \u2713" : "Not read yet");
+    };
+    paintOpener(true);
+    body.appendChild(readMarkToggle("guides",
+      guideSeedSlug(g), String(secIdx), "section",
+      paintOpener));
+  }
   const addRefs = (refs, label) => {
     if (!refs || !refs.length) return;
     const list = studyPopupGroup(body, label);
@@ -16513,16 +16687,28 @@ function guideSeedsPopup(btn, g) {
   body.appendChild(intro);
   openNestedStudyPopup(btn, body, g.title + " — read by seeds");
   loadGuideSeeds(g).then(data => {
-    intro.textContent = data.sections.length +
-      " sections · Joshua's words beside Scripture. Tap a section; verse seeds inside show exact BSB.";
+    const paintIntro = () => {
+      intro.textContent = data.sections.length +
+        " sections · " + guideProgressText(g) +
+        " · Joshua's words beside Scripture. " +
+        "\u2713 Read marks show what you have " +
+        "opened through \u2014 grace, no streaks.";
+    };
+    paintIntro();
     const list = studyPopupGroup(body, "Sections");
-    data.sections.forEach(sec => {
+    data.sections.forEach((sec, secIdx) => {
       const refs = (sec.r || []).map(guideRefLabel).join(" · ");
+      const read = guideReadSet(g).has(String(secIdx));
       list.appendChild(studyPopupChoice(
-        sec.t, "", refs || "Joshua's words",
-        sbtn => guideSectionPopup(sbtn, g, sec),
+        (read ? "\u2713 Read \u00b7 " : "\u25cb ") + sec.t,
+        "", (read ? "Read \u2713" : "Not read yet") +
+          (refs ? " \u00b7 " + refs : ""),
+        sbtn => guideSectionPopup(sbtn, g, sec, secIdx),
         false, { preview: true }));
     });
+    body.appendChild(clearReadMarksButton(
+      "Clear read marks in this guide",
+      "guides", guideSeedSlug(g), paintIntro));
   }).catch(() => {
     intro.textContent = "Sections could not be loaded. Open PDF and Print still stand in the guide popup.";
   });
@@ -16532,7 +16718,14 @@ function guideStudyPopup(btn, g) {
   body.className = "study-seed-popup-body guide-study-body";
   const intro = document.createElement("p");
   intro.className = "study-popup-intro";
-  intro.textContent = g.cat + " · " + g.pages + " pages · about " + g.kb + " KB · Joshua Lovegrove's own study, exact BSB — beside Scripture, never Scripture itself.";
+  const paintIntro = () => {
+    intro.textContent = g.cat + " · " + g.pages +
+      " pages · about " + g.kb + " KB · " +
+      guideProgressText(g) +
+      " · Joshua Lovegrove's own study, exact BSB " +
+      "— beside Scripture, never Scripture itself.";
+  };
+  paintIntro();
   body.appendChild(intro);
   const open = document.createElement("button");
   open.type = "button";
@@ -16544,8 +16737,16 @@ function guideStudyPopup(btn, g) {
   const print = document.createElement("button");
   print.type = "button"; print.className = "btn guide-print-pdf";
   print.textContent = "Print";
-  print.addEventListener("click", () => printGuidePdf(g));
   body.appendChild(print);
+  const printStatus = document.createElement("p");
+  printStatus.className = "note guide-print-status";
+  printStatus.setAttribute("role", "status");
+  printStatus.textContent = "Open PDF reads the " +
+    "original PDF. Print opens the print dialog " +
+    "with the whole guide text.";
+  body.appendChild(printStatus);
+  print.addEventListener("click", () =>
+    printGuidePdf(g, printStatus));
   const seeds = studyPopupGroup(body, "Read by seeds");
   seeds.appendChild(studyPopupChoice(
     "Read by seeds", "",
@@ -16554,8 +16755,11 @@ function guideStudyPopup(btn, g) {
     false, { preview: true }));
   const note = document.createElement("p");
   note.className = "note guide-lazy-note";
-  note.textContent = "Sections and PDF download only when you open them. Full Reference Library keeps all 108 guides and their sections offline; Core stays light. Print opens the print road — if this device blocks it, Open PDF and use its print icon.";
+  note.textContent = "Sections and PDF download only when you open them. Full Reference Library keeps all 108 guides and their sections offline; Core stays light. Print opens the print dialog directly; if this device blocks it, the fallback is named there and Open PDF stands beside it. Read marks live on this device and ride your backup.";
   body.appendChild(note);
+  body.appendChild(clearReadMarksButton(
+    "Clear read marks in this guide",
+    "guides", guideSeedSlug(g), paintIntro));
   openNestedStudyPopup(btn, body, g.title);
 }
 async function guidePdfUrl(g) {
@@ -16586,17 +16790,77 @@ async function openGuidePdf(g) {
     a.remove();
   } catch (e) { if (win) win.close(); }
 }
-async function printGuidePdf(g) {
-  const frame = document.createElement("iframe");
-  frame.className = "guide-print-frame";
-  frame.title = "Print " + g.title;
-  frame.src = await guidePdfUrl(g);
-  frame.addEventListener("load", () => {
-    try { frame.contentWindow.focus(); frame.contentWindow.print(); }
-    catch (e) { openGuidePdf(g); }
-    setTimeout(() => frame.remove(), 60000);
+/* Print distinct v840 (Joshua Dec 31 2026:
+   "Open PDF and Print do exactly same thing"):
+   Open PDF reads the original PDF. Print opens
+   the print dialog directly - Android bridge
+   PrintManager in the app, browser print dialog
+   on the web - over a print sheet built from
+   the guide's own sections, whole. If the
+   sections cannot load, the fallback is named
+   in place and Open PDF stands beside it. */
+async function printGuidePdf(g, statusEl) {
+  const say = t => { if (statusEl) statusEl.textContent = t; };
+  say("Preparing print\u2026");
+  let data;
+  try {
+    data = await loadGuideSeeds(g);
+  } catch (e) {
+    say("Print could not prepare on this device. " +
+      "Fallback: tap Open PDF, then use its " +
+      "print icon.");
+    return;
+  }
+  document.querySelectorAll(".guide-print-sheet")
+    .forEach(el => el.remove());
+  const sheet = document.createElement("article");
+  sheet.className = "guide-print-sheet";
+  const h = document.createElement("h1");
+  h.textContent = g.title;
+  sheet.appendChild(h);
+  const sub = document.createElement("p");
+  sub.className = "guide-print-sub";
+  sub.textContent = g.cat +
+    " \u00b7 Joshua Lovegrove's study, exact BSB " +
+    "\u2014 beside Scripture, never Scripture itself.";
+  sheet.appendChild(sub);
+  data.sections.forEach(sec => {
+    const sh = document.createElement("h2");
+    sh.textContent = sec.t;
+    sheet.appendChild(sh);
+    (sec.r || []).forEach(ref => {
+      const rp = document.createElement("p");
+      rp.className = "guide-print-ref";
+      rp.textContent = "The passage: " +
+        guideRefLabel(ref) + " (exact BSB in Radar)";
+      sheet.appendChild(rp);
+    });
+    (sec.p || []).forEach(para => {
+      const p = document.createElement(
+        para.startsWith("## ") ? "h3" : "p");
+      p.textContent = para.startsWith("## ")
+        ? para.slice(3) : para;
+      sheet.appendChild(p);
+    });
   });
-  document.body.appendChild(frame);
+  document.body.appendChild(sheet);
+  document.body.classList.add("printing-guide");
+  const done = () => {
+    document.body.classList.remove("printing-guide");
+    sheet.remove();
+    window.removeEventListener("afterprint", done);
+  };
+  window.addEventListener("afterprint", done);
+  setTimeout(done, 60000);
+  say("Print dialog opening\u2026");
+  try {
+    window.print();
+  } catch (e) {
+    done();
+    say("Print dialog was blocked on this device. " +
+      "Fallback: tap Open PDF, then use its " +
+      "print icon.");
+  }
 }
 function guideCategoryPopup(btn, cat) {
   const body = document.createElement("div");
@@ -16604,11 +16868,20 @@ function guideCategoryPopup(btn, cat) {
   const intro = document.createElement("p");
   intro.className = "study-popup-intro";
   const items = GUIDE_SHELF.filter(g => g.cat === cat);
-  intro.textContent = items.length + " studies · tap one to read by seeds, Open PDF, or Print.";
+  const finished = items.filter(guideFinished).length;
+  const started = items.filter(g =>
+    guideReadSet(g).size && !guideFinished(g)).length;
+  intro.textContent = items.length + " studies · " +
+    finished + " finished \u2713" +
+    (started ? " · " + started + " started" : "") +
+    " · tap one to read by seeds, Open PDF, or Print.";
   body.appendChild(intro);
   const list = studyPopupGroup(body, cat);
   items.forEach(g => list.appendChild(studyPopupChoice(
-    g.title, g.cat, g.pages + " pages · about " + g.kb + " KB",
+    (guideFinished(g) ? "\u2713 Finished \u00b7 " : "") +
+      g.title, g.cat,
+    guideProgressText(g) + " · " + g.pages +
+      " pages · about " + g.kb + " KB",
     b => guideStudyPopup(b, g), false, { preview: true })));
   openNestedStudyPopup(btn, body, cat + " — guides");
 }
@@ -16845,12 +17118,34 @@ function buildStudyPopupBody(seed) {
     body.appendChild(results);
     const cats = studyPopupGroup(body, "Categories");
     [...new Set(GUIDE_SHELF.map(g => g.cat))].forEach(cat => {
-      const n = GUIDE_SHELF.filter(g => g.cat === cat).length;
+      const items = GUIDE_SHELF.filter(g => g.cat === cat);
+      const finished = items.filter(guideFinished).length;
       cats.appendChild(studyPopupChoice(cat,
-        "Guides and Threads, exact BSB", n + " studies",
+        "Guides and Threads, exact BSB",
+        items.length + " studies · " + finished +
+          " finished \u2713",
         btn => guideCategoryPopup(btn, cat), false,
         { preview: true }));
     });
+    const allFinished = GUIDE_SHELF
+      .filter(guideFinished).length;
+    const shelfNote = document.createElement("p");
+    shelfNote.className = "note read-progress";
+    shelfNote.textContent = allFinished +
+      " of " + GUIDE_SHELF.length +
+      " guides finished \u2713. \u2713 Read marks " +
+      "show what you have opened through \u2014 " +
+      "grace, no streaks, no guilt. Marks live " +
+      "on this device and ride your backup.";
+    body.appendChild(shelfNote);
+    body.appendChild(clearReadMarksButton(
+      "Clear all read marks (Guides and Ebooks)",
+      null, null, () => {
+        shelfNote.textContent = "0 of " +
+          GUIDE_SHELF.length +
+          " guides finished \u2713. Marks cleared; " +
+          "your place and notes stand.";
+      }));
     search.addEventListener("input", () => {
       const q = search.value.trim().toLowerCase();
       results.textContent = "";
@@ -16860,8 +17155,11 @@ function buildStudyPopupBody(seed) {
       const list = studyPopupGroup(results,
         hits.length ? "Matching guides" : "No guide title matches");
       hits.slice(0, 30).forEach(g =>
-        list.appendChild(studyPopupChoice(g.title, g.cat,
-          g.pages + " pages · about " + g.kb + " KB",
+        list.appendChild(studyPopupChoice(
+          (guideFinished(g)
+            ? "\u2713 Finished \u00b7 " : "") + g.title,
+          g.cat, guideProgressText(g) + " · " +
+            g.pages + " pages · about " + g.kb + " KB",
           btn => guideStudyPopup(btn, g), false,
           { preview: true })));
     });
@@ -16879,7 +17177,9 @@ function buildStudyPopupBody(seed) {
         b.id === "grace"
           ? "Front matter and all 20 chapters. Only key words and Scripture references tap."
           : "Part One complete. Only key words and Scripture references tap.",
-        b.kind,
+        b.kind + " · " + readProgressText(
+          readMarkSet("ebooks", b.id).size,
+          b.totalParts, b.partUnit),
         () => openEbooks(ebookPageOf(b), b.id),
         studyOpenSeed === "ebooks" && ebookBookId === b.id));
     });
@@ -51293,7 +51593,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v839";
+const OFFLINE_CACHE = "radar-reference-completion-v840";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
