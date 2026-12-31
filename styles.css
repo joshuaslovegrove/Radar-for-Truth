@@ -9149,3 +9149,35 @@ body.header-hidden .return-bar{top:auto;height:auto}
 .verse-pill .verse-note-btn{order:-1}
 .study-door-summary{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .guide-more>summary,.guide-topics>summary{font-weight:600}
+
+/* Audit v835 narrow + max-font overflow:
+   at 320px with 160% Bold text the Read
+   overview row, legend, book-flow strip and
+   panel head ran past the right edge (Close
+   off-screen). Rows wrap and shrink; labels
+   wrap instead of clipping; the popup slot
+   never scrolls sideways. */
+body{overflow-x:clip}
+.read-overview-row .overview-link,
+.read-overview-row .btn{max-width:100%;min-width:0;
+  white-space:normal;overflow-wrap:anywhere}
+.legend{flex-wrap:wrap;max-width:100%}
+.legend>*{min-width:0;max-width:100%}
+.book-flow-stand{white-space:normal;text-align:center;
+  min-width:0;overflow-wrap:anywhere}
+.book-flow-btn{max-width:100%;white-space:normal}
+.panel-topbar.panel-unified-head{flex-wrap:wrap}
+.panel-unified-head .panel-top-btn,
+.panel-unified-head .panel-depth-pill{
+  min-width:0;max-width:100%;white-space:normal;
+  overflow-wrap:anywhere}
+.panel-foot .btn{max-width:100%;min-width:0;
+  white-space:normal;overflow-wrap:anywhere}
+.seed-popup-slot{overflow-x:hidden;
+  overflow-wrap:anywhere}
+.seed-popup-slot img,.seed-popup-slot svg,
+.seed-popup-slot table{max-width:100%}
+.seed-popup-title{min-width:0;overflow-wrap:anywhere}
+.study-doors>*{min-width:0}
+.study-door-head{max-width:100%;min-width:0}
+.study-door-summary{min-width:0}

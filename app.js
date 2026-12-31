@@ -1,3 +1,4 @@
+/* Audit v835 seed/popup state machine (Joshua Dec 30 2026 tapped Run that audit, Meta plan; settled seed popups audited for return fidelity only, no redesign): rapid double-tap seed/Close rests one level (350ms transition guard); Echoes cycle A>B>A truncates instead of stacking identical steps; Back prev-chain reopens each level's popup at depth 3; Study door parent survives section navigation (Quiet Read + presented sections, Back then Close lands door exact); 320px 160% Bold overflow wraps (Read overview/legend/book-flow/panel head/Study doors, panel Close on-screen, popup slot never sideways). Capped popup internal scroll stands by settled design, head/Close always reachable. APK 1.0.69/v835. Cache v835. */
 /* Friction review v834 (Joshua Dec 30 2026 tapped Fix what's real, review 78 static-only): Doctrine caveat once (subtitle + lens fold, duplicate line rests); Journal overflow grouped Exports/Locks, backup warning only after a note exists; Journal duplicate verse-insert rests (+Current Verse covers reading place and Listen verse), chapter note button named @chapter true; Settings Plain sense only + ? lesson marks home in Word panel group, Study marks + Clean page in Reading page; Guide Find an answer stands before More about Radar fold (Acts 17:11 / Or Matthew 6:33 choice stands). Static technical notice already noscript-only, Backup one Export road, Guided locks, Search - verified standing, untouched. APK 1.0.68/v834. Cache v834. */
 /* Root more door v833 (Joshua Dec 30 2026 screenshot Acts 17:18 philosophers Root Expand: "At the bottom here. Needs to say more roots in Reference. Branch has it already. Check Guided mode also"): Expand Root ends with More roots in Reference, mirroring Branch; Guided Root ends with More roots in Expand (Open all stands on Word, Branch locked line names its road, so no duplicate there); Word onward is the dock, Fruit is the end - no doors added there. APK 1.0.67/v833. Cache v833. */
 /* Doctrine Read back v832 (Joshua Dec 30 2026 screenshot Follow the Doctrine, "The Read is broken. No way back"): Study section popup snapshot names its node, Back re-presents that exact popup/scroll; jump closes every popup layer; return pill says Back and never stretches under hidden header. Siblings Doctrine/Topical/Plans/Trails/Garden/Ebooks/Concordance same road. APK 1.0.66/v832. Cache v832. */
@@ -5230,9 +5231,9 @@ let writeSeq = 0;
    already obeys, and if the reader taps Later
    and it saves, the warning here is the fence
    that remains. */
-const RADAR_BUILD = 834;
-const ANDROID_RELEASE = "1.0.68"; /* Reliability v698: one release identity pair */
-const ANDROID_WEB_BUILD = 834;
+const RADAR_BUILD = 835;
+const ANDROID_RELEASE = "1.0.69"; /* Reliability v698: one release identity pair */
+const ANDROID_WEB_BUILD = 835;
 /* Reliability v668: Guide names this copy build mid-task. */
 const guideBuildNoteEl = document.getElementById("guideBuildNote");
 /* Reliability v682: Settings top names this copy build too. */
@@ -16609,6 +16610,7 @@ function presentStudyInPopup(node, label, head) {
   wrap.appendChild(node);
   const savedReturn = studyChoiceReturn;
   studyChoiceReturn = null;
+  wrap._studyReturn = savedReturn;
   if (!studyPopupPrevOverflow) {
     studyPopupPrevOverflow = {
       html: document.documentElement.style.overflow,
@@ -18051,6 +18053,14 @@ function makeDrawer(parent, layer, label, legacyLayers, explainerKey) {
    No third level ever opens. */
 let seedPopupState = null;
 let seedPopupStack = [];
+/* Audit v835 pressure: a rapid second tap must
+   not undo the first — double-tap seed landed
+   on the backdrop and closed its own popup;
+   double-tap Close (same reused button) closed
+   both layers. Reader closes inside 350ms of
+   an open/close transition rest; navigation
+   closes (refocus false) always pass. */
+let seedPopupTransitionAt = 0;
 function ensureSeedPopup() {
   let overlay = document.getElementById("seedPopup");
   if (overlay) return overlay;
@@ -18206,8 +18216,26 @@ function captureSeedPopupReturn() {
         els.panelBody.dataset.panelOnlyOwn)) return;
   const slot = document.querySelector(
     "#seedPopup .seed-popup-slot");
+  const prevReturn = (seedPopupReturn &&
+      seedPopupReturn.stack &&
+      seedPopupReturn.stack.length <
+        (typeof studyStack !== "undefined"
+          ? studyStack.length : 0))
+    ? seedPopupReturn : null;
+  /* Audit v835: a Study section popup carries
+     its door return; navigation snapshot keeps
+     door layers before the section layer so
+     Back then Close lands door exact, not
+     dashboard. */
+  const doorLayers = (() => {
+    const top = seedPopupStack[seedPopupStack.length - 1];
+    const ret = top && top.body && top.body._studyReturn;
+    return ret && ret.layers ? ret.layers : [];
+  })();
   seedPopupReturn = {
-    layers: seedPopupStack.map((st, i) => ({
+    prev: prevReturn,
+    layers: [...doorLayers,
+      ...seedPopupStack.map((st, i) => ({
       label: st.label || "",
       headClass: st.head ? st.head.className : "",
       headText: st.head
@@ -18229,7 +18257,7 @@ function captureSeedPopupReturn() {
           st.body.id.startsWith("studySeedPanel-")
           ? st.body.id : null;
       })()
-    })),
+    }))],
     stage: els.panelBody
       ? els.panelBody.dataset.panelOnlyOwn : null,
     stack: (typeof studyStack !== "undefined"
@@ -18265,6 +18293,10 @@ function findSeedHead(layer, scope) {
         .startsWith(wantText.slice(0, 40))) ||
     null;
 }
+function finishSeedPopupRestore(snap) {
+  seedPopupReturn = (snap && snap.prev) || null;
+  seedPopupReturnFresh = false;
+}
 function restoreSeedPopupReturn(snap) {
   snap = snap || seedPopupReturn;
   if (!snap || seedPopupState) return false;
@@ -18283,8 +18315,7 @@ function restoreSeedPopupReturn(snap) {
             : snap.stage) + '"]');
         if (dock) dock.click();
       }
-      seedPopupReturn = null;
-      seedPopupReturnFresh = false;
+      finishSeedPopupRestore(snap);
     }, 80);
     return true;
   }
@@ -18317,8 +18348,7 @@ function restoreSeedPopupReturn(snap) {
           ".seed-popup-title");
         if (title && title.textContent ===
             snap.layers[0].label) {
-          seedPopupReturn = null;
-          seedPopupReturnFresh = false;
+          finishSeedPopupRestore(snap);
           return;
         }
         closeSeedPopup(false);
@@ -18337,6 +18367,11 @@ function restoreSeedPopupReturn(snap) {
       const node = document.getElementById(
         studyLayer.studyNodeId);
       if (node) {
+        if (studyIdx > 0) {
+          studyChoiceReturn = {
+            layers: snap.layers.slice(0, studyIdx)
+          };
+        }
         if ($("view-study").classList
             .contains("hidden")) showView("study");
         const ok = presentStudyInPopup(node,
@@ -18364,8 +18399,7 @@ function restoreSeedPopupReturn(snap) {
               }
             }, 250);
           }
-          seedPopupReturn = null;
-          seedPopupReturnFresh = false;
+          finishSeedPopupRestore(snap);
           return;
         }
       }
@@ -18399,8 +18433,7 @@ function restoreSeedPopupReturn(snap) {
           }, 250);
         }
       }
-      seedPopupReturn = null;
-      seedPopupReturnFresh = false;
+      finishSeedPopupRestore(snap);
     }, 250);
   };
   seedPopupRestoring = true;
@@ -18445,6 +18478,7 @@ function openSeedPopup(head, body, label, onClose, opts) {
   };
   seedPopupStack.push(st);
   seedPopupState = st;
+  seedPopupTransitionAt = Date.now();
   if (!reusedSurfaceIds) {
     seedSurfaceIds.push(pushSurfaceHistory("seed"));
   }
@@ -18480,11 +18514,22 @@ function openSeedPopup(head, body, label, onClose, opts) {
 }
 function closeSeedPopup(refocus, fromBack) {
   if (!seedPopupState) return;
+  if (refocus !== false &&
+      Date.now() - seedPopupTransitionAt < 350)
+    return; /* rapid second tap rests (v835) */
+  seedPopupTransitionAt = Date.now();
   /* Smooth v828 seed return: navigation closes
      (refocus false) snapshot the popup for the
      road back; reader closes clear it. */
   if (refocus === false) captureSeedPopupReturn();
-  else {
+  else if (!(seedPopupReturn &&
+      seedPopupReturn.stack &&
+      typeof studyStack !== "undefined" &&
+      seedPopupReturn.stack.length <
+        studyStack.length)) {
+    /* Audit v835: a restored popup's prev-chain
+       snapshot stands for the next Back level;
+       reader Close of this layer keeps it. */
     seedPopupReturn = null;
     seedPopupReturnFresh = false;
   }
@@ -24700,7 +24745,22 @@ function quietReadOrigin(trigger) {
   return quietReadReturn(trigger,
     slot ? slot.scrollTop : 0, window.scrollY || 0);
 }
+let quietStudyReturn = null;
 function openQuietRead(trigger, restoreSlotScroll) {
+  /* Audit v835: Quiet Read chosen from a Study
+     door keeps that door as its parent; Close
+     returns there exact, navigation keeps it
+     for the road back. */
+  if (typeof studyChoiceReturn !== "undefined" &&
+      studyChoiceReturn) {
+    quietStudyReturn = studyChoiceReturn;
+    studyChoiceReturn = null;
+  } else if (seedPopupState) {
+    /* Static Quiet button stands inside the
+       door body; snapshot that door parent. */
+    captureSeedPopupReturn();
+    quietStudyReturn = seedPopupReturn;
+  }
   const q = quietPassage();
   if (q.b < 0) return;
   const body = document.createElement("div");
@@ -24715,7 +24775,17 @@ function openQuietRead(trigger, restoreSlotScroll) {
   status.setAttribute("role", "status");
   status.textContent = "Loading the passage\u2026";
   body.appendChild(status);
-  openSeedPopup(trigger, body, "3-Minute Quiet Read");
+  body._studyReturn = quietStudyReturn;
+  openSeedPopup(trigger, body, "3-Minute Quiet Read",
+    () => {
+      if (!seedPopupReturn && quietStudyReturn &&
+          quietStudyReturn.layers &&
+          quietStudyReturn.layers.length) {
+        const ret = quietStudyReturn;
+        quietStudyReturn = null;
+        restoreSeedPopupReturn(ret);
+      }
+    });
   Promise.all([ensureBook(q.b),
     ensureLexicon(BOOKMETA[q.b].testament).catch(() => null)])
     .then(() => {
@@ -28358,7 +28428,19 @@ function branchStudy(node) {
   recordDive(node, studyOrigin, null, -1);
   if (typeof pauseListen === "function") pauseListen("dive");
   dismissHint("dive"); /* branching retires the dive tip */
-  studyStack.push(node);
+  /* Audit v835 cycle: A -> B -> A lands back on
+     A, never stacks identical steps without
+     progress; trail pills name the depth. */
+  const sameNode = (a, b) => a && b &&
+    a.type === b.type &&
+    (a.id ? a.id === b.id : a.word === b.word);
+  const cycleAt = studyStack.findIndex(
+    n => sameNode(n, node));
+  if (cycleAt >= 0) {
+    studyStack = studyStack.slice(0, cycleAt + 1);
+  } else {
+    studyStack.push(node);
+  }
   if (typeof syncDeepLink === "function" &&
       syncDeepLink(true)) panelHistoryDepth += 1;
   /* Smooth deep dive v85: a Scripture Thread change
@@ -50813,7 +50895,7 @@ function setupBackup() {
    it had drifted (v56 vs v67), and a service-worker
    update deletes every other cache, Download All
    files included. Bump both together, every version. */
-const OFFLINE_CACHE = "radar-reference-completion-v834";
+const OFFLINE_CACHE = "radar-reference-completion-v835";
 /* Pinned library digest v470 (Meta who/how-long, Joshua Dec 27 2026 9:32 PM):
    SHA-256 of every data file in the offline library, pinned in
    this already-installed app copy, so Check offline library
